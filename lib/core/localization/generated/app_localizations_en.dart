@@ -1,0 +1,114 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Harafi';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get startNow => 'Start Now';
+
+  @override
+  String get onboardingTitle1 => 'Find the closest craftsman to you';
+
+  @override
+  String get onboardingDesc1 =>
+      'Search for hundreds of craftsmen in your city with one click';
+
+  @override
+  String get onboardingTitle2 => 'Check reviews and previous work';
+
+  @override
+  String get onboardingDesc2 =>
+      'Check the portfolio and customer feedback before making your decision';
+
+  @override
+  String get onboardingTitle3 => 'Order and track easily';
+
+  @override
+  String get onboardingDesc3 =>
+      'Send your request and track its status moment by moment with an advanced tracking system';
+
+  @override
+  String get loginTitle => 'Welcome Back!';
+
+  @override
+  String get loginSubtitle =>
+      'Login to continue and discover the best craftsmen.';
+
+  @override
+  String get emailLabel => 'Email Address';
+
+  @override
+  String get emailHint => 'Enter your email address';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Enter your password';
+
+  @override
+  String get loginButton => 'Login';
+
+  @override
+  String get noAccountQuestion => 'Don\'t have an account?';
+
+  @override
+  String get registerNow => 'Register Now';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get registerTitle => 'Create New Account';
+
+  @override
+  String get registerSubtitle =>
+      'Join us now to access the best craftsmen in your area.';
+
+  @override
+  String get nameLabel => 'Full Name';
+
+  @override
+  String get nameHint => 'Enter your full name';
+
+  @override
+  String get phoneLabel => 'Phone Number';
+
+  @override
+  String get phoneHint => 'Enter your phone number';
+
+  @override
+  String get registerButton => 'Create Account';
+
+  @override
+  String get haveAccountQuestion => 'Already have an account?';
+
+  @override
+  String get loginNow => 'Login Now';
+
+  @override
+  String get orContinueWith => 'Or continue with';
+
+  @override
+  String get customerRole => 'Customer';
+
+  @override
+  String get craftsmanRole => 'Craftsman';
+
+  @override
+  String get selectRole => 'Select Account Type';
+}

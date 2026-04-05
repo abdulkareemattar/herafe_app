@@ -1,0 +1,113 @@
+name: harafi
+description: "تطبيق حرفي - سوق الحرفيين"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # ─── Supabase ───────────────────────────────────────
+  supabase_flutter: ^2.5.6
+
+  # ─── State Management ───────────────────────────────
+  flutter_riverpod: ^3.1.0
+  riverpod_annotation: ^4.0.0
+
+  # ─── Navigation ─────────────────────────────────────
+  go_router: ^17.2.0
+
+  # ─── UI / Layout ────────────────────────────────────
+  flutter_screenutil: ^5.9.3
+  smooth_page_indicator: ^2.0.1
+  shimmer: ^3.0.0
+  pinput: ^6.0.2
+  cached_network_image: ^3.4.1
+  photo_view: ^0.15.0
+
+  # ─── Forms / Validation ─────────────────────────────
+  reactive_forms: ^18.2.2
+
+  # ─── Animations ─────────────────────────────────────
+  lottie: ^3.1.2
+
+  # ─── Media ──────────────────────────────────────────
+  image_picker: ^1.1.2
+  image_cropper: ^12.1.1
+
+  # ─── Storage ────────────────────────────────────────
+  shared_preferences: ^2.2.3
+  flutter_secure_storage: ^10.0.0
+
+  # ─── Localization ───────────────────────────────────
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # ─── Platform / Device ──────────────────────────────
+  geolocator: ^14.0.2
+  permission_handler: ^12.0.1
+  connectivity_plus: ^7.1.0
+  package_info_plus: ^9.0.1
+  url_launcher: ^6.3.0
+
+  # ─── Functional / Utils ─────────────────────────────
+  dartz: ^0.10.1
+  equatable: ^2.0.5
+  uuid: ^4.4.0
+
+  # ─── Codegen Annotations ────────────────────────────
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+
+  # ─── Icons / Fonts ──────────────────────────────────
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.0.10+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # ─── Code Generation ────────────────────────────────
+  build_runner: ^2.4.13
+  freezed: ^3.2.3
+  json_serializable: ^6.8.0
+  riverpod_generator: ^4.0.0+1
+  custom_lint: ^0.8.1
+  riverpod_lint: ^3.1.0
+
+  # ─── Linting ────────────────────────────────────────
+  flutter_lints: ^6.0.0
+
+  # ─── Icons Generator ────────────────────────────────
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  min_sdk_android: 21
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/lottie/
+
+#   fonts:
+#     - family: Cairo
+#       fonts:
+#         - asset: assets/fonts/Cairo-Regular.ttf
+#           weight: 400
+#         - asset: assets/fonts/Cairo-Medium.ttf
+#           weight: 500
+#         - asset: assets/fonts/Cairo-SemiBold.ttf
+#           weight: 600
+#         - asset: assets/fonts/Cairo-Bold.ttf
+#           weight: 700
