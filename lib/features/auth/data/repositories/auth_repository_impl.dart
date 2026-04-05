@@ -26,7 +26,9 @@ class AuthRepositoryImpl implements AuthRepository {
     } on AuthException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      return const Left(ServerFailure('An unexpected error occurred during login.'));
+      return const Left(
+        ServerFailure('An unexpected error occurred during login.'),
+      );
     }
   }
 
@@ -50,7 +52,9 @@ class AuthRepositoryImpl implements AuthRepository {
     } on AuthException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      return const Left(ServerFailure('An unexpected error occurred during registration.'));
+      return const Left(
+        ServerFailure('An unexpected error occurred during registration.'),
+      );
     }
   }
 
@@ -68,7 +72,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserEntity?>> getCurrentUser() async {
     try {
       final userModel = await remoteDataSource.getCurrentUser();
-      
+
       if (userModel != null) {
         return Right(userModel.toEntity());
       }

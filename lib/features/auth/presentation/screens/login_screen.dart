@@ -67,17 +67,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Text(
                     loc.loginTitle,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.textPrimary,
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textPrimary,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 8.h),
                   Text(
                     loc.loginSubtitle,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
+                      color: AppTheme.textSecondary,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 40.h),
@@ -88,8 +88,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     label: loc.emailLabel,
                     hint: loc.emailHint,
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon: const Icon(Icons.email_outlined,
-                        color: AppTheme.textSecondary),
+                    prefixIcon: const Icon(
+                      Icons.email_outlined,
+                      color: AppTheme.textSecondary,
+                    ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return loc.emailHint;
@@ -103,8 +105,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     label: loc.passwordLabel,
                     hint: loc.passwordHint,
                     isPassword: _obscurePassword,
-                    prefixIcon: const Icon(Icons.lock_outline_rounded,
-                        color: AppTheme.textSecondary),
+                    prefixIcon: const Icon(
+                      Icons.lock_outline_rounded,
+                      color: AppTheme.textSecondary,
+                    ),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword
@@ -152,10 +156,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   SizedBox(height: 32.h),
 
                   // Login Button
-                  AppButton(
-                    text: loc.loginButton,
-                    onPressed: _onLogin,
-                  ),
+                  AppButton(text: loc.loginButton, onPressed: _onLogin),
                   SizedBox(height: 24.h),
 
                   // Or Divider
@@ -245,11 +246,7 @@ class _SocialButton extends StatelessWidget {
           border: Border.all(color: AppTheme.border),
           borderRadius: BorderRadius.circular(16.r),
         ),
-        child: Icon(
-          icon,
-          size: 32.r,
-          color: AppTheme.textPrimary,
-        ),
+        child: Icon(icon, size: 32.r, color: AppTheme.textPrimary),
       ),
     );
   }

@@ -119,7 +119,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         SizedBox(height: 48.h),
                         Text(
                           page.title,
-                          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: AppTheme.textPrimary,
                               ),
@@ -128,7 +129,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         SizedBox(height: 16.h),
                         Text(
                           page.description,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(
                                 color: AppTheme.textSecondary,
                                 height: 1.5,
                               ),
@@ -158,10 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   SizedBox(
                     width: 120.w,
                     child: _currentPage == pages.length - 1
-                        ? AppButton(
-                            text: loc.startNow,
-                            onPressed: _onNext,
-                          )
+                        ? AppButton(text: loc.startNow, onPressed: _onNext)
                         : AppButton(
                             text: loc.next,
                             onPressed: _onNext,

@@ -28,7 +28,8 @@ GoRouter goRouter(Ref ref) {
         authenticated: (_) => true,
         orElse: () => false,
       );
-      final isLoggingIn = state.matchedLocation == AppRoutes.login.path ||
+      final isLoggingIn =
+          state.matchedLocation == AppRoutes.login.path ||
           state.matchedLocation == AppRoutes.register.path ||
           state.matchedLocation == AppRoutes.otp.path ||
           state.matchedLocation == AppRoutes.onboarding.path;

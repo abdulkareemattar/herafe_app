@@ -14,7 +14,8 @@ class EmptyStateWidget extends StatelessWidget {
     super.key,
     required this.title,
     this.description,
-    this.lottieAsset = 'assets/lottie/empty_state.json', // Must ensure this asset exists
+    this.lottieAsset =
+        'assets/lottie/empty_state.json', // Must ensure this asset exists
     this.onActionPressed,
     this.actionText,
   });

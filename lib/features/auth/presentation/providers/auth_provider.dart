@@ -22,11 +22,7 @@ class AuthNotifier extends _$AuthNotifier {
     state = const AuthState.loading();
     await Future.delayed(const Duration(seconds: 1));
     state = AuthState.authenticated(
-      user: UserEntity(
-        id: '123',
-        phone: phone,
-        role: UserRole.customer,
-      ),
+      user: UserEntity(id: '123', phone: phone, role: UserRole.customer),
       profileCompleted: true,
     );
   }

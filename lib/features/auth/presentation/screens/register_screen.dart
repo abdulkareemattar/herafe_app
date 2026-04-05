@@ -53,8 +53,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppTheme.textPrimary),
+          icon: Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: AppTheme.textPrimary,
+          ),
           onPressed: () => context.go(AppRoutes.login.path),
         ),
       ),
@@ -70,17 +72,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 Text(
                   loc.registerTitle,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
                   textAlign: TextAlign.start,
                 ),
                 SizedBox(height: 8.h),
                 Text(
                   loc.registerSubtitle,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppTheme.textSecondary,
-                      ),
+                    color: AppTheme.textSecondary,
+                  ),
                   textAlign: TextAlign.start,
                 ),
                 SizedBox(height: 32.h),
@@ -116,8 +118,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: loc.nameLabel,
                   hint: loc.nameHint,
                   keyboardType: TextInputType.name,
-                  prefixIcon: const Icon(Icons.badge_outlined,
-                      color: AppTheme.textSecondary),
+                  prefixIcon: const Icon(
+                    Icons.badge_outlined,
+                    color: AppTheme.textSecondary,
+                  ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return loc.nameHint;
@@ -131,8 +135,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: loc.phoneLabel,
                   hint: loc.phoneHint,
                   keyboardType: TextInputType.phone,
-                  prefixIcon: const Icon(Icons.phone_outlined,
-                      color: AppTheme.textSecondary),
+                  prefixIcon: const Icon(
+                    Icons.phone_outlined,
+                    color: AppTheme.textSecondary,
+                  ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return loc.phoneHint;
@@ -146,8 +152,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: loc.emailLabel,
                   hint: loc.emailHint,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: const Icon(Icons.email_outlined,
-                      color: AppTheme.textSecondary),
+                  prefixIcon: const Icon(
+                    Icons.email_outlined,
+                    color: AppTheme.textSecondary,
+                  ),
                   validator: (value) {
                     if (value == null ||
                         value.isEmpty ||
@@ -163,8 +171,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   label: loc.passwordLabel,
                   hint: loc.passwordHint,
                   isPassword: _obscurePassword,
-                  prefixIcon: const Icon(Icons.lock_outline_rounded,
-                      color: AppTheme.textSecondary),
+                  prefixIcon: const Icon(
+                    Icons.lock_outline_rounded,
+                    color: AppTheme.textSecondary,
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
                       _obscurePassword
@@ -188,10 +198,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 SizedBox(height: 40.h),
 
                 // Register Button
-                AppButton(
-                  text: loc.registerButton,
-                  onPressed: _onRegister,
-                ),
+                AppButton(text: loc.registerButton, onPressed: _onRegister),
                 SizedBox(height: 24.h),
 
                 // Footer (Login link)

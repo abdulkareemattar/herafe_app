@@ -49,10 +49,7 @@ class AppTextField extends StatelessWidget {
           validator: validator,
           maxLines: maxLines,
           onChanged: onChanged,
-          style: TextStyle(
-            fontSize: 16.sp,
-            color: AppTheme.textPrimary,
-          ),
+          style: TextStyle(fontSize: 16.sp, color: AppTheme.textPrimary),
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: prefixIcon,
