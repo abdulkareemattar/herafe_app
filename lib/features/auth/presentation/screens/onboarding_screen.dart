@@ -1,21 +1,21 @@
-﻿import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/core/localization/generated/app_localizations.dart';
-import 'package:go_router/go_router.dart';
-import 'package:harafi/core/enums/app_routes_enums.dart';
 import 'package:harafi/shared/widgets/app_button.dart';
+import 'package:harafi/core/services/shared_prefs_service.dart';
 
-class OnboardingScreen extends StatefulWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
 }
 
-class _OnboardingScreenState extends State<OnboardingScreen> {
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -25,6 +25,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
+  Future<void> _finishOnboarding() async {
+    // Update the state provider which instantly triggers GoRouter redirect
+    // and saves the boolean inside the provider logically
+    ref.read(onboardingStatusProvider.notifier).markOnboardingAsSeen();
+  }
+
   void _onNext() {
     if (_currentPage < 2) {
       _pageController.nextPage(
@@ -32,12 +38,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         curve: Curves.easeInOut,
       );
     } else {
-      context.go(AppRoutes.login.path);
+      _finishOnboarding();
     }
   }
 
   void _onSkip() {
-    context.go(AppRoutes.login.path);
+    _finishOnboarding();
   }
 
   @override

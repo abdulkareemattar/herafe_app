@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' as supabase;
 import 'package:harafi/core/errors/failures.dart';
+import 'package:harafi/core/errors/exceptions.dart';
 import 'package:harafi/core/enums/user_role_enums.dart';
 
 import 'package:harafi/features/auth/domain/entities/user_entity.dart';
@@ -12,24 +13,33 @@ class AuthRepositoryImpl implements AuthRepository {
 
   AuthRepositoryImpl(this.remoteDataSource);
 
+  Future<Either<Failure, T>> _handleExceptions<T>(
+    Future<T> Function() action,
+    String defaultErrorMessage,
+  ) async {
+    try {
+      return Right(await action());
+    } on supabase.AuthException catch (e) {
+      return Left(ServerFailure(_mapAuthErrorMessage(e.message)));
+    } on AuthException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure(defaultErrorMessage));
+    }
+  }
+
   @override
   Future<Either<Failure, UserEntity>> login({
     required String email,
     required String password,
-  }) async {
-    try {
+  }) {
+    return _handleExceptions(() async {
       final userModel = await remoteDataSource.loginWithEmailAndPassword(
         email: email,
         password: password,
       );
-      return Right(userModel.toEntity());
-    } on AuthException catch (e) {
-      return Left(ServerFailure(e.message));
-    } catch (e) {
-      return const Left(
-        ServerFailure('An unexpected error occurred during login.'),
-      );
-    }
+      return userModel.toEntity();
+    }, 'حدث خطأ غير متوقع أثناء تسجيل الدخول.');
   }
 
   @override
@@ -39,8 +49,8 @@ class AuthRepositoryImpl implements AuthRepository {
     required String fullName,
     required String phone,
     required UserRole role,
-  }) async {
-    try {
+  }) {
+    return _handleExceptions(() async {
       final userModel = await remoteDataSource.registerWithEmailAndPassword(
         email: email,
         password: password,
@@ -48,39 +58,64 @@ class AuthRepositoryImpl implements AuthRepository {
         phone: phone,
         role: role,
       );
-      return Right(userModel.toEntity());
-    } on AuthException catch (e) {
-      return Left(ServerFailure(e.message));
-    } catch (e) {
-      return const Left(
-        ServerFailure('An unexpected error occurred during registration.'),
-      );
-    }
+      return userModel.toEntity();
+    }, 'حدث خطأ غير متوقع أثناء إنشاء الحساب.');
   }
 
   @override
-  Future<Either<Failure, void>> logout() async {
-    try {
-      await remoteDataSource.logout();
-      return const Right(null);
-    } catch (e) {
-      return const Left(ServerFailure('Failed to logout.'));
-    }
+  Future<Either<Failure, void>> logout() {
+    return _handleExceptions(
+      () => remoteDataSource.logout(),
+      'فشل تسجيل الخروج، يرجى المحاولة لاحقاً.',
+    );
   }
 
   @override
-  Future<Either<Failure, UserEntity?>> getCurrentUser() async {
-    try {
+  Future<Either<Failure, void>> resendConfirmationEmail({required String email}) {
+    return _handleExceptions(
+      () => remoteDataSource.resendConfirmationEmail(email: email),
+      'فشل إعادة إرسال رابط التأكيد.',
+    );
+  }
+
+  @override
+  Future<Either<Failure, void>> resetPassword({required String email}) {
+    return _handleExceptions(
+      () => remoteDataSource.resetPassword(email: email),
+      'فشل إرسال رابط إعادة تعيين كلمة المرور.',
+    );
+  }
+
+  @override
+  Future<Either<Failure, void>> loginWithGoogle() {
+    return _handleExceptions(
+      () => remoteDataSource.loginWithGoogle(),
+      'حدث خطأ أثناء محاولة تسجيل الدخول عبر جوجل.',
+    );
+  }
+
+  @override
+  Future<Either<Failure, UserEntity?>> getCurrentUser() {
+    return _handleExceptions(() async {
       final userModel = await remoteDataSource.getCurrentUser();
+      return userModel?.toEntity();
+    }, 'فشل في جلب بيانات المستخدم.');
+  }
 
-      if (userModel != null) {
-        return Right(userModel.toEntity());
-      }
-      return const Right(null);
-    } on AuthException catch (e) {
-      return Left(ServerFailure(e.message));
-    } catch (e) {
-      return const Left(ServerFailure('Failed to fetch user profile.'));
+  String _mapAuthErrorMessage(String message) {
+    if (message.contains('Invalid login credentials')) {
+      return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+    } else if (message.contains('User already registered')) {
+      return 'هذا البريد الإلكتروني مسجل مسبقاً.';
+    } else if (message.contains('Email not confirmed')) {
+      return 'يرجى تأكيد بريدك الإلكتروني لتتمكن من الدخول.';
+    } else if (message.contains('Password is too short')) {
+      return 'كلمة المرور ضعيفة جداً، يرجى اختيار كلمة أطول.';
+    } else if (message.contains('network') || message.contains('socket')) {
+      return 'تعذر الاتصال بالخادم، يرجى التحقق من الإنترنت.';
+    } else if (message.contains('rate limit')) {
+      return 'تم محاولة الدخول عدة مرات بشكل خاطئ، يرجى المحاولة لاحقاً.';
     }
+    return 'حدث خطأ في المصادقة: $message';
   }
 }

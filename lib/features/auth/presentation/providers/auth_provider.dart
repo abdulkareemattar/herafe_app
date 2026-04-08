@@ -1,6 +1,15 @@
-import 'package:harafi/core/enums/user_role_enums.dart';
+import 'package:dartz/dartz.dart';
+import 'package:harafi/core/errors/failures.dart';
+import 'package:harafi/features/auth/domain/entities/user_entity.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../domain/entities/user_entity.dart';
+
+import 'package:harafi/core/enums/user_role_enums.dart';
+
+import 'package:harafi/features/auth/domain/usecases/login_usecase.dart';
+import 'package:harafi/features/auth/domain/usecases/register_usecase.dart';
+import 'package:harafi/features/auth/presentation/providers/auth_dependency_providers.dart';
+import 'package:harafi/core/network/supabase_client.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'auth_state.dart';
 
 part 'auth_provider.g.dart';
@@ -9,25 +18,94 @@ part 'auth_provider.g.dart';
 class AuthNotifier extends _$AuthNotifier {
   @override
   AuthState build() {
-    // Initial state: not authenticated
-    // In a real app, this would check Supabase session
-    return const AuthState.unauthenticated();
+    _listenToSupabaseAuth();
+    return const AuthState.initial();
   }
 
-  void checkAuthStatus() {
-    // TODO: Check if user is logged in
+  void _listenToSupabaseAuth() {
+    final sub = ref.read(supabaseClientProvider).auth.onAuthStateChange.listen((data) {
+      final event = data.event;
+      if (event == AuthChangeEvent.signedIn ||
+          event == AuthChangeEvent.signedOut ||
+          event == AuthChangeEvent.initialSession) {
+        checkAuthStatus();
+      }
+    });
+
+    ref.onDispose(() => sub.cancel());
   }
 
-  void login(String phone) async {
+  Future<void> _execute(
+    Future<Either<Failure, UserEntity?>> Function() action,
+  ) async {
     state = const AuthState.loading();
-    await Future.delayed(const Duration(seconds: 1));
-    state = AuthState.authenticated(
-      user: UserEntity(id: '123', phone: phone, role: UserRole.customer),
-      profileCompleted: true,
+    final result = await action();
+    state = result.fold(
+      (failure) => AuthState.error(failure.message),
+      (user) => user != null
+          ? AuthState.authenticated(user: user)
+          : const AuthState.unauthenticated(),
     );
   }
 
-  void logout() {
-    state = const AuthState.unauthenticated();
+  Future<void> _executeVoid(
+    Future<Either<Failure, void>> Function() action, {
+    required AuthState onSuccess,
+  }) async {
+    state = const AuthState.loading();
+    final result = await action();
+    state = result.fold(
+      (failure) => AuthState.error(failure.message),
+      (_) => onSuccess,
+    );
   }
+
+  Future<void> checkAuthStatus() =>
+      _execute(() => ref.read(getCurrentUserUsecaseProvider)());
+
+  Future<void> login(String email, String password) => _execute(
+    () => ref.read(loginUsecaseProvider)(
+      LoginParams(email: email, password: password),
+    ),
+  );
+
+  Future<void> loginWithGoogle() => _executeVoid(
+    () => ref.read(loginWithGoogleUsecaseProvider)(),
+    onSuccess: const AuthState.loading(), // Supabase handles OAuth redirect state
+  );
+
+  Future<void> register({
+    required String email,
+    required String password,
+    required String fullName,
+    required String phone,
+    required UserRole role,
+  }) => _execute(
+    () => ref.read(registerUsecaseProvider)(
+      RegisterParams(
+        email: email,
+        password: password,
+        fullName: fullName,
+        phone: phone,
+        role: role,
+      ),
+    ),
+  );
+
+  Future<void> logout() => _executeVoid(
+    () => ref.read(logoutUsecaseProvider)(),
+    onSuccess: const AuthState.unauthenticated(),
+  );
+
+  Future<void> resendConfirmationEmail(String email) => _executeVoid(
+    () => ref.read(resendConfirmationEmailUsecaseProvider)(email),
+    // Stay unauthenticated after sending the email confirmation
+    onSuccess: const AuthState.unauthenticated(),
+  );
+
+  Future<void> resetPassword(String email) => _executeVoid(
+    () => ref.read(resetPasswordUsecaseProvider)(email),
+    // Stay unauthenticated after sending the reset link
+    onSuccess: const AuthState.unauthenticated(),
+  );
 }

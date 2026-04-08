@@ -32,5 +32,17 @@
   "orContinueWith": "أو المتابعة عبر",
   "customerRole": "عميل",
   "craftsmanRole": "حرفي",
-  "selectRole": "اختر نوع الحساب"
+  "selectRole": "اختر نوع الحساب",
+  "completeProfileTitle": "إكمال الملف الشخصي",
+  "completeProfileSubtitle": "الرجاء إكمال البيانات التالية لنتمكن من تقديم أفضل تجربة لك.",
+  "saveAndContinue": "حفظ ومتابعة",
+  "searchTitle": "ابحث عن حرفي",
+  "searchHint": "ما مهنة الحرفي الذي تبحث عنه؟",
+  "ordersTitle": "طلباتي",
+  "noOrders": "لا يوجد طلبات حالياً",
+  "noOrdersSub": "بادر بطلب أمهر الحرفيين لحل مشاكلك",
+  "craftsmanProfile": "ملف الحرفي",
+  "bookNow": "احجز الآن",
+  "reviews": "التقييمات",
+  "completedJobs": "الأعمال المنجزة"
 }

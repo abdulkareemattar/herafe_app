@@ -32,5 +32,17 @@
   "orContinueWith": "Or continue with",
   "customerRole": "Customer",
   "craftsmanRole": "Craftsman",
-  "selectRole": "Select Account Type"
+  "selectRole": "Select Account Type",
+  "completeProfileTitle": "Complete Profile",
+  "completeProfileSubtitle": "Please provide the following details to give you the best experience.",
+  "saveAndContinue": "Save & Continue",
+  "searchTitle": "Search Craftsman",
+  "searchHint": "What profession do you need?",
+  "ordersTitle": "My Orders",
+  "noOrders": "No current orders",
+  "noOrdersSub": "Start booking top craftsmen to fix your issues",
+  "craftsmanProfile": "Craftsman Profile",
+  "bookNow": "Book Now",
+  "reviews": "Reviews",
+  "completedJobs": "Completed Jobs"
 }

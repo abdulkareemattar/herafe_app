@@ -111,4 +111,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectRole => 'Select Account Type';
+
+  @override
+  String get completeProfileTitle => 'Complete Profile';
+
+  @override
+  String get completeProfileSubtitle =>
+      'Please provide the following details to give you the best experience.';
+
+  @override
+  String get saveAndContinue => 'Save & Continue';
+
+  @override
+  String get searchTitle => 'Search Craftsman';
+
+  @override
+  String get searchHint => 'What profession do you need?';
+
+  @override
+  String get ordersTitle => 'My Orders';
+
+  @override
+  String get noOrders => 'No current orders';
+
+  @override
+  String get noOrdersSub => 'Start booking top craftsmen to fix your issues';
+
+  @override
+  String get craftsmanProfile => 'Craftsman Profile';
+
+  @override
+  String get bookNow => 'Book Now';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get completedJobs => 'Completed Jobs';
 }

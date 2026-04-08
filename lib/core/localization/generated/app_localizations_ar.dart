@@ -109,4 +109,41 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectRole => 'اختر نوع الحساب';
+
+  @override
+  String get completeProfileTitle => 'إكمال الملف الشخصي';
+
+  @override
+  String get completeProfileSubtitle =>
+      'الرجاء إكمال البيانات التالية لنتمكن من تقديم أفضل تجربة لك.';
+
+  @override
+  String get saveAndContinue => 'حفظ ومتابعة';
+
+  @override
+  String get searchTitle => 'ابحث عن حرفي';
+
+  @override
+  String get searchHint => 'ما مهنة الحرفي الذي تبحث عنه؟';
+
+  @override
+  String get ordersTitle => 'طلباتي';
+
+  @override
+  String get noOrders => 'لا يوجد طلبات حالياً';
+
+  @override
+  String get noOrdersSub => 'بادر بطلب أمهر الحرفيين لحل مشاكلك';
+
+  @override
+  String get craftsmanProfile => 'ملف الحرفي';
+
+  @override
+  String get bookNow => 'احجز الآن';
+
+  @override
+  String get reviews => 'التقييمات';
+
+  @override
+  String get completedJobs => 'الأعمال المنجزة';
 }

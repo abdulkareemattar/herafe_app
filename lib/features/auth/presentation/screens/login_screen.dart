@@ -4,6 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:harafi/core/enums/app_routes_enums.dart';
 
+import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
+import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
+
 import 'package:harafi/core/localization/generated/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -32,16 +35,36 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   void _onLogin() {
     if (_formKey.currentState!.validate()) {
-      // TODO: Dispatch login to AuthNotifier
-      // ref.read(authNotifierProvider.notifier).login(email, password);
-      // For now, simulate successful login route:
-      context.go(AppRoutes.home.path);
+      ref
+          .read(authProvider.notifier)
+          .login(_emailController.text.trim(), _passwordController.text.trim());
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final authState = ref.watch(authProvider);
+
+    ref.listen(authProvider, (previous, next) {
+      next.maybeMap(
+        error: (e) {
+          debugPrint('❌ [UI Error] Login Screen: ${e.message}');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(e.message),
+              backgroundColor: AppTheme.danger,
+            ),
+          );
+        },
+        orElse: () {},
+      );
+
+      next.maybeMap(
+        authenticated: (_) => context.go(AppRoutes.home.path),
+        orElse: () {},
+      );
+    });
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -136,7 +159,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     alignment: AlignmentDirectional.centerEnd,
                     child: TextButton(
                       onPressed: () {
-                        // TODO: Navigate to Forgot Password
+                        context.pushNamed(AppRoutes.forgotPassword.name);
                       },
                       style: TextButton.styleFrom(
                         foregroundColor: AppTheme.primary,
@@ -156,7 +179,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   SizedBox(height: 32.h),
 
                   // Login Button
-                  AppButton(text: loc.loginButton, onPressed: _onLogin),
+                  AppButton(
+                    text: loc.loginButton,
+                    isLoading: authState.maybeMap(
+                      loading: (_) => true,
+                      orElse: () => false,
+                    ),
+                    onPressed: _onLogin,
+                  ),
                   SizedBox(height: 24.h),
 
                   // Or Divider
@@ -184,12 +214,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     children: [
                       _SocialButton(
                         icon: Icons.g_mobiledata_rounded,
-                        onPressed: () {},
-                      ),
-                      SizedBox(width: 16.w),
-                      _SocialButton(
-                        icon: Icons.apple_rounded,
-                        onPressed: () {},
+                        onPressed: () {
+                           ref.read(authProvider.notifier).loginWithGoogle();
+                        },
                       ),
                     ],
                   ),

@@ -16,11 +16,13 @@ abstract class UserModel with _$UserModel {
     @JsonKey(name: 'phone') required String phone,
     @JsonKey(name: 'full_name') String? fullName,
     @JsonKey(name: 'avatar_url') String? avatarUrl,
-    @JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) required UserRole role,
+    @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson)
+    required UserRole role,
     @JsonKey(name: 'is_active') @Default(true) bool isActive,
   }) = _UserModel;
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
 
   /// Map DTO to Domain Entity
   UserEntity toEntity() {
@@ -35,18 +37,4 @@ abstract class UserModel with _$UserModel {
   }
 }
 
-/// Helper for mapping Database strings to ENUM
-UserRole _roleFromJson(String value) {
-  switch (value.toLowerCase()) {
-    case 'craftsman':
-      return UserRole.craftsman;
-    case 'admin':
-      return UserRole.admin;
-    default:
-      return UserRole.customer;
-  }
-}
-
-String _roleToJson(UserRole role) {
-  return role.name.toLowerCase();
-}
+String _roleToJson(UserRole role) => role.name;

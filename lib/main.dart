@@ -2,15 +2,20 @@
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:harafi/core/constants/supabase_constants.dart';
 import 'package:harafi/core/localization/generated/app_localizations.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/core/router/app_router.dart';
+import 'package:harafi/core/services/shared_prefs_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize SharedPreferences
+  final sharedPrefs = await SharedPreferences.getInstance();
 
   // Initialize Supabase BEFORE running the app
   await Supabase.initialize(
@@ -18,14 +23,33 @@ void main() async {
     anonKey: SupabaseConstants.supabaseAnonKey,
   );
 
-  runApp(const ProviderScope(child: MyApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sharedPrefs),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
-class MyApp extends ConsumerWidget {
+class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends ConsumerState<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+    // The auth status check is now handled implicitly inside AuthNotifier
+    // which listens to Supabase's onAuthStateChange stream!
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final appRouter = ref.watch(goRouterProvider);
 
     // ScreenUtilInit used to responsively size widgets across the app
@@ -49,12 +73,14 @@ class MyApp extends ConsumerWidget {
           ],
           supportedLocales: const [Locale('ar', ''), Locale('en', '')],
           locale: const Locale('ar', ''), // Default locale
-          // Force RTL text direction for the entire app globally
+          // Dynamically handle text direction based on current locale
           builder: (context, widget) {
-            return Directionality(
-              textDirection: TextDirection.rtl,
-              child: widget!,
-            );
+            final locale = Localizations.maybeLocaleOf(context);
+            final direction = locale?.languageCode == 'en'
+                ? TextDirection.ltr
+                : TextDirection.rtl;
+
+            return Directionality(textDirection: direction, child: widget!);
           },
           routerConfig: appRouter,
         );

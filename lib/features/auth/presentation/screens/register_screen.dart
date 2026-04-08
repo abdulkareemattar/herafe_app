@@ -4,6 +4,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:harafi/core/enums/app_routes_enums.dart';
 
+import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
+import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
+import 'package:harafi/core/enums/user_role_enums.dart';
+
 import 'package:harafi/core/localization/generated/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -38,14 +42,53 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   void _onRegister() {
     if (_formKey.currentState!.validate()) {
-      // TODO: Dispatch registration to AuthNotifier using all details
-      context.go(AppRoutes.home.path);
+      ref
+          .read(authProvider.notifier)
+          .register(
+            email: _emailController.text.trim(),
+            password: _passwordController.text.trim(),
+            fullName: _nameController.text.trim(),
+            phone: _phoneController.text.trim(),
+            role: _selectedRole == 'craftsman'
+                ? UserRole.craftsman
+                : UserRole.customer,
+          );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+    final authState = ref.watch(authProvider);
+
+    ref.listen(authProvider, (previous, next) {
+      next.maybeMap(
+        error: (e) {
+          debugPrint('❌ [UI Error] Registration Screen: ${e.message}');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(e.message),
+              backgroundColor: AppTheme.danger,
+            ),
+          );
+        },
+        orElse: () {},
+      );
+
+      next.maybeMap(
+        authenticated: (state) {
+          if (!state.user.isActive) {
+            context.goNamed(
+              AppRoutes.emailConfirmation.name,
+              extra: _emailController.text.trim(),
+            );
+          } else {
+            context.go(AppRoutes.home.path);
+          }
+        },
+        orElse: () {},
+      );
+    });
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -198,7 +241,14 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 SizedBox(height: 40.h),
 
                 // Register Button
-                AppButton(text: loc.registerButton, onPressed: _onRegister),
+                AppButton(
+                  text: loc.registerButton,
+                  isLoading: authState.maybeMap(
+                    loading: (_) => true,
+                    orElse: () => false,
+                  ),
+                  onPressed: _onRegister,
+                ),
                 SizedBox(height: 24.h),
 
                 // Footer (Login link)

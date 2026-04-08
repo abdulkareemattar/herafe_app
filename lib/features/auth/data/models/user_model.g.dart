@@ -11,7 +11,7 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   phone: json['phone'] as String,
   fullName: json['full_name'] as String?,
   avatarUrl: json['avatar_url'] as String?,
-  role: _roleFromJson(json['role'] as String),
+  role: UserRole.fromString(json['role'] as String?),
   isActive: json['is_active'] as bool? ?? true,
 );
 

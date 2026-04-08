@@ -63,7 +63,7 @@ import 'app_localizations_en.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,16 +86,16 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('en')
+    Locale('en'),
   ];
 
   /// No description provided for @appTitle.
@@ -295,6 +295,78 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر نوع الحساب'**
   String get selectRole;
+
+  /// No description provided for @completeProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إكمال الملف الشخصي'**
+  String get completeProfileTitle;
+
+  /// No description provided for @completeProfileSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرجاء إكمال البيانات التالية لنتمكن من تقديم أفضل تجربة لك.'**
+  String get completeProfileSubtitle;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ومتابعة'**
+  String get saveAndContinue;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن حرفي'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما مهنة الحرفي الذي تبحث عنه؟'**
+  String get searchHint;
+
+  /// No description provided for @ordersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get ordersTitle;
+
+  /// No description provided for @noOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طلبات حالياً'**
+  String get noOrders;
+
+  /// No description provided for @noOrdersSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'بادر بطلب أمهر الحرفيين لحل مشاكلك'**
+  String get noOrdersSub;
+
+  /// No description provided for @craftsmanProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف الحرفي'**
+  String get craftsmanProfile;
+
+  /// No description provided for @bookNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز الآن'**
+  String get bookNow;
+
+  /// No description provided for @reviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get reviews;
+
+  /// No description provided for @completedJobs.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعمال المنجزة'**
+  String get completedJobs;
 }
 
 class _AppLocalizationsDelegate
@@ -324,8 +396,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

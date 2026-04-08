@@ -2,9 +2,13 @@ import 'package:harafi/core/enums/user_role_enums.dart';
 
 enum AppRoutes {
   splash(path: '/splash', allowedRoles: []),
+  loginCallback(path: '/login-callback', allowedRoles: []),
+  completeProfile(path: '/complete-profile', allowedRoles: []),
   onboarding(path: '/onboarding', allowedRoles: []),
   login(path: '/login', allowedRoles: []),
   register(path: '/register', allowedRoles: []),
+  emailConfirmation(path: '/email_confirmation', allowedRoles: []),
+  forgotPassword(path: '/forgot_password', allowedRoles: []),
   otp(path: '/otp', allowedRoles: []),
 
   home(

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserModel {
 
-@JsonKey(name: 'id') String get id;@JsonKey(name: 'phone') String get phone;@JsonKey(name: 'full_name') String? get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl;@JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) UserRole get role;@JsonKey(name: 'is_active') bool get isActive;
+@JsonKey(name: 'id') String get id;@JsonKey(name: 'phone') String get phone;@JsonKey(name: 'full_name') String? get fullName;@JsonKey(name: 'avatar_url') String? get avatarUrl;@JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson) UserRole get role;@JsonKey(name: 'is_active') bool get isActive;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: 'id') String id,@JsonKey(name: 'phone') String phone,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) UserRole role,@JsonKey(name: 'is_active') bool isActive
+@JsonKey(name: 'id') String id,@JsonKey(name: 'phone') String phone,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson) UserRole role,@JsonKey(name: 'is_active') bool isActive
 });
 
 
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
 return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_that.isActive);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
 return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_that.isActive);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'id')  String id, @JsonKey(name: 'phone')  String phone, @JsonKey(name: 'full_name')  String? fullName, @JsonKey(name: 'avatar_url')  String? avatarUrl, @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson)  UserRole role, @JsonKey(name: 'is_active')  bool isActive)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
 return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_that.isActive);case _:
@@ -214,14 +214,14 @@ return $default(_that.id,_that.phone,_that.fullName,_that.avatarUrl,_that.role,_
 @JsonSerializable()
 
 class _UserModel extends UserModel {
-  const _UserModel({@JsonKey(name: 'id') required this.id, @JsonKey(name: 'phone') required this.phone, @JsonKey(name: 'full_name') this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, @JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) required this.role, @JsonKey(name: 'is_active') this.isActive = true}): super._();
+  const _UserModel({@JsonKey(name: 'id') required this.id, @JsonKey(name: 'phone') required this.phone, @JsonKey(name: 'full_name') this.fullName, @JsonKey(name: 'avatar_url') this.avatarUrl, @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson) required this.role, @JsonKey(name: 'is_active') this.isActive = true}): super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override@JsonKey(name: 'id') final  String id;
 @override@JsonKey(name: 'phone') final  String phone;
 @override@JsonKey(name: 'full_name') final  String? fullName;
 @override@JsonKey(name: 'avatar_url') final  String? avatarUrl;
-@override@JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) final  UserRole role;
+@override@JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson) final  UserRole role;
 @override@JsonKey(name: 'is_active') final  bool isActive;
 
 /// Create a copy of UserModel
@@ -257,7 +257,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: 'id') String id,@JsonKey(name: 'phone') String phone,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'role', fromJson: _roleFromJson, toJson: _roleToJson) UserRole role,@JsonKey(name: 'is_active') bool isActive
+@JsonKey(name: 'id') String id,@JsonKey(name: 'phone') String phone,@JsonKey(name: 'full_name') String? fullName,@JsonKey(name: 'avatar_url') String? avatarUrl,@JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson) UserRole role,@JsonKey(name: 'is_active') bool isActive
 });
 
 
