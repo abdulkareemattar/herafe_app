@@ -51,6 +51,10 @@ enum AppRoutes {
     path: '/craftsman-profile',
     allowedRoles: [UserRole.craftsman, UserRole.admin],
   ),
+  craftsmanStats(
+    path: '/craftsman-stats',
+    allowedRoles: [UserRole.craftsman, UserRole.admin],
+  ),
   craftsmanOnboarding(
     path: '/craftsman-onboarding',
     allowedRoles: [UserRole.craftsman, UserRole.admin],

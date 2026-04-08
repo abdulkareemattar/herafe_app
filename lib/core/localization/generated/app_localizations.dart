@@ -350,6 +350,12 @@ abstract class AppLocalizations {
   /// **'حسابي'**
   String get navProfile;
 
+  /// No description provided for @navStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحصائيات'**
+  String get navStats;
+
   /// No description provided for @ordersTitle.
   ///
   /// In ar, this message translates to:

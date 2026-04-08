@@ -17,6 +17,10 @@ import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/craftsman_home_screen.dart';
 import '../../features/main/presentation/screens/main_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/main/presentation/screens/main_craftsman_screen.dart';
+import '../../features/orders/presentation/screens/craftsman_orders_screen.dart';
+import '../../features/stats/presentation/screens/craftsman_stats_screen.dart';
+import '../../features/profile/presentation/screens/craftsman_profile_screen.dart';
 import '../../features/auth/presentation/providers/auth_state.dart';
 import '../../core/enums/user_role_enums.dart';
 
@@ -206,10 +210,48 @@ GoRouter goRouter(Ref ref) {
           return CraftsmanDetailsScreen(id: id);
         },
       ),
-      GoRoute(
-        path: AppRoutes.craftsmanHome.path,
-        name: AppRoutes.craftsmanHome.name,
-        builder: (context, state) => const CraftsmanHomeScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return MainCraftsmanScreen(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.craftsmanHome.path,
+                name: AppRoutes.craftsmanHome.name,
+                builder: (context, state) => const CraftsmanHomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.craftsmanOrders.path,
+                name: AppRoutes.craftsmanOrders.name,
+                builder: (context, state) => const CraftsmanOrdersScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.craftsmanStats.path,
+                name: AppRoutes.craftsmanStats.name,
+                builder: (context, state) => const CraftsmanStatsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.craftsmanProfile.path,
+                name: AppRoutes.craftsmanProfile.name,
+                builder: (context, state) => const CraftsmanProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.craftsmanOnboarding.path,

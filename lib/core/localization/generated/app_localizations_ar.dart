@@ -139,6 +139,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navProfile => 'حسابي';
 
   @override
+  String get navStats => 'الإحصائيات';
+
+  @override
   String get ordersTitle => 'طلباتي';
 
   @override

@@ -141,6 +141,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
+  String get navStats => 'Statistics';
+
+  @override
   String get ordersTitle => 'My Orders';
 
   @override
