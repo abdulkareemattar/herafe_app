@@ -326,6 +326,30 @@ abstract class AppLocalizations {
   /// **'ما مهنة الحرفي الذي تبحث عنه؟'**
   String get searchHint;
 
+  /// No description provided for @navHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get navHome;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث'**
+  String get navSearch;
+
+  /// No description provided for @navOrders.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطلبات'**
+  String get navOrders;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get navProfile;
+
   /// No description provided for @ordersTitle.
   ///
   /// In ar, this message translates to:

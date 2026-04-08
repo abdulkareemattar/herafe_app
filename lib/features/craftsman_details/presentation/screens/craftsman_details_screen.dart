@@ -15,7 +15,10 @@ class CraftsmanDetailsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
-        title: Text(loc.craftsmanProfile, style: const TextStyle(color: AppTheme.textPrimary)),
+        title: Text(
+          loc.craftsmanProfile,
+          style: const TextStyle(color: AppTheme.textPrimary),
+        ),
         centerTitle: true,
         backgroundColor: AppTheme.background,
         elevation: 0,
@@ -24,10 +27,7 @@ class CraftsmanDetailsScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24.r),
-          child: AppButton(
-            text: loc.bookNow,
-            onPressed: () {},
-          ),
+          child: AppButton(text: loc.bookNow, onPressed: () {}),
         ),
       ),
       body: SingleChildScrollView(
@@ -43,11 +43,15 @@ class CraftsmanDetailsScreen extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: AppTheme.border,
                   image: const DecorationImage(
-                    image: AssetImage('assets/images/craftsman_placeholder.png'),
+                    image: AssetImage(
+                      'assets/images/craftsman_placeholder.png',
+                    ),
                     fit: BoxFit.cover,
                   ),
                 ),
-                child: const Center(child: Icon(Icons.person, size: 64, color: AppTheme.surface)),
+                child: const Center(
+                  child: Icon(Icons.person, size: 64, color: AppTheme.surface),
+                ),
               ),
             ),
             SizedBox(height: 16.h),
@@ -72,8 +76,17 @@ class CraftsmanDetailsScreen extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                _StatCard(title: loc.completedJobs, value: '120+', icon: Icons.handyman_rounded),
-                _StatCard(title: loc.reviews, value: '4.8', icon: Icons.star_rounded, isRating: true),
+                _StatCard(
+                  title: loc.completedJobs,
+                  value: '120+',
+                  icon: Icons.handyman_rounded,
+                ),
+                _StatCard(
+                  title: loc.reviews,
+                  value: '4.8',
+                  icon: Icons.star_rounded,
+                  isRating: true,
+                ),
               ],
             ),
             SizedBox(height: 48.h),
@@ -151,7 +164,11 @@ class _StatCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(icon, color: isRating ? Colors.orange : AppTheme.primary, size: 32.r),
+          Icon(
+            icon,
+            color: isRating ? Colors.orange : AppTheme.primary,
+            size: 32.r,
+          ),
           SizedBox(height: 8.h),
           Text(
             value,
@@ -164,10 +181,7 @@ class _StatCard extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             title,
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: AppTheme.textSecondary,
-            ),
+            style: TextStyle(fontSize: 12.sp, color: AppTheme.textSecondary),
           ),
         ],
       ),

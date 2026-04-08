@@ -11,14 +11,8 @@ enum AppRoutes {
   forgotPassword(path: '/forgot_password', allowedRoles: []),
   otp(path: '/otp', allowedRoles: []),
 
-  home(
-    path: '/home',
-    allowedRoles: [UserRole.customer, UserRole.admin],
-  ),
-  search(
-    path: '/search',
-    allowedRoles: [UserRole.customer, UserRole.admin],
-  ),
+  home(path: '/home', allowedRoles: [UserRole.customer, UserRole.admin]),
+  search(path: '/search', allowedRoles: [UserRole.customer, UserRole.admin]),
   craftsmanDetails(
     path: '/craftsman/:id',
     allowedRoles: [UserRole.customer, UserRole.admin],
@@ -27,10 +21,7 @@ enum AppRoutes {
     path: '/new-order',
     allowedRoles: [UserRole.customer, UserRole.admin],
   ),
-  orders(
-    path: '/orders',
-    allowedRoles: [UserRole.customer, UserRole.admin],
-  ),
+  orders(path: '/orders', allowedRoles: [UserRole.customer, UserRole.admin]),
   orderDetails(
     path: '/order/:id',
     allowedRoles: [UserRole.customer, UserRole.admin],
@@ -70,7 +61,7 @@ enum AppRoutes {
     this.allowedRoles = const [
       UserRole.customer,
       UserRole.craftsman,
-      UserRole.admin
+      UserRole.admin,
     ],
   });
 

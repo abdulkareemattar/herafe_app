@@ -35,7 +35,11 @@ class SearchScreen extends StatelessWidget {
               AppTextField(
                 label: loc.searchTitle,
                 hint: loc.searchHint,
-                prefixIcon: Icon(Icons.search, size: 20.r, color: AppTheme.textHint),
+                prefixIcon: Icon(
+                  Icons.search,
+                  size: 20.r,
+                  color: AppTheme.textHint,
+                ),
               ),
               SizedBox(height: 32.h),
               Expanded(
@@ -43,7 +47,11 @@ class SearchScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.search_rounded, size: 80.r, color: AppTheme.border),
+                      Icon(
+                        Icons.search_rounded,
+                        size: 80.r,
+                        color: AppTheme.border,
+                      ),
                       SizedBox(height: 16.h),
                       Text(
                         loc.searchHint,

@@ -129,6 +129,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchHint => 'What profession do you need?';
 
   @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSearch => 'Search';
+
+  @override
+  String get navOrders => 'Orders';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
   String get ordersTitle => 'My Orders';
 
   @override

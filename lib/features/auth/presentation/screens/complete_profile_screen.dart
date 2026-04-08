@@ -13,7 +13,8 @@ class CompleteProfileScreen extends ConsumerStatefulWidget {
   const CompleteProfileScreen({super.key});
 
   @override
-  ConsumerState<CompleteProfileScreen> createState() => _CompleteProfileScreenState();
+  ConsumerState<CompleteProfileScreen> createState() =>
+      _CompleteProfileScreenState();
 }
 
 class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
@@ -38,10 +39,9 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
       return;
     }
     if (_formKey.currentState!.validate()) {
-      ref.read(completeProfileProvider.notifier).submitProfile(
-            _selectedRole!,
-            _phoneController.text.trim(),
-          );
+      ref
+          .read(completeProfileProvider.notifier)
+          .submitProfile(_selectedRole!, _phoneController.text.trim());
     }
   }
 
@@ -74,7 +74,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: 20.h),
-                
+
                 // Icon Header
                 Center(
                   child: Container(
@@ -91,37 +91,37 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                   ),
                 ),
                 SizedBox(height: 32.h),
-                
+
                 // Title & Subtitle
                 Text(
                   loc.completeProfileTitle,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 12.h),
                 Text(
                   loc.completeProfileSubtitle,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppTheme.textSecondary,
-                        height: 1.5,
-                      ),
+                    color: AppTheme.textSecondary,
+                    height: 1.5,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 40.h),
-                
+
                 // Role Selection
                 Text(
                   loc.selectRole,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
                 ),
                 SizedBox(height: 16.h),
-                
+
                 Row(
                   children: [
                     Expanded(
@@ -129,7 +129,8 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                         title: loc.customerRole,
                         icon: Icons.person_outline,
                         isSelected: _selectedRole == UserRole.customer,
-                        onTap: () => setState(() => _selectedRole = UserRole.customer),
+                        onTap: () =>
+                            setState(() => _selectedRole = UserRole.customer),
                       ),
                     ),
                     SizedBox(width: 16.w),
@@ -138,20 +139,25 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                         title: loc.craftsmanRole,
                         icon: Icons.handyman_outlined,
                         isSelected: _selectedRole == UserRole.craftsman,
-                        onTap: () => setState(() => _selectedRole = UserRole.craftsman),
+                        onTap: () =>
+                            setState(() => _selectedRole = UserRole.craftsman),
                       ),
                     ),
                   ],
                 ),
                 SizedBox(height: 32.h),
-                
+
                 // Phone Number
                 AppTextField(
                   controller: _phoneController,
                   label: loc.phoneLabel,
                   hint: loc.phoneHint,
                   keyboardType: TextInputType.phone,
-                  prefixIcon: Icon(Icons.phone_android_rounded, size: 20.r, color: AppTheme.textHint),
+                  prefixIcon: Icon(
+                    Icons.phone_android_rounded,
+                    size: 20.r,
+                    color: AppTheme.textHint,
+                  ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return loc.phoneHint;
@@ -163,7 +169,7 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                   },
                 ),
                 SizedBox(height: 48.h),
-                
+
                 // Submit Button
                 AppButton(
                   text: loc.saveAndContinue,
@@ -229,14 +235,16 @@ class _RoleCard extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: isSelected ? AppTheme.surface : AppTheme.textPrimary,
-                  ),
+                fontWeight: FontWeight.bold,
+                color: isSelected ? AppTheme.surface : AppTheme.textPrimary,
+              ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 8.h),
             Icon(
-              isSelected ? Icons.check_circle_rounded : Icons.radio_button_unchecked,
+              isSelected
+                  ? Icons.check_circle_rounded
+                  : Icons.radio_button_unchecked,
               size: 20.r,
               color: isSelected ? AppTheme.surface : AppTheme.border,
             ),

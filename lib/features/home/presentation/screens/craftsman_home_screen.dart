@@ -54,7 +54,11 @@ class CraftsmanHomeScreen extends ConsumerWidget {
                   CircleAvatar(
                     radius: 30.r,
                     backgroundColor: AppTheme.primary.withValues(alpha: 0.1),
-                    child: Icon(Icons.engineering, color: AppTheme.primary, size: 30.w),
+                    child: Icon(
+                      Icons.engineering,
+                      color: AppTheme.primary,
+                      size: 30.w,
+                    ),
                   ),
                   SizedBox(width: 16.w),
                   Expanded(
@@ -153,7 +157,7 @@ class CraftsmanHomeScreen extends ConsumerWidget {
                 ),
               ),
               SizedBox(height: 16.h),
-              
+
               // Dummy List of Requests
               ListView.builder(
                 shrinkWrap: true,
@@ -177,7 +181,10 @@ class CraftsmanHomeScreen extends ConsumerWidget {
                             color: AppTheme.background,
                             borderRadius: BorderRadius.circular(12.r),
                           ),
-                          child: Icon(Icons.build_circle_outlined, color: AppTheme.primary),
+                          child: Icon(
+                            Icons.build_circle_outlined,
+                            color: AppTheme.primary,
+                          ),
                         ),
                         SizedBox(width: 16.w),
                         Expanded(
@@ -203,7 +210,10 @@ class CraftsmanHomeScreen extends ConsumerWidget {
                             ],
                           ),
                         ),
-                        Icon(Icons.chevron_right, color: AppTheme.textSecondary),
+                        Icon(
+                          Icons.chevron_right,
+                          color: AppTheme.textSecondary,
+                        ),
                       ],
                     ),
                   );

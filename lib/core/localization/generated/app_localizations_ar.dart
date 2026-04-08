@@ -127,6 +127,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchHint => 'ما مهنة الحرفي الذي تبحث عنه؟';
 
   @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navSearch => 'البحث';
+
+  @override
+  String get navOrders => 'الطلبات';
+
+  @override
+  String get navProfile => 'حسابي';
+
+  @override
   String get ordersTitle => 'طلباتي';
 
   @override

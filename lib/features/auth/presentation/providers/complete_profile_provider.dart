@@ -13,29 +13,24 @@ class CompleteProfileNotifier extends _$CompleteProfileNotifier {
 
   Future<void> submitProfile(UserRole role, String phone) async {
     state = const AsyncLoading();
-    
+
     try {
       final supabase = ref.read(supabaseClientProvider);
       final session = supabase.auth.currentSession;
-      
+
       if (session != null && session.user.id.isNotEmpty) {
         await supabase.auth.updateUser(
-          UserAttributes(
-            data: {
-              'phone': phone,
-              'role': role.name,
-            },
-          ),
+          UserAttributes(data: {'phone': phone, 'role': role.name}),
         );
 
-        await supabase.from('profiles').update({
-          'phone': phone,
-          'role': role.name,
-        }).eq('id', session.user.id);
+        await supabase
+            .from('profiles')
+            .update({'phone': phone, 'role': role.name})
+            .eq('id', session.user.id);
       }
-      
+
       await ref.read(authProvider.notifier).checkAuthStatus();
-      
+
       state = const AsyncData(null);
     } catch (e, stackTrace) {
       state = AsyncError(e, stackTrace);

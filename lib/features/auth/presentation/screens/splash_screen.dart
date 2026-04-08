@@ -13,11 +13,7 @@ class SplashScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.handyman_rounded,
-              size: 80.w,
-              color: AppTheme.surface,
-            ),
+            Icon(Icons.handyman_rounded, size: 80.w, color: AppTheme.surface),
             SizedBox(height: 24.h),
             Text(
               'Herafe | حِرَفِي',

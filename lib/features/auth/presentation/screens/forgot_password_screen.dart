@@ -55,10 +55,13 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         unauthenticated: (_) {
           // If we successfully reset and are unauthenticated (which is the default onSuccess)
           // Also verify it transitioned from loading so we don't show snackbar on load
-          if (previous?.maybeMap(loading: (_) => true, orElse: () => false) == true) {
+          if (previous?.maybeMap(loading: (_) => true, orElse: () => false) ==
+              true) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('تم إرسال رابط إعادة تعيين كلمة المرور بنجاح! تحقق من بريدك.'),
+                content: Text(
+                  'تم إرسال رابط إعادة تعيين كلمة المرور بنجاح! تحقق من بريدك.',
+                ),
                 backgroundColor: AppTheme.success,
               ),
             );
@@ -100,18 +103,18 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   'نسيت كلمة المرور؟',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
                 ),
                 SizedBox(height: 16.h),
                 Text(
                   'أدخل بريدك الإلكتروني أدناه، وسنقوم بإرسال رابط لتعيين كلمة مرور جديدة.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: AppTheme.textSecondary,
-                        height: 1.5,
-                      ),
+                    color: AppTheme.textSecondary,
+                    height: 1.5,
+                  ),
                 ),
                 SizedBox(height: 48.h),
                 AppTextField(

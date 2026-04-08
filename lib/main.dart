@@ -25,9 +25,7 @@ void main() async {
 
   runApp(
     ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(sharedPrefs),
-      ],
+      overrides: [sharedPreferencesProvider.overrideWithValue(sharedPrefs)],
       child: const MyApp(),
     ),
   );
@@ -41,13 +39,6 @@ class MyApp extends ConsumerStatefulWidget {
 }
 
 class _MyAppState extends ConsumerState<MyApp> {
-  @override
-  void initState() {
-    super.initState();
-    // The auth status check is now handled implicitly inside AuthNotifier
-    // which listens to Supabase's onAuthStateChange stream!
-  }
-
   @override
   Widget build(BuildContext context) {
     final appRouter = ref.watch(goRouterProvider);

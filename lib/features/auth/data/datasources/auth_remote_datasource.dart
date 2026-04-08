@@ -48,9 +48,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         final profileModel = UserModel.fromJson(profile);
         // Supabase confirms email when emailConfirmedAt is not null
         // or we check if user has actual session / confirmed email
-        return profileModel.copyWith(
-          isActive: user.emailConfirmedAt != null,
-        );
+        return profileModel.copyWith(isActive: user.emailConfirmedAt != null);
       }
       debugPrint(
         '⚠️ [DB API] Response: Profile not found for userId: ${user.id}',
@@ -148,11 +146,10 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<void> resendConfirmationEmail({required String email}) async {
-    debugPrint('➡️ [Auth API] Request: resendConfirmationEmail | email: $email');
-    await _supabaseClient.auth.resend(
-      type: OtpType.signup,
-      email: email,
+    debugPrint(
+      '➡️ [Auth API] Request: resendConfirmationEmail | email: $email',
     );
+    await _supabaseClient.auth.resend(type: OtpType.signup, email: email);
   }
 
   @override

@@ -23,7 +23,9 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   void _listenToSupabaseAuth() {
-    final sub = ref.read(supabaseClientProvider).auth.onAuthStateChange.listen((data) {
+    final sub = ref.read(supabaseClientProvider).auth.onAuthStateChange.listen((
+      data,
+    ) {
       final event = data.event;
       if (event == AuthChangeEvent.signedIn ||
           event == AuthChangeEvent.signedOut ||
@@ -71,7 +73,8 @@ class AuthNotifier extends _$AuthNotifier {
 
   Future<void> loginWithGoogle() => _executeVoid(
     () => ref.read(loginWithGoogleUsecaseProvider)(),
-    onSuccess: const AuthState.loading(), // Supabase handles OAuth redirect state
+    onSuccess:
+        const AuthState.loading(), // Supabase handles OAuth redirect state
   );
 
   Future<void> register({

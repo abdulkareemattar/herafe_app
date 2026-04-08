@@ -15,6 +15,8 @@ import '../../features/craftsman_details/presentation/screens/craftsman_details_
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/craftsman_home_screen.dart';
+import '../../features/main/presentation/screens/main_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/auth/presentation/providers/auth_state.dart';
 import '../../core/enums/user_role_enums.dart';
 
@@ -30,8 +32,14 @@ GoRouter goRouter(Ref ref) {
   final routerListenable = ValueNotifier<bool>(true);
   ref.onDispose(routerListenable.dispose);
 
-  ref.listen(authProvider, (_, __) => routerListenable.value = !routerListenable.value);
-  ref.listen(onboardingStatusProvider, (_, __) => routerListenable.value = !routerListenable.value);
+  ref.listen(
+    authProvider,
+    (previous, next) => routerListenable.value = !routerListenable.value,
+  );
+  ref.listen(
+    onboardingStatusProvider,
+    (previous, next) => routerListenable.value = !routerListenable.value,
+  );
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
@@ -43,7 +51,9 @@ GoRouter goRouter(Ref ref) {
       final hasSeenOnboarding = ref.read(onboardingStatusProvider);
       final location = state.matchedLocation;
 
-      final isSplashRoute = location == AppRoutes.splash.path || location == AppRoutes.loginCallback.path;
+      final isSplashRoute =
+          location == AppRoutes.splash.path ||
+          location == AppRoutes.loginCallback.path;
       final isOnboardingRoute = location == AppRoutes.onboarding.path;
       final isGuestRoute = {
         AppRoutes.login.path,
@@ -57,27 +67,40 @@ GoRouter goRouter(Ref ref) {
         loading: (_) => isSplashRoute ? null : AppRoutes.splash.path,
         authenticated: (auth) {
           if (!auth.user.isActive) {
-            return location == AppRoutes.emailConfirmation.path ? null : AppRoutes.emailConfirmation.path;
+            return location == AppRoutes.emailConfirmation.path
+                ? null
+                : AppRoutes.emailConfirmation.path;
           }
           if (auth.user.phone.isEmpty) {
-            return location == AppRoutes.completeProfile.path ? null : AppRoutes.completeProfile.path;
+            return location == AppRoutes.completeProfile.path
+                ? null
+                : AppRoutes.completeProfile.path;
           }
 
           final isCraftsman = auth.user.role == UserRole.craftsman;
-          final targetHome = isCraftsman ? AppRoutes.craftsmanHome.path : AppRoutes.home.path;
+          final targetHome = isCraftsman
+              ? AppRoutes.craftsmanHome.path
+              : AppRoutes.home.path;
 
-          final isInvalidRoute = isSplashRoute || isGuestRoute || 
-                location == AppRoutes.completeProfile.path || 
-                location == AppRoutes.emailConfirmation.path;
-          final isWrongHome = (isCraftsman && location == AppRoutes.home.path) || 
-                              (!isCraftsman && location == AppRoutes.craftsmanHome.path);
+          final isInvalidRoute =
+              isSplashRoute ||
+              isGuestRoute ||
+              location == AppRoutes.completeProfile.path ||
+              location == AppRoutes.emailConfirmation.path;
+          final isWrongHome =
+              (isCraftsman && location == AppRoutes.home.path) ||
+              (!isCraftsman && location == AppRoutes.craftsmanHome.path);
 
           if (isInvalidRoute || isWrongHome) return targetHome;
           return null;
         },
         orElse: () {
-          if (!hasSeenOnboarding) return isOnboardingRoute ? null : AppRoutes.onboarding.path;
-          if (isOnboardingRoute || (!isGuestRoute && !isSplashRoute)) return AppRoutes.login.path;
+          if (!hasSeenOnboarding) {
+            return isOnboardingRoute ? null : AppRoutes.onboarding.path;
+          }
+          if (isOnboardingRoute || (!isGuestRoute && !isSplashRoute)) {
+            return AppRoutes.login.path;
+          }
           return null;
         },
       );
@@ -132,15 +155,48 @@ GoRouter goRouter(Ref ref) {
         builder: (context, state) =>
             const PlaceholderScreen(title: 'OTP Verification'),
       ),
-      GoRoute(
-        path: AppRoutes.home.path,
-        name: AppRoutes.home.name,
-        builder: (context, state) => const HomeScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.search.path,
-        name: AppRoutes.search.name,
-        builder: (context, state) => const SearchScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) {
+          return MainScreen(navigationShell: navigationShell);
+        },
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home.path,
+                name: AppRoutes.home.name,
+                builder: (context, state) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.search.path,
+                name: AppRoutes.search.name,
+                builder: (context, state) => const SearchScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.orders.path,
+                name: AppRoutes.orders.name,
+                builder: (context, state) => const OrdersScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile.path,
+                name: AppRoutes.profile.name,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: AppRoutes.craftsmanDetails.path,
@@ -149,11 +205,6 @@ GoRouter goRouter(Ref ref) {
           final id = state.pathParameters['id'] ?? '';
           return CraftsmanDetailsScreen(id: id);
         },
-      ),
-      GoRoute(
-        path: AppRoutes.orders.path,
-        name: AppRoutes.orders.name,
-        builder: (context, state) => const OrdersScreen(),
       ),
       GoRoute(
         path: AppRoutes.craftsmanHome.path,

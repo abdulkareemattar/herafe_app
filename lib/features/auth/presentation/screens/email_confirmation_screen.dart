@@ -10,10 +10,7 @@ import '../providers/auth_state.dart';
 class EmailConfirmationScreen extends ConsumerWidget {
   final String email;
 
-  const EmailConfirmationScreen({
-    super.key,
-    required this.email,
-  });
+  const EmailConfirmationScreen({super.key, required this.email});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,18 +65,18 @@ class EmailConfirmationScreen extends ConsumerWidget {
                 'تحقق من بريدك الإلكتروني',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.textPrimary,
-                    ),
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimary,
+                ),
               ),
               SizedBox(height: 16.h),
               Text(
                 'لقد قمنا بإرسال رابط تأكيد إلى بريدك الإلكتروني:\n$email\n\nالرجاء الضغط على الرابط لتفعيل حسابك.',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppTheme.textSecondary,
-                      height: 1.5,
-                    ),
+                  color: AppTheme.textSecondary,
+                  height: 1.5,
+                ),
               ),
               SizedBox(height: 48.h),
               AppButton(
@@ -110,9 +107,9 @@ class EmailConfirmationScreen extends ConsumerWidget {
                       },
                 style: TextButton.styleFrom(
                   foregroundColor: AppTheme.primary,
-                  textStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  textStyle: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 child: const Text('أعد إرسال الرابط'),
               ),

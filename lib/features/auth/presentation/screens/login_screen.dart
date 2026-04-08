@@ -215,7 +215,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       _SocialButton(
                         icon: Icons.g_mobiledata_rounded,
                         onPressed: () {
-                           ref.read(authProvider.notifier).loginWithGoogle();
+                          ref.read(authProvider.notifier).loginWithGoogle();
                         },
                       ),
                     ],

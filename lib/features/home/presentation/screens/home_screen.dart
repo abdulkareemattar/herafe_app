@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
+import 'package:harafi/features/home/presentation/providers/home_providers.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -11,6 +12,8 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
+    final categoriesAsync = ref.watch(categoriesProvider);
+    final topCraftsmenAsync = ref.watch(topCraftsmenProvider);
 
     final userName = authState.maybeWhen(
       authenticated: (user, _) => user.fullName ?? 'مستخدم',
@@ -50,15 +53,10 @@ class HomeScreen extends ConsumerWidget {
                         ),
                       ],
                     ),
-                    InkWell(
-                      onTap: () {
-                        // TODO: Navigate to Profile
-                      },
-                      child: CircleAvatar(
-                        radius: 24.r,
-                        backgroundColor: AppTheme.surface,
-                        child: Icon(Icons.person, color: AppTheme.primary),
-                      ),
+                    CircleAvatar(
+                      radius: 24.r,
+                      backgroundColor: AppTheme.surface,
+                      child: Icon(Icons.person, color: AppTheme.primary),
                     ),
                   ],
                 ),
@@ -79,7 +77,11 @@ class HomeScreen extends ConsumerWidget {
                   child: Row(
                     children: [
                       SizedBox(width: 16.w),
-                      Icon(Icons.search, color: AppTheme.textSecondary, size: 24.w),
+                      Icon(
+                        Icons.search,
+                        color: AppTheme.textSecondary,
+                        size: 24.w,
+                      ),
                       SizedBox(width: 12.w),
                       Expanded(
                         child: Text(
@@ -136,39 +138,51 @@ class HomeScreen extends ConsumerWidget {
             // Categories List
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 100.h,
-                child: ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 24.w),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 4,
-                  separatorBuilder: (context, _) => SizedBox(width: 16.w),
-                  itemBuilder: (context, index) {
-                    final categories = ['كهرباء', 'سباكة', 'نجارة', 'دهان'];
-                    final icons = [Icons.lightbulb_outline, Icons.water_drop_outlined, Icons.handyman_outlined, Icons.format_paint_outlined];
-                    return Column(
-                      children: [
-                        Container(
-                          width: 64.w,
-                          height: 64.h,
-                          decoration: BoxDecoration(
-                            color: AppTheme.surface,
-                            borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppTheme.border),
-                          ),
-                          child: Icon(icons[index], color: AppTheme.primary),
+                height: categoriesAsync.maybeWhen(data: (d) => d.isEmpty ? 0 : 100.h, orElse: () => 100.h),
+                child: categoriesAsync.when(
+                  data: (categories) {
+                    if (categories.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'لا يوجد تصنيفات حالياً',
+                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.sp),
                         ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          categories[index],
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.textPrimary,
-                          ),
-                        ),
-                      ],
+                      );
+                    }
+                    return ListView.separated(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      scrollDirection: Axis.horizontal,
+                      itemCount: categories.length,
+                      separatorBuilder: (context, _) => SizedBox(width: 16.w),
+                      itemBuilder: (context, index) {
+                        return Column(
+                          children: [
+                            Container(
+                              width: 64.w,
+                              height: 64.h,
+                              decoration: BoxDecoration(
+                                color: AppTheme.surface,
+                                borderRadius: BorderRadius.circular(16.r),
+                                border: Border.all(color: AppTheme.border),
+                              ),
+                              child: Icon(Icons.category_outlined, color: AppTheme.primary),
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              categories[index].name,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.textPrimary,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     );
                   },
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (err, stack) => Center(child: Text('خطأ في جلب التصنيفات')),
                 ),
               ),
             ),
@@ -201,95 +215,111 @@ class HomeScreen extends ConsumerWidget {
               ),
             ),
 
-            // Dummy Craftsmen List
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-                    child: Container(
-                      padding: EdgeInsets.all(16.w),
-                      decoration: BoxDecoration(
-                        color: AppTheme.surface,
-                        borderRadius: BorderRadius.circular(16.r),
-                        border: Border.all(color: AppTheme.border),
-                      ),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 32.r,
-                            backgroundColor: AppTheme.background,
-                            backgroundImage: const NetworkImage('https://i.pravatar.cc/150?img=11'),
-                          ),
-                          SizedBox(width: 16.w),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'أحمد كهربائي',
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppTheme.textPrimary,
-                                  ),
-                                ),
-                                SizedBox(height: 4.h),
-                                Text(
-                                  'خبير تمديدات وتصليح أعطال',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    color: AppTheme.textSecondary,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                SizedBox(height: 8.h),
-                                Row(
-                                  children: [
-                                    Icon(Icons.star_rounded, color: Colors.amber, size: 16.w),
-                                    SizedBox(width: 4.w),
-                                    Text(
-                                      '4.8',
-                                      style: TextStyle(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppTheme.textPrimary,
-                                      ),
-                                    ),
-                                    SizedBox(width: 16.w),
-                                    Icon(Icons.monetization_on_outlined, color: AppTheme.primary, size: 16.w),
-                                    SizedBox(width: 4.w),
-                                    Text(
-                                      'من 50\$',
-                                      style: TextStyle(
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: AppTheme.primary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+            // Dynamic Craftsmen List
+            topCraftsmenAsync.when(
+              data: (craftsmen) {
+                if (craftsmen.isEmpty) {
+                  return SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.all(24.w),
+                      child: Center(
+                        child: Text(
+                          'لا يوجد حرفيين متاحين حالياً',
+                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.sp),
+                        ),
                       ),
                     ),
                   );
-                },
-                childCount: 5,
+                }
+                return SliverList(
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final item = craftsmen[index];
+                    return Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                      child: Container(
+                        padding: EdgeInsets.all(16.w),
+                        decoration: BoxDecoration(
+                          color: AppTheme.surface,
+                          borderRadius: BorderRadius.circular(16.r),
+                          border: Border.all(color: AppTheme.border),
+                        ),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 32.r,
+                              backgroundColor: AppTheme.background,
+                              child: Icon(Icons.person, color: AppTheme.textSecondary),
+                            ),
+                            SizedBox(width: 16.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    item.name,
+                                    style: TextStyle(
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppTheme.textPrimary,
+                                    ),
+                                  ),
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    item.profession,
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      color: AppTheme.textSecondary,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  SizedBox(height: 8.h),
+                                  Row(
+                                    children: [
+                                      Icon(Icons.star_rounded, color: Colors.amber, size: 16.w),
+                                      SizedBox(width: 4.w),
+                                      Text(
+                                        item.rating.toString(),
+                                        style: TextStyle(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppTheme.textPrimary,
+                                        ),
+                                      ),
+                                      SizedBox(width: 16.w),
+                                      Icon(Icons.monetization_on_outlined, color: AppTheme.primary, size: 16.w),
+                                      SizedBox(width: 4.w),
+                                      Text(
+                                        item.priceStartingFrom,
+                                        style: TextStyle(
+                                          fontSize: 12.sp,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppTheme.primary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }, childCount: craftsmen.length),
+                );
+              },
+              loading: () => const SliverToBoxAdapter(
+                child: Center(child: CircularProgressIndicator()),
+              ),
+              error: (err, stack) => const SliverToBoxAdapter(
+                child: Center(child: Text('حدث خطأ أثناء جلب الحرفيين')),
               ),
             ),
             SliverToBoxAdapter(child: SizedBox(height: 100.h)), // Bottom padding
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => ref.read(authProvider.notifier).logout(),
-        child: const Icon(Icons.logout_rounded),
-      ),
     );
   }
 }
-

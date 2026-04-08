@@ -71,7 +71,9 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, void>> resendConfirmationEmail({required String email}) {
+  Future<Either<Failure, void>> resendConfirmationEmail({
+    required String email,
+  }) {
     return _handleExceptions(
       () => remoteDataSource.resendConfirmationEmail(email: email),
       'فشل إعادة إرسال رابط التأكيد.',
