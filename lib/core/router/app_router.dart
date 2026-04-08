@@ -30,7 +30,6 @@ GoRouter goRouter(Ref ref) {
   final routerListenable = ValueNotifier<bool>(true);
   ref.onDispose(routerListenable.dispose);
 
-  // Make GoRouter react to auth state and onboarding state changes
   ref.listen(authProvider, (_, __) => routerListenable.value = !routerListenable.value);
   ref.listen(onboardingStatusProvider, (_, __) => routerListenable.value = !routerListenable.value);
 
@@ -44,7 +43,6 @@ GoRouter goRouter(Ref ref) {
       final hasSeenOnboarding = ref.read(onboardingStatusProvider);
       final location = state.matchedLocation;
 
-      // 1. Define distinct route groups to simplify conditions
       final isSplashRoute = location == AppRoutes.splash.path || location == AppRoutes.loginCallback.path;
       final isOnboardingRoute = location == AppRoutes.onboarding.path;
       final isGuestRoute = {
@@ -55,53 +53,32 @@ GoRouter goRouter(Ref ref) {
       }.contains(location);
 
       return authState.maybeMap(
-        // While initializing or loading, hold on the Splash screen
         initial: (_) => isSplashRoute ? null : AppRoutes.splash.path,
         loading: (_) => isSplashRoute ? null : AppRoutes.splash.path,
-
-        // If authenticated, process the user requirements
-        authenticated: (state) {
-          // A: Missing Email Confirmation
-          if (!state.user.isActive) {
+        authenticated: (auth) {
+          if (!auth.user.isActive) {
             return location == AppRoutes.emailConfirmation.path ? null : AppRoutes.emailConfirmation.path;
           }
-          
-          // B: Missing Profile Data (Social Logins)
-          if (state.user.phone.isEmpty) {
+          if (auth.user.phone.isEmpty) {
             return location == AppRoutes.completeProfile.path ? null : AppRoutes.completeProfile.path;
           }
 
-          // C: User is fully ready. Determine their assigned home page
-          final isCraftsman = state.user.role == UserRole.craftsman;
+          final isCraftsman = auth.user.role == UserRole.craftsman;
           final targetHome = isCraftsman ? AppRoutes.craftsmanHome.path : AppRoutes.home.path;
 
-          // Prevent access to Guest, Auth screens, or the wrong Role-Home screen
-          final isTryingToAccessGuestOrProfileSetup = isSplashRoute || isGuestRoute || 
+          final isInvalidRoute = isSplashRoute || isGuestRoute || 
                 location == AppRoutes.completeProfile.path || 
                 location == AppRoutes.emailConfirmation.path;
-          final isTryingToAccessWrongHome = (isCraftsman && location == AppRoutes.home.path) || 
-                                            (!isCraftsman && location == AppRoutes.craftsmanHome.path);
+          final isWrongHome = (isCraftsman && location == AppRoutes.home.path) || 
+                              (!isCraftsman && location == AppRoutes.craftsmanHome.path);
 
-          if (isTryingToAccessGuestOrProfileSetup || isTryingToAccessWrongHome) {
-            return targetHome;
-          }
-
-          return null; // Proceed.
+          if (isInvalidRoute || isWrongHome) return targetHome;
+          return null;
         },
-
-        // Unauthenticated or Error: Must be on a guest-allowed route. 
         orElse: () {
-          // Check onboarding first before anything else
-          if (!hasSeenOnboarding) {
-            return isOnboardingRoute ? null : AppRoutes.onboarding.path;
-          }
-          
-          // If they saw onboarding, redirect them to login if they try to view onboarding again or navigate somewhere invalid
-          if (isOnboardingRoute || (!isGuestRoute && !isSplashRoute)) {
-            return AppRoutes.login.path;
-          }
-
-          return null; // Allowed guest route
+          if (!hasSeenOnboarding) return isOnboardingRoute ? null : AppRoutes.onboarding.path;
+          if (isOnboardingRoute || (!isGuestRoute && !isSplashRoute)) return AppRoutes.login.path;
+          return null;
         },
       );
     },
@@ -111,8 +88,6 @@ GoRouter goRouter(Ref ref) {
         name: AppRoutes.splash.name,
         builder: (context, state) => const SplashScreen(),
       ),
-      // Dummy route specifically to accept the auth callback deep link
-      // Since supabase processes the URI internally, we just show a splash screen here
       GoRoute(
         path: AppRoutes.loginCallback.path,
         name: AppRoutes.loginCallback.name,
