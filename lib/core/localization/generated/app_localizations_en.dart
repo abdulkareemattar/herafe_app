@@ -163,4 +163,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completedJobs => 'Completed Jobs';
+
+  @override
+  String get validationRequired => 'This field is required';
 }

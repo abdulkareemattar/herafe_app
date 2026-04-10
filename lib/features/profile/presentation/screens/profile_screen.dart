@@ -10,11 +10,14 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
-    
+
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
-        title: Text(loc.navProfile, style: TextStyle(color: AppTheme.textPrimary)),
+        title: Text(
+          loc.navProfile,
+          style: TextStyle(color: AppTheme.textPrimary),
+        ),
         backgroundColor: AppTheme.surface,
         elevation: 0,
       ),
@@ -22,7 +25,10 @@ class ProfileScreen extends ConsumerWidget {
         child: ElevatedButton(
           onPressed: () => ref.read(authProvider.notifier).logout(),
           style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-          child: Text('تسجيل الخروج', style: TextStyle(color: AppTheme.surface)),
+          child: Text(
+            'تسجيل الخروج',
+            style: TextStyle(color: AppTheme.surface),
+          ),
         ),
       ),
     );

@@ -4,6 +4,10 @@ enum AppRoutes {
   splash(path: '/splash', allowedRoles: []),
   loginCallback(path: '/login-callback', allowedRoles: []),
   completeProfile(path: '/complete-profile', allowedRoles: []),
+  completeCraftsmanProfile(
+    path: '/complete-craftsman-profile',
+    allowedRoles: [],
+  ),
   onboarding(path: '/onboarding', allowedRoles: []),
   login(path: '/login', allowedRoles: []),
   register(path: '/register', allowedRoles: []),
@@ -53,10 +57,6 @@ enum AppRoutes {
   ),
   craftsmanStats(
     path: '/craftsman-stats',
-    allowedRoles: [UserRole.craftsman, UserRole.admin],
-  ),
-  craftsmanOnboarding(
-    path: '/craftsman-onboarding',
     allowedRoles: [UserRole.craftsman, UserRole.admin],
   );
 

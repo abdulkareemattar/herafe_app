@@ -49,5 +49,6 @@
   "craftsmanProfile": "ملف الحرفي",
   "bookNow": "احجز الآن",
   "reviews": "التقييمات",
-  "completedJobs": "الأعمال المنجزة"
+  "completedJobs": "الأعمال المنجزة",
+  "validationRequired": "هذا الحقل مطلوب"
 }

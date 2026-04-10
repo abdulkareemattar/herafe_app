@@ -1,5 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:harafi/features/auth/presentation/screens/finish_craftsman_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../features/auth/presentation/screens/onboarding_screen.dart';
@@ -9,17 +10,18 @@ import '../../features/auth/presentation/screens/email_confirmation_screen.dart'
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
 import '../../features/auth/presentation/screens/complete_profile_screen.dart';
-import '../../features/search/presentation/screens/search_screen.dart';
-import '../../features/orders/presentation/screens/orders_screen.dart';
-import '../../features/craftsman_details/presentation/screens/craftsman_details_screen.dart';
+import '../../features/craftsmen/presentation/screens/search_screen.dart';
+import '../../features/orders/presentation/screens/customer/orders_screen.dart';
+import '../../features/orders/presentation/screens/customer/new_order_screen.dart';
+import '../../features/craftsmen/presentation/screens/craftsman_details_screen.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/craftsman_home_screen.dart';
 import '../../features/main/presentation/screens/main_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/main/presentation/screens/main_craftsman_screen.dart';
-import '../../features/orders/presentation/screens/craftsman_orders_screen.dart';
-import '../../features/stats/presentation/screens/craftsman_stats_screen.dart';
+import '../../features/orders/presentation/screens/craftsman/craftsman_orders_screen.dart';
+import '../../features/profile/presentation/screens/craftsman_stats_screen.dart';
 import '../../features/profile/presentation/screens/craftsman_profile_screen.dart';
 import '../../features/auth/presentation/providers/auth_state.dart';
 import '../../core/enums/user_role_enums.dart';
@@ -82,6 +84,12 @@ GoRouter goRouter(Ref ref) {
           }
 
           final isCraftsman = auth.user.role == UserRole.craftsman;
+          if (isCraftsman && !auth.user.hasCraftsmanProfile) {
+            return location == AppRoutes.completeCraftsmanProfile.path
+                ? null
+                : AppRoutes.completeCraftsmanProfile.path;
+          }
+
           final targetHome = isCraftsman
               ? AppRoutes.craftsmanHome.path
               : AppRoutes.home.path;
@@ -90,6 +98,7 @@ GoRouter goRouter(Ref ref) {
               isSplashRoute ||
               isGuestRoute ||
               location == AppRoutes.completeProfile.path ||
+              location == AppRoutes.completeCraftsmanProfile.path ||
               location == AppRoutes.emailConfirmation.path;
           final isWrongHome =
               (isCraftsman && location == AppRoutes.home.path) ||
@@ -102,7 +111,7 @@ GoRouter goRouter(Ref ref) {
           if (!hasSeenOnboarding) {
             return isOnboardingRoute ? null : AppRoutes.onboarding.path;
           }
-          if (isOnboardingRoute || (!isGuestRoute && !isSplashRoute)) {
+          if (isOnboardingRoute || (!isGuestRoute)) {
             return AppRoutes.login.path;
           }
           return null;
@@ -157,7 +166,7 @@ GoRouter goRouter(Ref ref) {
         path: AppRoutes.otp.path,
         name: AppRoutes.otp.name,
         builder: (context, state) =>
-            const PlaceholderScreen(title: 'OTP Verification'),
+            Scaffold(appBar: AppBar(title: const Text('OTP Verification'))),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -201,6 +210,14 @@ GoRouter goRouter(Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.newOrder.path,
+        name: AppRoutes.newOrder.name,
+        builder: (context, state) {
+          final craftsmanId = state.extra as String? ?? '';
+          return NewOrderScreen(craftsmanId: craftsmanId);
+        },
       ),
       GoRoute(
         path: AppRoutes.craftsmanDetails.path,
@@ -254,29 +271,10 @@ GoRouter goRouter(Ref ref) {
         ],
       ),
       GoRoute(
-        path: AppRoutes.craftsmanOnboarding.path,
-        name: AppRoutes.craftsmanOnboarding.name,
-        builder: (context, state) =>
-            const PlaceholderScreen(title: 'Complete Craftsman Profile'),
+        path: AppRoutes.completeCraftsmanProfile.path,
+        name: AppRoutes.completeCraftsmanProfile.name,
+        builder: (context, state) => const CompleteCraftsmanProfileScreen(),
       ),
     ],
   );
-}
-
-class PlaceholderScreen extends StatelessWidget {
-  final String title;
-  const PlaceholderScreen({super.key, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Text(
-          '$title Screen',
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-      ),
-    );
-  }
 }

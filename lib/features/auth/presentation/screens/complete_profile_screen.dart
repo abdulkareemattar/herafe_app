@@ -5,50 +5,20 @@ import 'package:harafi/core/enums/user_role_enums.dart';
 import 'package:harafi/core/localization/generated/app_localizations.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/features/auth/presentation/providers/complete_profile_provider.dart';
+import 'package:harafi/features/auth/presentation/providers/complete_profile_form_provider.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
 import 'package:harafi/shared/widgets/app_button.dart';
 import 'package:harafi/shared/widgets/app_text_field.dart';
 
-class CompleteProfileScreen extends ConsumerStatefulWidget {
+class CompleteProfileScreen extends ConsumerWidget {
   const CompleteProfileScreen({super.key});
 
   @override
-  ConsumerState<CompleteProfileScreen> createState() =>
-      _CompleteProfileScreenState();
-}
-
-class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
-  final _phoneController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-  UserRole? _selectedRole;
-
-  @override
-  void dispose() {
-    _phoneController.dispose();
-    super.dispose();
-  }
-
-  void _onSubmit() {
-    if (_selectedRole == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.selectRole),
-          backgroundColor: AppTheme.danger,
-        ),
-      );
-      return;
-    }
-    if (_formKey.currentState!.validate()) {
-      ref
-          .read(completeProfileProvider.notifier)
-          .submitProfile(_selectedRole!, _phoneController.text.trim());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final loc = AppLocalizations.of(context)!;
     final state = ref.watch(completeProfileProvider);
+    final form = ref.watch(completeProfileFormProvider);
 
     ref.listen(completeProfileProvider, (prev, next) {
       next.whenOrNull(
@@ -68,8 +38,8 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
-          child: Form(
-            key: _formKey,
+          child: ReactiveForm(
+            formGroup: form,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -122,34 +92,38 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                 ),
                 SizedBox(height: 16.h),
 
-                Row(
-                  children: [
-                    Expanded(
-                      child: _RoleCard(
-                        title: loc.customerRole,
-                        icon: Icons.person_outline,
-                        isSelected: _selectedRole == UserRole.customer,
-                        onTap: () =>
-                            setState(() => _selectedRole = UserRole.customer),
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: _RoleCard(
-                        title: loc.craftsmanRole,
-                        icon: Icons.handyman_outlined,
-                        isSelected: _selectedRole == UserRole.craftsman,
-                        onTap: () =>
-                            setState(() => _selectedRole = UserRole.craftsman),
-                      ),
-                    ),
-                  ],
+                ReactiveValueListenableBuilder<UserRole>(
+                  formControlName: 'role',
+                  builder: (context, control, child) {
+                    final selectedRole = control.value;
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: _RoleCard(
+                            title: loc.customerRole,
+                            icon: Icons.person_outline,
+                            isSelected: selectedRole == UserRole.customer,
+                            onTap: () => control.value = UserRole.customer,
+                          ),
+                        ),
+                        SizedBox(width: 16.w),
+                        Expanded(
+                          child: _RoleCard(
+                            title: loc.craftsmanRole,
+                            icon: Icons.handyman_outlined,
+                            isSelected: selectedRole == UserRole.craftsman,
+                            onTap: () => control.value = UserRole.craftsman,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
                 SizedBox(height: 32.h),
 
                 // Phone Number
-                AppTextField(
-                  controller: _phoneController,
+                AppTextField<String>(
+                  formControlName: 'phone',
                   label: loc.phoneLabel,
                   hint: loc.phoneHint,
                   keyboardType: TextInputType.phone,
@@ -158,23 +132,47 @@ class _CompleteProfileScreenState extends ConsumerState<CompleteProfileScreen> {
                     size: 20.r,
                     color: AppTheme.textHint,
                   ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return loc.phoneHint;
-                    }
-                    if (value.length < 8) {
-                      return 'رقم الهاتف يجب أن يكون 8 أرقام على الأقل';
-                    }
-                    return null;
+                  validationMessages: {
+                    ValidationMessage.required: (error) => loc.phoneHint,
+                    ValidationMessage.minLength: (error) =>
+                        'رقم الهاتف يجب أن يكون 8 أرقام على الأقل',
                   },
                 ),
                 SizedBox(height: 48.h),
 
                 // Submit Button
-                AppButton(
-                  text: loc.saveAndContinue,
-                  onPressed: state.isLoading ? () {} : _onSubmit,
-                  isLoading: state.isLoading,
+                ReactiveFormConsumer(
+                  builder: (context, formGroup, child) {
+                    return AppButton(
+                      text: loc.saveAndContinue,
+                      isLoading: state.isLoading,
+                      onPressed: state.isLoading
+                          ? () {}
+                          : () {
+                              if (formGroup.control('role').value == null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(loc.selectRole),
+                                    backgroundColor: AppTheme.danger,
+                                  ),
+                                );
+                                return;
+                              }
+
+                              if (formGroup.valid) {
+                                final role =
+                                    formGroup.control('role').value as UserRole;
+                                final phone =
+                                    formGroup.control('phone').value as String;
+                                ref
+                                    .read(completeProfileProvider.notifier)
+                                    .submitProfile(role, phone);
+                              } else {
+                                formGroup.markAllAsTouched();
+                              }
+                            },
+                    );
+                  },
                 ),
               ],
             ),

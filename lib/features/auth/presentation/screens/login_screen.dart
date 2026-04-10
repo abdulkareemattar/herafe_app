@@ -1,11 +1,13 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:harafi/core/enums/app_routes_enums.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
 import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
+import 'package:harafi/features/auth/presentation/providers/login_form_provider.dart';
 
 import 'package:harafi/core/localization/generated/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -21,23 +23,15 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
   bool _obscurePassword = true;
 
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  void _onLogin() {
-    if (_formKey.currentState!.validate()) {
-      ref
-          .read(authProvider.notifier)
-          .login(_emailController.text.trim(), _passwordController.text.trim());
+  void _onLogin(FormGroup form) {
+    if (form.valid) {
+      final email = form.control('email').value as String;
+      final password = form.control('password').value as String;
+      ref.read(authProvider.notifier).login(email.trim(), password.trim());
+    } else {
+      form.markAllAsTouched();
     }
   }
 
@@ -45,24 +39,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final authState = ref.watch(authProvider);
+    final form = ref.watch(loginFormProvider);
 
     ref.listen(authProvider, (previous, next) {
-      next.maybeMap(
-        error: (e) {
-          debugPrint('❌ [UI Error] Login Screen: ${e.message}');
+      next.whenOrNull(
+        error: (message) {
+          debugPrint('❌ [UI Error] Login Screen: $message');
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(e.message),
-              backgroundColor: AppTheme.danger,
-            ),
+            SnackBar(content: Text(message), backgroundColor: AppTheme.danger),
           );
         },
-        orElse: () {},
-      );
-
-      next.maybeMap(
-        authenticated: (_) => context.go(AppRoutes.home.path),
-        orElse: () {},
+        authenticated: (user, profileCompleted) =>
+            context.go(AppRoutes.home.path),
       );
     });
 
@@ -72,8 +60,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: Center(
           child: SingleChildScrollView(
             padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
-            child: Form(
-              key: _formKey,
+            child: ReactiveForm(
+              formGroup: form,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -107,7 +95,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                   // Fields
                   AppTextField(
-                    controller: _emailController,
+                    formControlName: 'email',
                     label: loc.emailLabel,
                     hint: loc.emailHint,
                     keyboardType: TextInputType.emailAddress,
@@ -115,16 +103,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       Icons.email_outlined,
                       color: AppTheme.textSecondary,
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return loc.emailHint;
-                      }
-                      return null;
+                    validationMessages: {
+                      ValidationMessage.required: (error) => loc.emailHint,
+                      ValidationMessage.email: (error) => loc.emailHint,
                     },
                   ),
                   SizedBox(height: 20.h),
                   AppTextField(
-                    controller: _passwordController,
+                    formControlName: 'password',
                     label: loc.passwordLabel,
                     hint: loc.passwordHint,
                     isPassword: _obscurePassword,
@@ -145,11 +131,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         });
                       },
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return loc.passwordHint;
-                      }
-                      return null;
+                    validationMessages: {
+                      ValidationMessage.required: (error) => loc.passwordHint,
+                      ValidationMessage.minLength: (error) => loc.passwordHint,
                     },
                   ),
                   SizedBox(height: 12.h),
@@ -181,11 +165,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   // Login Button
                   AppButton(
                     text: loc.loginButton,
-                    isLoading: authState.maybeMap(
-                      loading: (_) => true,
+                    isLoading: authState.maybeWhen(
+                      loading: () => true,
                       orElse: () => false,
                     ),
-                    onPressed: _onLogin,
+                    onPressed: () => _onLogin(form),
                   ),
                   SizedBox(height: 24.h),
 

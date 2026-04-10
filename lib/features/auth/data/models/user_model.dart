@@ -19,6 +19,7 @@ abstract class UserModel with _$UserModel {
     @JsonKey(name: 'role', fromJson: UserRole.fromString, toJson: _roleToJson)
     required UserRole role,
     @JsonKey(name: 'is_active') @Default(true) bool isActive,
+    @Default(false) bool hasCraftsmanProfile,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -33,6 +34,7 @@ abstract class UserModel with _$UserModel {
       avatarUrl: avatarUrl,
       role: role,
       isActive: isActive,
+      hasCraftsmanProfile: hasCraftsmanProfile,
     );
   }
 }

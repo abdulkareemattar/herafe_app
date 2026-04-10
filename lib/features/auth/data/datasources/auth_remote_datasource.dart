@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:harafi/core/constants/supabase_constants.dart';
+import 'package:harafi/core/constants/app_constants.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:harafi/features/auth/data/models/user_model.dart';
 import 'package:harafi/core/enums/user_role_enums.dart';
@@ -46,9 +46,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       if (profile != null) {
         debugPrint('✅ [DB API] Response: Profile found | data: $profile');
         final profileModel = UserModel.fromJson(profile);
+
+        bool hasCraftsmanProfile = false;
+        if (profileModel.role == UserRole.craftsman) {
+          final craftsmanProfile = await _supabaseClient
+              .from('craftsman_profiles')
+              .select('id')
+              .eq('user_id', user.id)
+              .maybeSingle();
+          hasCraftsmanProfile = craftsmanProfile != null;
+        }
+
         // Supabase confirms email when emailConfirmedAt is not null
         // or we check if user has actual session / confirmed email
-        return profileModel.copyWith(isActive: user.emailConfirmedAt != null);
+        return profileModel.copyWith(
+          isActive: user.emailConfirmedAt != null,
+          hasCraftsmanProfile: hasCraftsmanProfile,
+        );
       }
       debugPrint(
         '⚠️ [DB API] Response: Profile not found for userId: ${user.id}',
@@ -65,12 +79,27 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
     final meta = user.userMetadata ?? {};
     debugPrint('ℹ️ [DB API] Fallback: Using JWT metadata | meta: $meta');
+
+    final role = UserRole.fromString(meta['role']);
+    bool hasCraftsmanProfile = false;
+    if (role == UserRole.craftsman) {
+      try {
+        final craftsmanProfile = await _supabaseClient
+            .from('craftsman_profiles')
+            .select('id')
+            .eq('user_id', user.id)
+            .maybeSingle();
+        hasCraftsmanProfile = craftsmanProfile != null;
+      } catch (_) {}
+    }
+
     return UserModel(
       id: user.id,
       phone: meta['phone'] ?? '',
       fullName: meta['full_name'] ?? 'مستخدم',
-      role: UserRole.fromString(meta['role']),
+      role: role,
       isActive: user.emailConfirmedAt != null,
+      hasCraftsmanProfile: hasCraftsmanProfile,
     );
   }
 
@@ -140,7 +169,13 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   @override
   Future<void> logout() async {
     debugPrint('➡️ [Auth API] Request: signOut');
-    await _supabaseClient.auth.signOut();
+    try {
+      await _supabaseClient.auth.signOut().timeout(const Duration(seconds: 3));
+    } catch (_) {
+      try {
+        await _supabaseClient.auth.signOut(scope: SignOutScope.local);
+      } catch (_) {}
+    }
     debugPrint('✅ [Auth API] Response: signOut success');
   }
 
@@ -163,7 +198,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     debugPrint('➡️ [Auth API] Request: loginWithGoogle');
     await _supabaseClient.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: SupabaseConstants.googleOAuthRedirectUrl,
+      redirectTo: AppConstants.googleOAuthRedirectUrl,
     );
   }
 

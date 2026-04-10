@@ -1,30 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../core/theme/app_theme.dart';
+import 'package:harafi/core/theme/app_theme.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
-class AppTextField extends StatelessWidget {
-  final TextEditingController? controller;
+class AppTextField<T> extends StatelessWidget {
+  final String formControlName;
   final String label;
   final String? hint;
   final bool isPassword;
   final TextInputType keyboardType;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
-  final String? Function(String?)? validator;
   final int maxLines;
-  final void Function(String)? onChanged;
+  final Map<String, String Function(Object)>? validationMessages;
+  final void Function(FormControl<T>)? onChanged;
 
   const AppTextField({
     super.key,
-    this.controller,
+    required this.formControlName,
     required this.label,
     this.hint,
     this.isPassword = false,
     this.keyboardType = TextInputType.text,
     this.prefixIcon,
     this.suffixIcon,
-    this.validator,
     this.maxLines = 1,
+    this.validationMessages,
     this.onChanged,
   });
 
@@ -42,13 +43,12 @@ class AppTextField extends StatelessWidget {
           ),
         ),
         SizedBox(height: 8.h),
-        TextFormField(
-          controller: controller,
+        ReactiveTextField<T>(
+          formControlName: formControlName,
           obscureText: isPassword,
           keyboardType: keyboardType,
-          validator: validator,
           maxLines: maxLines,
-          onChanged: onChanged,
+          validationMessages: validationMessages,
           style: TextStyle(fontSize: 16.sp, color: AppTheme.textPrimary),
           decoration: InputDecoration(
             hintText: hint,

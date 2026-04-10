@@ -13,6 +13,7 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   avatarUrl: json['avatar_url'] as String?,
   role: UserRole.fromString(json['role'] as String?),
   isActive: json['is_active'] as bool? ?? true,
+  hasCraftsmanProfile: json['hasCraftsmanProfile'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
@@ -23,4 +24,5 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'avatar_url': instance.avatarUrl,
       'role': _roleToJson(instance.role),
       'is_active': instance.isActive,
+      'hasCraftsmanProfile': instance.hasCraftsmanProfile,
     };

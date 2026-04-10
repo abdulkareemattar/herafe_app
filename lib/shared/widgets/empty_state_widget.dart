@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:lottie/lottie.dart';
-import '../../core/theme/app_theme.dart';
+import 'package:harafi/core/theme/app_theme.dart';
 
 class EmptyStateWidget extends StatelessWidget {
   final String title;

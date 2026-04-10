@@ -30,11 +30,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingTitle2 => 'تحقق من التقييمات والأعمال';
 
   @override
-  String get onboardingDesc2 => 'اطلع على معرض الأعمال وآراء الزبائن قبل اتخاذ قرارك';
+  String get onboardingDesc2 =>
+      'اطلع على معرض الأعمال وآراء الزبائن قبل اتخاذ قرارك';
 
   @override
   String get onboardingTitle3 => 'اطلب وتابع بكل سهولة';
 
   @override
-  String get onboardingDesc3 => 'أرسل طلبك وتابع حالته لحظة بلحظة مع نظام تتبع متطور يضمن لك الدقة والجودة';
+  String get onboardingDesc3 =>
+      'أرسل طلبك وتابع حالته لحظة بلحظة مع نظام تتبع متطور يضمن لك الدقة والجودة';
 }

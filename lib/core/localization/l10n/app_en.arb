@@ -49,5 +49,6 @@
   "craftsmanProfile": "Craftsman Profile",
   "bookNow": "Book Now",
   "reviews": "Reviews",
-  "completedJobs": "Completed Jobs"
+  "completedJobs": "Completed Jobs",
+  "validationRequired": "This field is required"
 }

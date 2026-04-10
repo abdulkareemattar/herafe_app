@@ -2,43 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/widgets/app_button.dart';
-import '../../../../shared/widgets/app_text_field.dart';
+import 'package:harafi/shared/widgets/app_button.dart';
+import 'package:harafi/shared/widgets/app_text_field.dart';
 import '../providers/auth_provider.dart';
 import '../providers/auth_state.dart';
+import '../providers/forgot_password_form_provider.dart';
 
-class ForgotPasswordScreen extends ConsumerStatefulWidget {
+class ForgotPasswordScreen extends ConsumerWidget {
   const ForgotPasswordScreen({super.key});
 
   @override
-  ConsumerState<ForgotPasswordScreen> createState() =>
-      _ForgotPasswordScreenState();
-}
-
-class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
-  final _emailController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-
-  @override
-  void dispose() {
-    _emailController.dispose();
-    super.dispose();
-  }
-
-  void _onResetPassword() {
-    FocusScope.of(context).unfocus();
-    if (_formKey.currentState!.validate()) {
-      ref
-          .read(authProvider.notifier)
-          .resetPassword(_emailController.text.trim());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
+    final form = ref.watch(forgotPasswordFormProvider);
 
     // Listen to auth state to show success/error snackbars
     ref.listen(authProvider, (previous, next) {
@@ -88,8 +67,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(24.w),
-          child: Form(
-            key: _formKey,
+          child: ReactiveForm(
+            formGroup: form,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -118,27 +97,41 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 ),
                 SizedBox(height: 48.h),
                 AppTextField(
-                  controller: _emailController,
+                  formControlName: 'email',
                   label: 'البريد الإلكتروني',
                   hint: 'example@domain.com',
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: const Icon(Icons.email_outlined),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'البريد الإلكتروني مطلوب';
-                    }
-                    final regex = RegExp(r'^[^@]+@[^@]+\.[^@]+');
-                    if (!regex.hasMatch(value)) {
-                      return 'يرجى إدخال بريد إلكتروني صالح';
-                    }
-                    return null;
+                  validationMessages: {
+                    ValidationMessage.required: (error) =>
+                        'البريد الإلكتروني مطلوب',
+                    ValidationMessage.email: (error) =>
+                        'يرجى إدخال بريد إلكتروني صالح',
                   },
                 ),
                 SizedBox(height: 32.h),
-                AppButton(
-                  text: 'إرسال رابط الاستعادة',
-                  isLoading: isLoading,
-                  onPressed: isLoading ? () {} : _onResetPassword,
+                ReactiveFormConsumer(
+                  builder: (context, formGroup, child) {
+                    return AppButton(
+                      text: 'إرسال رابط الاستعادة',
+                      isLoading: isLoading,
+                      onPressed: isLoading
+                          ? () {}
+                          : () {
+                              FocusScope.of(context).unfocus();
+                              if (formGroup.valid) {
+                                ref
+                                    .read(authProvider.notifier)
+                                    .resetPassword(
+                                      formGroup.control('email').value
+                                          as String,
+                                    );
+                              } else {
+                                formGroup.markAllAsTouched();
+                              }
+                            },
+                    );
+                  },
                 ),
               ],
             ),

@@ -397,6 +397,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الأعمال المنجزة'**
   String get completedJobs;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get validationRequired;
 }
 
 class _AppLocalizationsDelegate

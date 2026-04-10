@@ -24,17 +24,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTitle1 => 'Find the closest craftsman to you';
 
   @override
-  String get onboardingDesc1 => 'Search for hundreds of craftsmen in your city with one click';
+  String get onboardingDesc1 =>
+      'Search for hundreds of craftsmen in your city with one click';
 
   @override
   String get onboardingTitle2 => 'Check reviews and previous work';
 
   @override
-  String get onboardingDesc2 => 'Check the portfolio and customer feedback before making your decision';
+  String get onboardingDesc2 =>
+      'Check the portfolio and customer feedback before making your decision';
 
   @override
   String get onboardingTitle3 => 'Order and track easily';
 
   @override
-  String get onboardingDesc3 => 'Send your request and track its status moment by moment with an advanced tracking system';
+  String get onboardingDesc3 =>
+      'Send your request and track its status moment by moment with an advanced tracking system';
 }

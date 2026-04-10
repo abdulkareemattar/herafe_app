@@ -161,4 +161,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get completedJobs => 'الأعمال المنجزة';
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب';
 }

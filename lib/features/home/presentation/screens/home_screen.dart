@@ -4,7 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
-import 'package:harafi/features/home/presentation/providers/home_providers.dart';
+import 'package:harafi/features/crafts/presentation/providers/active_crafts_provider.dart';
+import 'package:harafi/features/craftsmen/presentation/providers/craftsmen_provider.dart';
+import 'package:harafi/features/craftsmen/presentation/providers/search_filter_provider.dart';
+import 'package:harafi/shared/providers/cities_provider.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -12,12 +16,23 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
-    final categoriesAsync = ref.watch(categoriesProvider);
-    final topCraftsmenAsync = ref.watch(topCraftsmenProvider);
+    final user = authState.whenOrNull(
+      authenticated: (u, profileCompleted) => u,
+    );
 
-    final userName = authState.maybeWhen(
-      authenticated: (user, _) => user.fullName ?? 'مستخدم',
-      orElse: () => 'مستخدم',
+    final firstName = user?.fullName?.split(' ').first ?? 'ضيف';
+
+    final activeCrafts = ref.watch(activeCraftsProvider);
+    final citiesState = ref.watch(citiesProvider);
+    final filterState = ref.watch(searchFilterProvider);
+    final craftsmenState = ref.watch(
+      craftsmenProvider(
+        craftId: filterState.craftId,
+        city: filterState.city,
+        minRating: filterState.minRating,
+        onlyAvailable: filterState.onlyAvailable,
+        onlyVerified: filterState.onlyVerified,
+      ),
     );
 
     return Scaffold(
@@ -25,282 +40,542 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            // Header
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'أهلاً بك 👋',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppTheme.textSecondary,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 20.r,
+                            backgroundColor: AppTheme.primary.withValues(
+                              alpha: 0.1,
+                            ),
+                            child: Icon(
+                              Icons.person_rounded,
+                              color: AppTheme.primary,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          userName,
-                          style: TextStyle(
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.bold,
+                          SizedBox(width: 12.w),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text(
+                                      'مرحباً، ',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: AppTheme.textPrimary,
+                                          ),
+                                    ),
+                                    Text(
+                                      firstName,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: AppTheme.primary,
+                                          ),
+                                    ),
+                                    Text(
+                                      ' 👋',
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.titleMedium,
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  'استكشف أفضل الحرفيين اليوم',
+                                  style: Theme.of(context).textTheme.bodySmall
+                                      ?.copyWith(color: AppTheme.textSecondary),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Stack(
+                      children: [
+                        IconButton(
+                          icon: Icon(
+                            Icons.notifications_none_rounded,
                             color: AppTheme.textPrimary,
+                            size: 28.r,
+                          ),
+                          onPressed: () {},
+                        ),
+                        Positioned(
+                          right: 12,
+                          top: 12,
+                          child: Container(
+                            width: 8.r,
+                            height: 8.r,
+                            decoration: const BoxDecoration(
+                              color: Colors.red,
+                              shape: BoxShape.circle,
+                            ),
                           ),
                         ),
                       ],
-                    ),
-                    CircleAvatar(
-                      radius: 24.r,
-                      backgroundColor: AppTheme.surface,
-                      child: Icon(Icons.person, color: AppTheme.primary),
                     ),
                   ],
                 ),
               ),
             ),
-
-            // Search Bar
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                 child: Container(
-                  height: 56.h,
                   decoration: BoxDecoration(
-                    color: AppTheme.surface,
+                    color: const Color(0xFFF3F4F6),
                     borderRadius: BorderRadius.circular(16.r),
-                    border: Border.all(color: AppTheme.border),
                   ),
                   child: Row(
                     children: [
-                      SizedBox(width: 16.w),
-                      Icon(
-                        Icons.search,
-                        color: AppTheme.textSecondary,
-                        size: 24.w,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Icon(
+                          Icons.search_rounded,
+                          color: AppTheme.textHint,
+                        ),
                       ),
-                      SizedBox(width: 12.w),
                       Expanded(
-                        child: Text(
-                          'عن ماذا تبحث؟',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            color: AppTheme.textSecondary,
+                        child: TextField(
+                          decoration: InputDecoration(
+                            hintText: 'ابحث عن حرفي أو تخصص...',
+                            hintStyle: TextStyle(
+                              color: AppTheme.textHint,
+                              fontSize: 14.sp,
+                            ),
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: 14.h,
+                            ),
                           ),
+                          onTap: () => context.push('/search'),
+                          readOnly: true,
                         ),
                       ),
-                      Container(
-                        width: 56.w,
-                        height: 56.h,
-                        decoration: BoxDecoration(
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        child: Icon(
+                          Icons.tune_rounded,
                           color: AppTheme.primary,
-                          borderRadius: BorderRadius.circular(16.r),
                         ),
-                        child: Icon(Icons.tune, color: AppTheme.surface),
                       ),
                     ],
                   ),
                 ),
               ),
             ),
-
-            // Categories Title
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(24.w, 32.h, 24.w, 16.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'التصنيفات',
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimary,
-                      ),
-                    ),
-                    Text(
-                      'الكل',
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // Categories List
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: categoriesAsync.maybeWhen(data: (d) => d.isEmpty ? 0 : 100.h, orElse: () => 100.h),
-                child: categoriesAsync.when(
-                  data: (categories) {
-                    if (categories.isEmpty) {
-                      return Center(
-                        child: Text(
-                          'لا يوجد تصنيفات حالياً',
-                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.sp),
+                padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
+                child: activeCrafts.when(
+                  data: (crafts) {
+                    return Wrap(
+                      spacing: 8.w,
+                      runSpacing: 12.h,
+                      children: [
+                        GestureDetector(
+                          onTap: () => ref
+                              .read(searchFilterProvider.notifier)
+                              .setCraftId(null),
+                          child: _buildCategoryChip(
+                            'الكل',
+                            filterState.craftId == null,
+                          ),
                         ),
-                      );
-                    }
-                    return ListView.separated(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: categories.length,
-                      separatorBuilder: (context, _) => SizedBox(width: 16.w),
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            Container(
-                              width: 64.w,
-                              height: 64.h,
-                              decoration: BoxDecoration(
-                                color: AppTheme.surface,
-                                borderRadius: BorderRadius.circular(16.r),
-                                border: Border.all(color: AppTheme.border),
-                              ),
-                              child: Icon(Icons.category_outlined, color: AppTheme.primary),
-                            ),
-                            SizedBox(height: 8.h),
-                            Text(
-                              categories[index].name,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w600,
-                                color: AppTheme.textPrimary,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                        ...crafts.map((craft) {
+                          final isSelected = filterState.craftId == craft.id;
+                          return GestureDetector(
+                            onTap: () => ref
+                                .read(searchFilterProvider.notifier)
+                                .setCraftId(craft.id),
+                            child: _buildCategoryChip(craft.name, isSelected),
+                          );
+                        }),
+                      ],
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (err, stack) => Center(child: Text('خطأ في جلب التصنيفات')),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (err, stack) => const Text(
+                    'خطأ في تحميل الحرف',
+                    style: TextStyle(color: Colors.red),
+                  ),
                 ),
               ),
             ),
-
-            // Top Craftsmen Title
             SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(24.w, 32.h, 24.w, 16.h),
+                padding: EdgeInsets.fromLTRB(0.w, 16.h, 0.w, 16.h),
+                child: citiesState.when(
+                  data: (citiesList) {
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      child: Row(
+                        children: [
+                          // 1. "كل المدن" Dropdown/Chip
+                          Container(
+                            margin: EdgeInsets.only(left: 8.w),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12.w,
+                              vertical: 6.h,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.primary.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(20.r),
+                            ),
+                            child: DropdownButtonHideUnderline(
+                              child: DropdownButton<String?>(
+                                isDense: true,
+                                value: filterState.city,
+                                hint: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.location_on_outlined,
+                                      size: 16.r,
+                                      color: AppTheme.primary,
+                                    ),
+                                    SizedBox(width: 4.w),
+                                    Text(
+                                      'كل المدن',
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.bold,
+                                        color: AppTheme.primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  size: 16.r,
+                                  color: AppTheme.textSecondary,
+                                ),
+                                items: [
+                                  DropdownMenuItem<String?>(
+                                    value: null,
+                                    child: Text(
+                                      'الكل',
+                                      style: TextStyle(
+                                        fontSize: 12.sp,
+                                        color: AppTheme.textPrimary,
+                                      ),
+                                    ),
+                                  ),
+                                  ...citiesList.map(
+                                    (city) => DropdownMenuItem<String?>(
+                                      value: city,
+                                      child: Text(
+                                        city,
+                                        style: TextStyle(
+                                          fontSize: 12.sp,
+                                          color: AppTheme.textPrimary,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                                onChanged: (val) => ref
+                                    .read(searchFilterProvider.notifier)
+                                    .setCity(val),
+                              ),
+                            ),
+                          ),
+                          // 2. Map other cities as Chips
+                          ...citiesList.take(5).map((city) {
+                            // show some cities directly
+                            final isSelected = filterState.city == city;
+                            return GestureDetector(
+                              onTap: () => ref
+                                  .read(searchFilterProvider.notifier)
+                                  .setCity(city),
+                              child: Container(
+                                margin: EdgeInsets.only(left: 8.w),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16.w,
+                                  vertical: 8.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? AppTheme.primary.withValues(alpha: 0.1)
+                                      : AppTheme.surface,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  border: Border.all(
+                                    color: isSelected
+                                        ? AppTheme.primary
+                                        : AppTheme.border,
+                                  ),
+                                ),
+                                child: Text(
+                                  city,
+                                  style: TextStyle(
+                                    fontSize: 12.sp,
+                                    fontWeight: isSelected
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                    color: isSelected
+                                        ? AppTheme.primary
+                                        : AppTheme.textPrimary,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ],
+                      ),
+                    );
+                  },
+                  loading: () => const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(),
+                    ),
+                  ),
+                  error: (err, stack) => const Center(
+                    child: Text('خطأ', style: TextStyle(color: Colors.red)),
+                  ),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'أفضل الحرفيين',
-                      style: TextStyle(
-                        fontSize: 18.sp,
+                      'أبرز الحرفيين',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppTheme.textPrimary,
                       ),
                     ),
-                    Text(
-                      'عرض الكل',
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppTheme.primary,
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        'عرض الكل',
+                        style: TextStyle(
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-
-            // Dynamic Craftsmen List
-            topCraftsmenAsync.when(
+            craftsmenState.when(
               data: (craftsmen) {
                 if (craftsmen.isEmpty) {
                   return SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(24.w),
-                      child: Center(
-                        child: Text(
-                          'لا يوجد حرفيين متاحين حالياً',
-                          style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.sp),
-                        ),
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(32.0),
+                        child: Text("لا يوجد حرفيين مطابقين"),
                       ),
                     ),
                   );
                 }
                 return SliverList(
                   delegate: SliverChildBuilderDelegate((context, index) {
-                    final item = craftsmen[index];
+                    final craftsman = craftsmen[index];
                     return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 8.h,
+                      ),
                       child: Container(
-                        padding: EdgeInsets.all(16.w),
+                        padding: EdgeInsets.all(16.r),
                         decoration: BoxDecoration(
                           color: AppTheme.surface,
                           borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(color: AppTheme.border),
-                        ),
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              radius: 32.r,
-                              backgroundColor: AppTheme.background,
-                              child: Icon(Icons.person, color: AppTheme.textSecondary),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.05),
+                              blurRadius: 8,
+                              offset: const Offset(0, 2),
                             ),
-                            SizedBox(width: 16.w),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    item.name,
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: AppTheme.textPrimary,
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Stack(
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 28.r,
+                                      backgroundImage:
+                                          craftsman.avatarUrl != null &&
+                                              craftsman.avatarUrl!.isNotEmpty
+                                          ? NetworkImage(craftsman.avatarUrl!)
+                                          : null,
+                                      child:
+                                          craftsman.avatarUrl == null ||
+                                              craftsman.avatarUrl!.isEmpty
+                                          ? Icon(Icons.person)
+                                          : null,
                                     ),
-                                  ),
-                                  SizedBox(height: 4.h),
-                                  Text(
-                                    item.profession,
-                                    style: TextStyle(
-                                      fontSize: 12.sp,
-                                      color: AppTheme.textSecondary,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  SizedBox(height: 8.h),
-                                  Row(
-                                    children: [
-                                      Icon(Icons.star_rounded, color: Colors.amber, size: 16.w),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        item.rating.toString(),
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppTheme.textPrimary,
+                                    if (craftsman.isVerified)
+                                      Positioned(
+                                        bottom: 0,
+                                        right: 0,
+                                        child: CircleAvatar(
+                                          radius: 10.r,
+                                          backgroundColor: Colors.white,
+                                          child: Icon(
+                                            Icons.verified,
+                                            color: Colors.green,
+                                            size: 16.r,
+                                          ),
                                         ),
                                       ),
-                                      SizedBox(width: 16.w),
-                                      Icon(Icons.monetization_on_outlined, color: AppTheme.primary, size: 16.w),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        item.priceStartingFrom,
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppTheme.primary,
-                                        ),
+                                  ],
+                                ),
+                                SizedBox(width: 12.w),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            craftsman.fullName,
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 16.sp,
+                                            ),
+                                          ),
+                                          if (craftsman.isAvailable)
+                                            Container(
+                                              padding: EdgeInsets.symmetric(
+                                                horizontal: 8.w,
+                                                vertical: 4.h,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: Colors.green.withValues(alpha: 
+                                                  0.1,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(4.r),
+                                              ),
+                                              child: Text(
+                                                'متاح الآن',
+                                                style: TextStyle(
+                                                  color: Colors.green,
+                                                  fontSize: 10.sp,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      Row(
+                                        children: [
+                                          Container(
+                                            padding: EdgeInsets.symmetric(
+                                              horizontal: 8.w,
+                                              vertical: 4.h,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.orange.withValues(alpha: 
+                                                0.1,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.r),
+                                            ),
+                                            child: Text(
+                                              craftsman.craftName ?? 'حرفي',
+                                              style: TextStyle(
+                                                color: Colors.orange,
+                                                fontSize: 10.sp,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 8.w),
+                                          Icon(
+                                            Icons.star_rounded,
+                                            color: Colors.orange,
+                                            size: 14.r,
+                                          ),
+                                          Text(
+                                            craftsman.avgRating.toStringAsFixed(
+                                              1,
+                                            ),
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12.sp,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 16.h),
+                            Row(
+                              children: [
+                                Icon(
+                                  Icons.location_on_outlined,
+                                  size: 14.r,
+                                  color: AppTheme.textHint,
+                                ),
+                                SizedBox(width: 4.w),
+                                Text(
+                                  craftsman.city,
+                                  style: TextStyle(
+                                    color: AppTheme.textHint,
+                                    fontSize: 12.sp,
+                                  ),
+                                ),
+                                Spacer(),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      'يبدأ من',
+                                      style: TextStyle(
+                                        color: AppTheme.textHint,
+                                        fontSize: 10.sp,
+                                      ),
+                                    ),
+                                    Text(
+                                      '${craftsman.priceStarts.toInt()} ريال',
+                                      style: TextStyle(
+                                        color: AppTheme.primary,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 16.sp,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
                           ],
                         ),
@@ -309,15 +584,38 @@ class HomeScreen extends ConsumerWidget {
                   }, childCount: craftsmen.length),
                 );
               },
-              loading: () => const SliverToBoxAdapter(
+              loading: () => SliverToBoxAdapter(
                 child: Center(child: CircularProgressIndicator()),
               ),
-              error: (err, stack) => const SliverToBoxAdapter(
-                child: Center(child: Text('حدث خطأ أثناء جلب الحرفيين')),
-              ),
+              error: (err, stack) {
+                // print("CRAFTSMEN ERROR: $err");
+                return SliverToBoxAdapter(
+                  child: Text('خطأ في تحميل البيانات: $err'),
+                );
+              },
             ),
-            SliverToBoxAdapter(child: SizedBox(height: 100.h)), // Bottom padding
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryChip(String label, bool isSelected) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: isSelected ? AppTheme.primary : AppTheme.surface,
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(
+          color: isSelected ? AppTheme.primary : AppTheme.border,
+        ),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: isSelected ? AppTheme.surface : AppTheme.textPrimary,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          fontSize: 12.sp,
         ),
       ),
     );

@@ -1,16 +1,33 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 import 'package:harafi/core/enums/user_role_enums.dart';
 
-part 'user_entity.freezed.dart';
+class UserEntity extends Equatable {
+  final String id;
+  final String phone;
+  final String? fullName;
+  final String? avatarUrl;
+  final UserRole role;
+  final bool isActive;
+  final bool hasCraftsmanProfile;
 
-@freezed
-sealed class UserEntity with _$UserEntity {
-  const factory UserEntity({
-    required String id,
-    required String phone,
-    String? fullName,
-    String? avatarUrl,
-    required UserRole role,
-    @Default(true) bool isActive,
-  }) = _UserEntity;
+  const UserEntity({
+    required this.id,
+    required this.phone,
+    this.fullName,
+    this.avatarUrl,
+    required this.role,
+    this.isActive = true,
+    this.hasCraftsmanProfile = false,
+  });
+
+  @override
+  List<Object?> get props => [
+    id,
+    phone,
+    fullName,
+    avatarUrl,
+    role,
+    isActive,
+    hasCraftsmanProfile,
+  ];
 }

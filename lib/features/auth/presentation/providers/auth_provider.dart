@@ -7,7 +7,7 @@ import 'package:harafi/core/enums/user_role_enums.dart';
 
 import 'package:harafi/features/auth/domain/usecases/login_usecase.dart';
 import 'package:harafi/features/auth/domain/usecases/register_usecase.dart';
-import 'package:harafi/features/auth/presentation/providers/auth_dependency_providers.dart';
+import 'package:harafi/core/di/auth_dependency_providers.dart';
 import 'package:harafi/core/network/supabase_client.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'auth_state.dart';
@@ -28,9 +28,10 @@ class AuthNotifier extends _$AuthNotifier {
     ) {
       final event = data.event;
       if (event == AuthChangeEvent.signedIn ||
-          event == AuthChangeEvent.signedOut ||
           event == AuthChangeEvent.initialSession) {
         checkAuthStatus();
+      } else if (event == AuthChangeEvent.signedOut) {
+        state = const AuthState.unauthenticated();
       }
     });
 

@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../core/theme/app_theme.dart';
+import 'package:harafi/core/theme/app_theme.dart';
 
 class LoadingWidget extends StatelessWidget {
   final double? width;
   final double? height;
   final BorderRadiusGeometry? borderRadius;
 
-  const LoadingWidget({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius,
-  });
+  const LoadingWidget({super.key, this.width, this.height, this.borderRadius});
 
   @override
   Widget build(BuildContext context) {
@@ -36,11 +31,7 @@ class LoadingListWidget extends StatelessWidget {
   final int itemCount;
   final double height;
 
-  const LoadingListWidget({
-    super.key,
-    this.itemCount = 5,
-    this.height = 100.0,
-  });
+  const LoadingListWidget({super.key, this.itemCount = 5, this.height = 100.0});
 
   @override
   Widget build(BuildContext context) {

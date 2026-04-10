@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class AppTheme {
   // Theme Colors from Figma
   static const Color primary = Color(0xFF004AC6);
-  static const Color secondary =
-      Color(0xFF2563EB); // Used commonly in gradients
+  static const Color secondary = Color(
+    0xFF2563EB,
+  ); // Used commonly in gradients
   static const Color success = Color(0xFF10B981);
   static const Color danger = Color(0xFFEF4444);
+  static const Color error = danger;
   static const Color background = Color(0xFFF9F9FF);
   static const Color surface = Color(0xFFFFFFFF);
 
@@ -45,24 +47,44 @@ class AppTheme {
       ),
       textTheme: const TextTheme(
         displayLarge: TextStyle(
-            color: textPrimary, fontSize: 32, fontWeight: FontWeight.bold),
+          color: textPrimary,
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+        ),
         displayMedium: TextStyle(
-            color: textPrimary, fontSize: 24, fontWeight: FontWeight.bold),
+          color: textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+        ),
         titleLarge: TextStyle(
-            color: textPrimary, fontSize: 20, fontWeight: FontWeight.w600),
+          color: textPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
         bodyLarge: TextStyle(
-            color: textPrimary, fontSize: 16, fontWeight: FontWeight.normal),
+          color: textPrimary,
+          fontSize: 16,
+          fontWeight: FontWeight.normal,
+        ),
         bodyMedium: TextStyle(
-            color: textSecondary, fontSize: 14, fontWeight: FontWeight.normal),
+          color: textSecondary,
+          fontSize: 14,
+          fontWeight: FontWeight.normal,
+        ),
         labelLarge: TextStyle(
-            color: surface, fontSize: 16, fontWeight: FontWeight.w600),
+          color: surface,
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       dividerColor: border,
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
         hintStyle: const TextStyle(color: textHint, fontSize: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

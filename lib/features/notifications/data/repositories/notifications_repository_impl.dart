@@ -1,0 +1,36 @@
+import 'package:dartz/dartz.dart';
+import '../../../../core/errors/exceptions.dart';
+import '../../../../core/errors/failures.dart';
+import '../../domain/entities/notification_entity.dart';
+import '../../domain/repositories/notifications_repository.dart';
+import '../datasources/notifications_remote_datasource.dart';
+
+class NotificationsRepositoryImpl implements NotificationsRepository {
+  final NotificationsRemoteDataSource remoteDataSource;
+
+  NotificationsRepositoryImpl(this.remoteDataSource);
+
+  @override
+  Future<Either<Failure, List<NotificationEntity>>> getNotifications() async {
+    try {
+      final models = await remoteDataSource.getNotifications();
+      return Right(models.map((m) => m.toEntity()).toList());
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('حدث خطأ غير متوقع: $e'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> markAsRead(String notificationId) async {
+    try {
+      await remoteDataSource.markAsRead(notificationId);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (e) {
+      return Left(ServerFailure('حدث خطأ غير متوقع: $e'));
+    }
+  }
+}

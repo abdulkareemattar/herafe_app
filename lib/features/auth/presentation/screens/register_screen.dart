@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -6,13 +6,15 @@ import 'package:harafi/core/enums/app_routes_enums.dart';
 
 import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
+import 'package:harafi/features/auth/presentation/providers/register_form_provider.dart';
 import 'package:harafi/core/enums/user_role_enums.dart';
 
 import 'package:harafi/core/localization/generated/app_localizations.dart';
-import '../../../../core/theme/app_theme.dart';
+import 'package:harafi/core/theme/app_theme.dart';
 
-import '../../../../shared/widgets/app_button.dart';
-import '../../../../shared/widgets/app_text_field.dart';
+import 'package:harafi/shared/widgets/app_button.dart';
+import 'package:harafi/shared/widgets/app_text_field.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -22,49 +24,19 @@ class RegisterScreen extends ConsumerStatefulWidget {
 }
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _phoneController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-
   bool _obscurePassword = true;
   String _selectedRole = 'customer'; // default
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  void _onRegister() {
-    if (_formKey.currentState!.validate()) {
-      ref
-          .read(authProvider.notifier)
-          .register(
-            email: _emailController.text.trim(),
-            password: _passwordController.text.trim(),
-            fullName: _nameController.text.trim(),
-            phone: _phoneController.text.trim(),
-            role: _selectedRole == 'craftsman'
-                ? UserRole.craftsman
-                : UserRole.customer,
-          );
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final authState = ref.watch(authProvider);
+    final form = ref.watch(registerFormProvider);
 
     ref.listen(authProvider, (previous, next) {
       next.maybeMap(
         error: (e) {
-          debugPrint('❌ [UI Error] Registration Screen: ${e.message}');
+          debugPrint('🚩 [UI Error] Registration Screen: ${e.message}');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(e.message),
@@ -80,7 +52,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           if (!state.user.isActive) {
             context.goNamed(
               AppRoutes.emailConfirmation.name,
-              extra: _emailController.text.trim(),
+              extra: form.control('email').value as String,
             );
           } else {
             context.go(AppRoutes.home.path);
@@ -89,6 +61,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         orElse: () {},
       );
     });
+
+    void onRegister() {
+      if (form.valid) {
+        ref
+            .read(authProvider.notifier)
+            .register(
+              email: form.control('email').value as String,
+              password: form.control('password').value as String,
+              fullName: form.control('name').value as String,
+              phone: form.control('phone').value as String,
+              role: _selectedRole == 'craftsman'
+                  ? UserRole.craftsman
+                  : UserRole.customer,
+            );
+      } else {
+        form.markAllAsTouched();
+      }
+    }
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -106,8 +96,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
-          child: Form(
-            key: _formKey,
+          child: ReactiveForm(
+            formGroup: form,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -156,8 +146,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 SizedBox(height: 32.h),
 
                 // Fields
-                AppTextField(
-                  controller: _nameController,
+                AppTextField<String>(
+                  formControlName: 'name',
                   label: loc.nameLabel,
                   hint: loc.nameHint,
                   keyboardType: TextInputType.name,
@@ -165,16 +155,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Icons.badge_outlined,
                     color: AppTheme.textSecondary,
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return loc.nameHint;
-                    }
-                    return null;
-                  },
+                  validationMessages: {
+                    ValidationMessage.required: (error) => loc.nameHint,
+                    ValidationMessage.minLength: (error) =>
+                        'يجب أن يكون الاسم 3 أحرف على الأقل',                    'weakPassword': (error) =>
+                        'يجب أن تحتوي على حرف كبير، أرقام ورموز',                  },
                 ),
                 SizedBox(height: 20.h),
-                AppTextField(
-                  controller: _phoneController,
+                AppTextField<String>(
+                  formControlName: 'phone',
                   label: loc.phoneLabel,
                   hint: loc.phoneHint,
                   keyboardType: TextInputType.phone,
@@ -182,16 +171,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Icons.phone_outlined,
                     color: AppTheme.textSecondary,
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return loc.phoneHint;
-                    }
-                    return null;
+                  validationMessages: {
+                    ValidationMessage.required: (error) => loc.phoneHint,
+                    'invalidPhone': (error) =>
+                        'يجب أن يكون رقم الهاتف سوري ويبدأ بـ 09 (10 أرقام)',
                   },
                 ),
                 SizedBox(height: 20.h),
-                AppTextField(
-                  controller: _emailController,
+                AppTextField<String>(
+                  formControlName: 'email',
                   label: loc.emailLabel,
                   hint: loc.emailHint,
                   keyboardType: TextInputType.emailAddress,
@@ -199,18 +187,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     Icons.email_outlined,
                     color: AppTheme.textSecondary,
                   ),
-                  validator: (value) {
-                    if (value == null ||
-                        value.isEmpty ||
-                        !value.contains('@')) {
-                      return loc.emailHint;
-                    }
-                    return null;
+                  validationMessages: {
+                    ValidationMessage.required: (error) => loc.emailHint,
+                    ValidationMessage.email: (error) =>
+                        'صيغة البريد الإلكتروني غير صحيحة',
                   },
                 ),
                 SizedBox(height: 20.h),
-                AppTextField(
-                  controller: _passwordController,
+                AppTextField<String>(
+                  formControlName: 'password',
                   label: loc.passwordLabel,
                   hint: loc.passwordHint,
                   isPassword: _obscurePassword,
@@ -231,23 +216,26 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       });
                     },
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty || value.length < 6) {
-                      return loc.passwordHint;
-                    }
-                    return null;
+                  validationMessages: {
+                    ValidationMessage.required: (error) => loc.passwordHint,
+                    ValidationMessage.minLength: (error) =>
+                        'كلمة المرور يجب أن تكون 6 أحرف على الأقل',
                   },
                 ),
                 SizedBox(height: 40.h),
 
                 // Register Button
-                AppButton(
-                  text: loc.registerButton,
-                  isLoading: authState.maybeMap(
-                    loading: (_) => true,
-                    orElse: () => false,
-                  ),
-                  onPressed: _onRegister,
+                ReactiveFormConsumer(
+                  builder: (context, formGroup, child) {
+                    return AppButton(
+                      text: loc.registerButton,
+                      isLoading: authState.maybeMap(
+                        loading: (_) => true,
+                        orElse: () => false,
+                      ),
+                      onPressed: onRegister,
+                    );
+                  },
                 ),
                 SizedBox(height: 24.h),
 
