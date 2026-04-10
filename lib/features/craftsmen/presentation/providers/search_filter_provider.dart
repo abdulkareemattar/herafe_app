@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'search_filter_provider.g.dart';
 
 class SearchFilterState extends Equatable {
+  final String? searchQuery;
   final int? craftId;
   final String? city;
   final double? minRating;
@@ -11,6 +12,7 @@ class SearchFilterState extends Equatable {
   final bool onlyVerified;
 
   const SearchFilterState({
+    this.searchQuery,
     this.craftId,
     this.city,
     this.minRating,
@@ -19,6 +21,7 @@ class SearchFilterState extends Equatable {
   });
 
   SearchFilterState copyWith({
+    String? Function()? searchQuery,
     int? Function()? craftId,
     String? Function()? city,
     double? Function()? minRating,
@@ -26,6 +29,7 @@ class SearchFilterState extends Equatable {
     bool? onlyVerified,
   }) {
     return SearchFilterState(
+      searchQuery: searchQuery != null ? searchQuery() : this.searchQuery,
       craftId: craftId != null ? craftId() : this.craftId,
       city: city != null ? city() : this.city,
       minRating: minRating != null ? minRating() : this.minRating,
@@ -36,6 +40,7 @@ class SearchFilterState extends Equatable {
 
   @override
   List<Object?> get props => [
+    searchQuery,
     craftId,
     city,
     minRating,
@@ -51,6 +56,7 @@ class SearchFilter extends _$SearchFilter {
     return const SearchFilterState();
   }
 
+  void setSearchQuery(String? query) => state = state.copyWith(searchQuery: () => query?.isEmpty == true ? null : query);
   void setCraftId(int? id) => state = state.copyWith(craftId: () => id);
   void setCity(String? city) => state = state.copyWith(city: () => city);
   void setMinRating(double? rating) =>

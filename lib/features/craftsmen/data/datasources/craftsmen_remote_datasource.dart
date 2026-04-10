@@ -6,6 +6,7 @@ import '../models/review_model.dart';
 
 abstract class CraftsmenRemoteDataSource {
   Future<List<CraftsmanSummaryModel>> getCraftsmen({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -24,6 +25,7 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
 
   @override
   Future<List<CraftsmanSummaryModel>> getCraftsmen({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -35,6 +37,9 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
           .from('craftsman_profiles')
           .select('*, profiles!inner(*), crafts:craft_id(*)');
 
+      if (searchQuery != null && searchQuery.isNotEmpty) {
+        query = query.ilike('profiles.full_name', '%$searchQuery%');
+      }
       if (craftId != null && craftId > 0) {
         query = query.eq('craft_id', craftId);
       }
@@ -51,7 +56,7 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
         query = query.inFilter('verification_status', ['verified']);
       }
 
-      final response = await query;
+      final response = await query.order('avg_rating', ascending: false).order('total_reviews', ascending: false).limit(50);
 
       return (response as List)
           .map((e) => CraftsmanSummaryModel.fromJson(e))

@@ -8,6 +8,7 @@ part 'craftsmen_provider.g.dart';
 class Craftsmen extends _$Craftsmen {
   @override
   FutureOr<List<CraftsmanSummaryEntity>> build({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -16,6 +17,7 @@ class Craftsmen extends _$Craftsmen {
   }) async {
     final useCase = ref.watch(getCraftsmenUseCaseProvider);
     final result = await useCase.call(
+      searchQuery: searchQuery,
       craftId: craftId,
       city: city,
       minRating: minRating,

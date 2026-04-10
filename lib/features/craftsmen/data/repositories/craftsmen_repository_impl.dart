@@ -14,6 +14,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
 
   @override
   Future<Either<Failure, List<CraftsmanSummaryEntity>>> getCraftsmen({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -22,6 +23,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
   }) async {
     try {
       final models = await remoteDataSource.getCraftsmen(
+        searchQuery: searchQuery,
         craftId: craftId,
         city: city,
         minRating: minRating,
@@ -33,7 +35,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure('ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ï؟½'));
+      return Left(ServerFailure('حدث خطأ غير متوقع'));
     }
   }
 
@@ -48,7 +50,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure('ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½'));
+      return Left(ServerFailure('حدث خطأ أثناء جلب الأعمال'));
     }
   }
 
@@ -63,7 +65,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {
-      return Left(ServerFailure('ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½ï؟½'));
+      return Left(ServerFailure('حدث خطأ أثناء جلب التقسيمات'));
     }
   }
 }

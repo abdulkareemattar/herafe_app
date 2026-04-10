@@ -16,7 +16,16 @@ class SearchScreen extends ConsumerStatefulWidget {
 }
 
 class _SearchScreenState extends ConsumerState<SearchScreen> {
-  final form = FormGroup({'search_query': FormControl<String>()});
+  late final FormGroup form;
+  
+  @override
+  void initState() {
+    super.initState();
+    final initialQuery = ref.read(searchFilterProvider).searchQuery;
+    form = FormGroup({
+      'search_query': FormControl<String>(value: initialQuery),
+    });
+  }
 
   final List<double> _ratings = [5.0, 4.0, 3.0, 0.0];
 
@@ -376,7 +385,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                     SizedBox(width: 16.w),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: () => context.pop(),
+                        onPressed: () {
+                          ref.read(searchFilterProvider.notifier).setSearchQuery(
+                            form.control('search_query').value as String?,
+                          );
+                          context.pop();
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppTheme.primary,
                           padding: EdgeInsets.symmetric(vertical: 16.h),

@@ -17,6 +17,7 @@ final class CraftsmenProvider
   CraftsmenProvider._({
     required CraftsmenFamily super.from,
     required ({
+      String? searchQuery,
       int? craftId,
       String? city,
       double? minRating,
@@ -57,7 +58,7 @@ final class CraftsmenProvider
   }
 }
 
-String _$craftsmenHash() => r'b76239046243baa36574b0e5d557d41e07791646';
+String _$craftsmenHash() => r'b646b6884400bfff523ce2ed306321c3db0658c5';
 
 final class CraftsmenFamily extends $Family
     with
@@ -67,6 +68,7 @@ final class CraftsmenFamily extends $Family
           List<CraftsmanSummaryEntity>,
           FutureOr<List<CraftsmanSummaryEntity>>,
           ({
+            String? searchQuery,
             int? craftId,
             String? city,
             double? minRating,
@@ -84,6 +86,7 @@ final class CraftsmenFamily extends $Family
       );
 
   CraftsmenProvider call({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -91,6 +94,7 @@ final class CraftsmenFamily extends $Family
     bool? onlyVerified,
   }) => CraftsmenProvider._(
     argument: (
+      searchQuery: searchQuery,
       craftId: craftId,
       city: city,
       minRating: minRating,
@@ -109,12 +113,14 @@ abstract class _$Craftsmen
   late final _$args =
       ref.$arg
           as ({
+            String? searchQuery,
             int? craftId,
             String? city,
             double? minRating,
             bool? onlyAvailable,
             bool? onlyVerified,
           });
+  String? get searchQuery => _$args.searchQuery;
   int? get craftId => _$args.craftId;
   String? get city => _$args.city;
   double? get minRating => _$args.minRating;
@@ -122,6 +128,7 @@ abstract class _$Craftsmen
   bool? get onlyVerified => _$args.onlyVerified;
 
   FutureOr<List<CraftsmanSummaryEntity>> build({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -151,6 +158,7 @@ abstract class _$Craftsmen
     element.handleCreate(
       ref,
       () => build(
+        searchQuery: _$args.searchQuery,
         craftId: _$args.craftId,
         city: _$args.city,
         minRating: _$args.minRating,

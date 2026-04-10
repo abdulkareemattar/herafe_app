@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:harafi/core/theme/app_theme.dart';
@@ -20,13 +20,14 @@ class HomeScreen extends ConsumerWidget {
       authenticated: (u, profileCompleted) => u,
     );
 
-    final firstName = user?.fullName?.split(' ').first ?? 'ضيف';
+    final firstName = user?.fullName?.split(' ').first ?? 'ط¶ظٹظپ';
 
     final activeCrafts = ref.watch(activeCraftsProvider);
     final citiesState = ref.watch(citiesProvider);
     final filterState = ref.watch(searchFilterProvider);
     final craftsmenState = ref.watch(
       craftsmenProvider(
+        searchQuery: filterState.searchQuery,
         craftId: filterState.craftId,
         city: filterState.city,
         minRating: filterState.minRating,
@@ -67,7 +68,7 @@ class HomeScreen extends ConsumerWidget {
                                 Row(
                                   children: [
                                     Text(
-                                      'مرحباً، ',
+                                      'ظ…ط±ط­ط¨ط§ظ‹طŒ ',
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium
@@ -87,7 +88,7 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                     ),
                                     Text(
-                                      ' 👋',
+                                      ' ًں‘‹',
                                       style: Theme.of(
                                         context,
                                       ).textTheme.titleMedium,
@@ -95,7 +96,7 @@ class HomeScreen extends ConsumerWidget {
                                   ],
                                 ),
                                 Text(
-                                  'استكشف أفضل الحرفيين اليوم',
+                                  'ط§ط³طھظƒط´ظپ ط£ظپط¶ظ„ ط§ظ„ط­ط±ظپظٹظٹظ† ط§ظ„ظٹظˆظ…',
                                   style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(color: AppTheme.textSecondary),
                                   overflow: TextOverflow.ellipsis,
@@ -154,7 +155,7 @@ class HomeScreen extends ConsumerWidget {
                       Expanded(
                         child: TextField(
                           decoration: InputDecoration(
-                            hintText: 'ابحث عن حرفي أو تخصص...',
+                            hintText: 'ط§ط¨ط­ط« ط¹ظ† ط­ط±ظپظٹ ط£ظˆ طھط®طµطµ...',
                             hintStyle: TextStyle(
                               color: AppTheme.textHint,
                               fontSize: 14.sp,
@@ -194,7 +195,7 @@ class HomeScreen extends ConsumerWidget {
                               .read(searchFilterProvider.notifier)
                               .setCraftId(null),
                           child: _buildCategoryChip(
-                            'الكل',
+                            'ط§ظ„ظƒظ„',
                             filterState.craftId == null,
                           ),
                         ),
@@ -213,7 +214,7 @@ class HomeScreen extends ConsumerWidget {
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
                   error: (err, stack) => const Text(
-                    'خطأ في تحميل الحرف',
+                    'ط®ط·ط£ ظپظٹ طھط­ظ…ظٹظ„ ط§ظ„ط­ط±ظپ',
                     style: TextStyle(color: Colors.red),
                   ),
                 ),
@@ -229,7 +230,7 @@ class HomeScreen extends ConsumerWidget {
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Row(
                         children: [
-                          // 1. "كل المدن" Dropdown/Chip
+                          // 1. "ظƒظ„ ط§ظ„ظ…ط¯ظ†" Dropdown/Chip
                           Container(
                             margin: EdgeInsets.only(left: 8.w),
                             padding: EdgeInsets.symmetric(
@@ -253,7 +254,7 @@ class HomeScreen extends ConsumerWidget {
                                     ),
                                     SizedBox(width: 4.w),
                                     Text(
-                                      'كل المدن',
+                                      'ظƒظ„ ط§ظ„ظ…ط¯ظ†',
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.bold,
@@ -271,7 +272,7 @@ class HomeScreen extends ConsumerWidget {
                                   DropdownMenuItem<String?>(
                                     value: null,
                                     child: Text(
-                                      'الكل',
+                                      'ط§ظ„ظƒظ„',
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         color: AppTheme.textPrimary,
@@ -348,7 +349,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                   ),
                   error: (err, stack) => const Center(
-                    child: Text('خطأ', style: TextStyle(color: Colors.red)),
+                    child: Text('ط®ط·ط£', style: TextStyle(color: Colors.red)),
                   ),
                 ),
               ),
@@ -360,7 +361,7 @@ class HomeScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'أبرز الحرفيين',
+                      'ط£ط¨ط±ط² ط§ظ„ط­ط±ظپظٹظٹظ†',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppTheme.textPrimary,
@@ -369,7 +370,7 @@ class HomeScreen extends ConsumerWidget {
                     TextButton(
                       onPressed: () {},
                       child: Text(
-                        'عرض الكل',
+                        'ط¹ط±ط¶ ط§ظ„ظƒظ„',
                         style: TextStyle(
                           color: AppTheme.primary,
                           fontWeight: FontWeight.bold,
@@ -388,7 +389,7 @@ class HomeScreen extends ConsumerWidget {
                     child: Center(
                       child: Padding(
                         padding: EdgeInsets.all(32.0),
-                        child: Text("لا يوجد حرفيين مطابقين"),
+                        child: Text("ظ„ط§ ظٹظˆط¬ط¯ ط­ط±ظپظٹظٹظ† ظ…ط·ط§ط¨ظ‚ظٹظ†"),
                       ),
                     ),
                   );
@@ -482,7 +483,7 @@ class HomeScreen extends ConsumerWidget {
                                                     BorderRadius.circular(4.r),
                                               ),
                                               child: Text(
-                                                'متاح الآن',
+                                                'ظ…طھط§ط­ ط§ظ„ط¢ظ†',
                                                 style: TextStyle(
                                                   color: Colors.green,
                                                   fontSize: 10.sp,
@@ -508,7 +509,7 @@ class HomeScreen extends ConsumerWidget {
                                                   BorderRadius.circular(12.r),
                                             ),
                                             child: Text(
-                                              craftsman.craftName ?? 'حرفي',
+                                              craftsman.craftName ?? 'ط­ط±ظپظٹ',
                                               style: TextStyle(
                                                 color: Colors.orange,
                                                 fontSize: 10.sp,
@@ -559,14 +560,14 @@ class HomeScreen extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      'يبدأ من',
+                                      'ظٹط¨ط¯ط£ ظ…ظ†',
                                       style: TextStyle(
                                         color: AppTheme.textHint,
                                         fontSize: 10.sp,
                                       ),
                                     ),
                                     Text(
-                                      '${craftsman.priceStarts.toInt()} ريال',
+                                      '${craftsman.priceStarts.toInt()} ط±ظٹط§ظ„',
                                       style: TextStyle(
                                         color: AppTheme.primary,
                                         fontWeight: FontWeight.bold,
@@ -590,7 +591,7 @@ class HomeScreen extends ConsumerWidget {
               error: (err, stack) {
                 // print("CRAFTSMEN ERROR: $err");
                 return SliverToBoxAdapter(
-                  child: Text('خطأ في تحميل البيانات: $err'),
+                  child: Text('ط®ط·ط£ ظپظٹ طھط­ظ…ظٹظ„ ط§ظ„ط¨ظٹط§ظ†ط§طھ: $err'),
                 );
               },
             ),

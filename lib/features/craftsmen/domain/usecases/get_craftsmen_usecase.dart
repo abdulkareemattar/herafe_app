@@ -9,6 +9,7 @@ class GetCraftsmenUseCase {
   GetCraftsmenUseCase(this.repository);
 
   Future<Either<Failure, List<CraftsmanSummaryEntity>>> call({
+    String? searchQuery,
     int? craftId,
     String? city,
     double? minRating,
@@ -16,6 +17,7 @@ class GetCraftsmenUseCase {
     bool? onlyVerified,
   }) {
     return repository.getCraftsmen(
+      searchQuery: searchQuery,
       craftId: craftId,
       city: city,
       minRating: minRating,
