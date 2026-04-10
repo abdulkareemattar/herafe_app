@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CraftModel {
 
- String get id; String get name; String? get description;@JsonKey(name: 'icon_url') String? get iconUrl;@JsonKey(name: 'created_at') DateTime? get createdAt;
+ int get id; String get name; String? get description;@JsonKey(name: 'icon_url') String? get iconUrl;@JsonKey(name: 'created_at') DateTime? get createdAt;
 /// Create a copy of CraftModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $CraftModelCopyWith<$Res>  {
   factory $CraftModelCopyWith(CraftModel value, $Res Function(CraftModel) _then) = _$CraftModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? description,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'created_at') DateTime? createdAt
+ int id, String name, String? description,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'created_at') DateTime? createdAt
 });
 
 
@@ -68,7 +68,7 @@ class _$CraftModelCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? iconUrl = freezed,Object? createdAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -157,7 +157,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CraftModel() when $default != null:
 return $default(_that.id,_that.name,_that.description,_that.iconUrl,_that.createdAt);case _:
@@ -178,7 +178,7 @@ return $default(_that.id,_that.name,_that.description,_that.iconUrl,_that.create
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _CraftModel():
 return $default(_that.id,_that.name,_that.description,_that.iconUrl,_that.createdAt);case _:
@@ -198,7 +198,7 @@ return $default(_that.id,_that.name,_that.description,_that.iconUrl,_that.create
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name,  String? description, @JsonKey(name: 'icon_url')  String? iconUrl, @JsonKey(name: 'created_at')  DateTime? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _CraftModel() when $default != null:
 return $default(_that.id,_that.name,_that.description,_that.iconUrl,_that.createdAt);case _:
@@ -216,7 +216,7 @@ class _CraftModel extends CraftModel {
   const _CraftModel({required this.id, required this.name, this.description, @JsonKey(name: 'icon_url') this.iconUrl, @JsonKey(name: 'created_at') this.createdAt}): super._();
   factory _CraftModel.fromJson(Map<String, dynamic> json) => _$CraftModelFromJson(json);
 
-@override final  String id;
+@override final  int id;
 @override final  String name;
 @override final  String? description;
 @override@JsonKey(name: 'icon_url') final  String? iconUrl;
@@ -255,7 +255,7 @@ abstract mixin class _$CraftModelCopyWith<$Res> implements $CraftModelCopyWith<$
   factory _$CraftModelCopyWith(_CraftModel value, $Res Function(_CraftModel) _then) = __$CraftModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String? description,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'created_at') DateTime? createdAt
+ int id, String name, String? description,@JsonKey(name: 'icon_url') String? iconUrl,@JsonKey(name: 'created_at') DateTime? createdAt
 });
 
 
@@ -275,7 +275,7 @@ class __$CraftModelCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? iconUrl = freezed,Object? createdAt = freezed,}) {
   return _then(_CraftModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable

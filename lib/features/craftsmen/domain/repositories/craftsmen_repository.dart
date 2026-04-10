@@ -6,7 +6,7 @@ import '../entities/review_entity.dart';
 
 abstract class CraftsmenRepository {
   Future<Either<Failure, List<CraftsmanSummaryEntity>>> getCraftsmen({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,

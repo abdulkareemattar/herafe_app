@@ -8,7 +8,7 @@ part 'craftsmen_provider.g.dart';
 class Craftsmen extends _$Craftsmen {
   @override
   FutureOr<List<CraftsmanSummaryEntity>> build({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,
@@ -33,9 +33,9 @@ class Craftsmen extends _$Craftsmen {
 @riverpod
 class SelectedCategory extends _$SelectedCategory {
   @override
-  String? build() => null;
+  int? build() => null;
 
-  void setCategory(String? id) {
+  void setCategory(int? id) {
     state = id;
   }
 }

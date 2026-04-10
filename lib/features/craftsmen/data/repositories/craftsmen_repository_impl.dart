@@ -14,7 +14,7 @@ class CraftsmenRepositoryImpl implements CraftsmenRepository {
 
   @override
   Future<Either<Failure, List<CraftsmanSummaryEntity>>> getCraftsmen({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,

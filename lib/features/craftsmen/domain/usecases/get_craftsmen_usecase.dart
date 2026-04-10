@@ -9,7 +9,7 @@ class GetCraftsmenUseCase {
   GetCraftsmenUseCase(this.repository);
 
   Future<Either<Failure, List<CraftsmanSummaryEntity>>> call({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,

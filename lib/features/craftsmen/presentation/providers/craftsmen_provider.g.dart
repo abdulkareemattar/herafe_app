@@ -17,7 +17,7 @@ final class CraftsmenProvider
   CraftsmenProvider._({
     required CraftsmenFamily super.from,
     required ({
-      String? craftId,
+      int? craftId,
       String? city,
       double? minRating,
       bool? onlyAvailable,
@@ -57,7 +57,7 @@ final class CraftsmenProvider
   }
 }
 
-String _$craftsmenHash() => r'82619ddca0ee15ca1e9f2ebc6ef9ba1b592c23ff';
+String _$craftsmenHash() => r'b76239046243baa36574b0e5d557d41e07791646';
 
 final class CraftsmenFamily extends $Family
     with
@@ -67,7 +67,7 @@ final class CraftsmenFamily extends $Family
           List<CraftsmanSummaryEntity>,
           FutureOr<List<CraftsmanSummaryEntity>>,
           ({
-            String? craftId,
+            int? craftId,
             String? city,
             double? minRating,
             bool? onlyAvailable,
@@ -84,7 +84,7 @@ final class CraftsmenFamily extends $Family
       );
 
   CraftsmenProvider call({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,
@@ -109,20 +109,20 @@ abstract class _$Craftsmen
   late final _$args =
       ref.$arg
           as ({
-            String? craftId,
+            int? craftId,
             String? city,
             double? minRating,
             bool? onlyAvailable,
             bool? onlyVerified,
           });
-  String? get craftId => _$args.craftId;
+  int? get craftId => _$args.craftId;
   String? get city => _$args.city;
   double? get minRating => _$args.minRating;
   bool? get onlyAvailable => _$args.onlyAvailable;
   bool? get onlyVerified => _$args.onlyVerified;
 
   FutureOr<List<CraftsmanSummaryEntity>> build({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,
@@ -165,7 +165,7 @@ abstract class _$Craftsmen
 final selectedCategoryProvider = SelectedCategoryProvider._();
 
 final class SelectedCategoryProvider
-    extends $NotifierProvider<SelectedCategory, String?> {
+    extends $NotifierProvider<SelectedCategory, int?> {
   SelectedCategoryProvider._()
     : super(
         from: null,
@@ -185,27 +185,27 @@ final class SelectedCategoryProvider
   SelectedCategory create() => SelectedCategory();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(String? value) {
+  Override overrideWithValue(int? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<String?>(value),
+      providerOverride: $SyncValueProvider<int?>(value),
     );
   }
 }
 
-String _$selectedCategoryHash() => r'71d1f37e9392cb129d628bc04942bb849708d3c9';
+String _$selectedCategoryHash() => r'c341262f67e9d481e5fd33fa959c1f0cea7d2a08';
 
-abstract class _$SelectedCategory extends $Notifier<String?> {
-  String? build();
+abstract class _$SelectedCategory extends $Notifier<int?> {
+  int? build();
   @$mustCallSuper
   @override
   void runBuild() {
-    final ref = this.ref as $Ref<String?, String?>;
+    final ref = this.ref as $Ref<int?, int?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<String?, String?>,
-              String?,
+              AnyNotifier<int?, int?>,
+              int?,
               Object?,
               Object?
             >;

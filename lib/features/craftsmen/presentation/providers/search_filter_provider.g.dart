@@ -41,7 +41,7 @@ final class SearchFilterProvider
   }
 }
 
-String _$searchFilterHash() => r'e382de1a50beba034d384d17b445b3bf63890e0e';
+String _$searchFilterHash() => r'e1222c8935cb101610e3007b7c4a142d568175da';
 
 abstract class _$SearchFilter extends $Notifier<SearchFilterState> {
   SearchFilterState build();

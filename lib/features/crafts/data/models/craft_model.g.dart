@@ -7,7 +7,7 @@ part of 'craft_model.dart';
 // **************************************************************************
 
 _CraftModel _$CraftModelFromJson(Map<String, dynamic> json) => _CraftModel(
-  id: json['id'] as String,
+  id: (json['id'] as num).toInt(),
   name: json['name'] as String,
   description: json['description'] as String?,
   iconUrl: json['icon_url'] as String?,

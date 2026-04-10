@@ -121,7 +121,7 @@ class CompleteCraftsmanProfileScreen extends ConsumerWidget {
                   ),
                   child: craftsState.when(
                     data: (crafts) {
-                      return ReactiveDropdownField<String>(
+                      return ReactiveDropdownField<int>(
                         formControlName: 'craft_id',
                         decoration: const InputDecoration(
                           border: InputBorder.none,
@@ -132,7 +132,7 @@ class CompleteCraftsmanProfileScreen extends ConsumerWidget {
                           style: TextStyle(color: AppTheme.textHint),
                         ),
                         items: crafts.map((craft) {
-                          return DropdownMenuItem<String>(
+                          return DropdownMenuItem<int>(
                             value: craft.id,
                             child: Text(craft.name),
                           );

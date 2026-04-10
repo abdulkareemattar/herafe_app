@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'search_filter_provider.g.dart';
 
 class SearchFilterState extends Equatable {
-  final String? craftId;
+  final int? craftId;
   final String? city;
   final double? minRating;
   final bool onlyAvailable;
@@ -19,7 +19,7 @@ class SearchFilterState extends Equatable {
   });
 
   SearchFilterState copyWith({
-    String? Function()? craftId,
+    int? Function()? craftId,
     String? Function()? city,
     double? Function()? minRating,
     bool? onlyAvailable,
@@ -51,7 +51,7 @@ class SearchFilter extends _$SearchFilter {
     return const SearchFilterState();
   }
 
-  void setCraftId(String? id) => state = state.copyWith(craftId: () => id);
+  void setCraftId(int? id) => state = state.copyWith(craftId: () => id);
   void setCity(String? city) => state = state.copyWith(city: () => city);
   void setMinRating(double? rating) =>
       state = state.copyWith(minRating: () => rating);

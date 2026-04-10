@@ -9,7 +9,7 @@ abstract class CraftModel with _$CraftModel {
   const CraftModel._();
 
   const factory CraftModel({
-    required String id, 
+    required int id, 
     required String name,
     String? description,
     @JsonKey(name: 'icon_url') String? iconUrl,

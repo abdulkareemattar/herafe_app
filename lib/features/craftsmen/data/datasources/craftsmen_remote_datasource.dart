@@ -6,7 +6,7 @@ import '../models/review_model.dart';
 
 abstract class CraftsmenRemoteDataSource {
   Future<List<CraftsmanSummaryModel>> getCraftsmen({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,
@@ -24,7 +24,7 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
 
   @override
   Future<List<CraftsmanSummaryModel>> getCraftsmen({
-    String? craftId,
+    int? craftId,
     String? city,
     double? minRating,
     bool? onlyAvailable,
@@ -35,7 +35,7 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
           .from('craftsman_profiles')
           .select('*, profiles!inner(*), crafts:craft_id(*)');
 
-      if (craftId != null && craftId.isNotEmpty) {
+      if (craftId != null && craftId > 0) {
         query = query.eq('craft_id', craftId);
       }
       if (city != null && city.isNotEmpty) {
