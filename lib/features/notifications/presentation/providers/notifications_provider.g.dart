@@ -33,7 +33,7 @@ final class NotificationsProvider
   Notifications create() => Notifications();
 }
 
-String _$notificationsHash() => r'ce932f82357a8a52c8cb56ec02f8975db81e3758';
+String _$notificationsHash() => r'0d399630d44ece5cc1730950a5d542d6d1de597c';
 
 abstract class _$Notifications
     extends $AsyncNotifier<List<NotificationEntity>> {

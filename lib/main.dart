@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,9 +12,13 @@ import 'package:harafi/core/localization/generated/app_localizations.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/core/router/app_router.dart';
 import 'package:harafi/core/services/shared_prefs_service.dart';
+import 'package:harafi/shared/utils/push_notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Automatically initialize Firebase
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   // Initialize SharedPreferences
   final sharedPrefs = await SharedPreferences.getInstance();
@@ -22,6 +28,9 @@ void main() async {
     url: AppConstants.supabaseUrl,
     anonKey: AppConstants.supabaseAnonKey,
   );
+
+  // Initialize Push Notifications
+  await PushNotificationService.initialize(rootNavigatorKey);
 
   runApp(
     ProviderScope(

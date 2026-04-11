@@ -24,6 +24,7 @@ import '../../features/orders/presentation/screens/craftsman/craftsman_orders_sc
 import '../../features/profile/presentation/screens/craftsman_stats_screen.dart';
 import '../../features/profile/presentation/screens/craftsman_profile_screen.dart';
 import '../../features/auth/presentation/providers/auth_state.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../core/enums/user_role_enums.dart';
 
 import '../../core/services/shared_prefs_service.dart';
@@ -31,7 +32,7 @@ import '../enums/app_routes_enums.dart';
 
 part 'app_router.g.dart';
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
 @Riverpod(keepAlive: true)
 GoRouter goRouter(Ref ref) {
@@ -48,7 +49,7 @@ GoRouter goRouter(Ref ref) {
   );
 
   return GoRouter(
-    navigatorKey: _rootNavigatorKey,
+    navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.onboarding.path,
     refreshListenable: routerListenable,
     debugLogDiagnostics: true,
@@ -274,6 +275,11 @@ GoRouter goRouter(Ref ref) {
         path: AppRoutes.completeCraftsmanProfile.path,
         name: AppRoutes.completeCraftsmanProfile.name,
         builder: (context, state) => const CompleteCraftsmanProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications.path,
+        name: AppRoutes.notifications.name,
+        builder: (context, state) => const NotificationsScreen(),
       ),
     ],
   );

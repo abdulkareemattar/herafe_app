@@ -28,6 +28,7 @@ CREATE TABLE public.profiles (
   city text,
   role user_role DEFAULT 'customer'::user_role,
   avatar_url text,
+  fcm_token text,
   is_active boolean DEFAULT true,
   updated_at timestamp with time zone DEFAULT now(),
   created_at timestamp with time zone DEFAULT now(),

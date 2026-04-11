@@ -403,6 +403,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذا الحقل مطلوب'**
   String get validationRequired;
+
+  /// No description provided for @welcomeMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً،'**
+  String get welcomeMessage;
+
+  /// No description provided for @exploreBestCraftsmen.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشف أفضل الحرفيين اليوم'**
+  String get exploreBestCraftsmen;
+
+  /// No description provided for @searchCraftsmanOrSpecialty.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن حرفي أو تخصص...'**
+  String get searchCraftsmanOrSpecialty;
+
+  /// No description provided for @all.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get all;
+
+  /// No description provided for @errorLoadingCrafts.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في تحميل الحرف'**
+  String get errorLoadingCrafts;
+
+  /// No description provided for @allCities.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المدن'**
+  String get allCities;
+
+  /// No description provided for @topCraftsmen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبرز الحرفيين'**
+  String get topCraftsmen;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get viewAll;
+
+  /// No description provided for @noMatchingCraftsmen.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد حرفيين مطابقين'**
+  String get noMatchingCraftsmen;
+
+  /// No description provided for @availableNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'متاح الآن'**
+  String get availableNow;
+
+  /// No description provided for @craftsman.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرفي'**
+  String get craftsman;
+
+  /// No description provided for @startsFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ من'**
+  String get startsFrom;
+
+  /// No description provided for @riyal.
+  ///
+  /// In ar, this message translates to:
+  /// **'ريال'**
+  String get riyal;
+
+  /// No description provided for @errorLoadingData.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في تحميل البيانات'**
+  String get errorLoadingData;
+
+  /// No description provided for @guest.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيف'**
+  String get guest;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات'**
+  String get noNotifications;
+
+  /// No description provided for @noNotificationsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدو أنه لا توجد لديك أي إشعارات حالياً.'**
+  String get noNotificationsSub;
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get markAllAsRead;
+
+  /// No description provided for @noMoreOldNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد المزيد من الإشعارات السابقة'**
+  String get noMoreOldNotifications;
+
+  /// No description provided for @errorLoadingNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في تحميل الإشعارات'**
+  String get errorLoadingNotifications;
 }
 
 class _AppLocalizationsDelegate

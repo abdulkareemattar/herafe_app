@@ -202,14 +202,16 @@ class CompleteCraftsmanProfileScreen extends ConsumerWidget {
                   ),
                   validationMessages: {
                     ValidationMessage.required: (error) => 'ظ…ط·ظ„ظˆط¨',
-                    ValidationMessage.min: (error) => 'ط§ظ„ط³ط¹ط± ط؛ظٹط± طµط§ظ„ط­',
+                    ValidationMessage.min: (error) =>
+                        'ط§ظ„ط³ط¹ط± ط؛ظٹط± طµط§ظ„ط­',
                   },
                 ),
                 SizedBox(height: 20.h),
                 AppTextField<String>(
                   formControlName: 'bio',
                   label: 'ظ†ط¨ط°ط© ط¹ظ†ظƒ (ط§ظ„ط³ظٹط±ط© ط§ظ„ط°ط§طھظٹط©)',
-                  hint: 'ط§ظƒطھط¨ طھظپط§طµظٹظ„ ط¹ظ† ط®ط¨ط±ط§طھظƒ ظˆط®ط¯ظ…ط§طھظƒ...',
+                  hint:
+                      'ط§ظƒطھط¨ طھظپط§طµظٹظ„ ط¹ظ† ط®ط¨ط±ط§طھظƒ ظˆط®ط¯ظ…ط§طھظƒ...',
                   maxLines: 4,
                   prefixIcon: Padding(
                     padding: EdgeInsets.only(bottom: 50.h),

@@ -5,6 +5,7 @@ import '../models/notification_model.dart';
 abstract class NotificationsRemoteDataSource {
   Future<List<NotificationModel>> getNotifications();
   Future<void> markAsRead(String notificationId);
+  Future<void> markAllAsRead();
 }
 
 class NotificationsRemoteDataSourceImpl
@@ -42,6 +43,23 @@ class NotificationsRemoteDataSourceImpl
           .from('notifications')
           .update({'is_read': true})
           .eq('id', notificationId);
+    } catch (e) {
+      throw ServerException(e.toString());
+    }
+  }
+
+  @override
+  Future<void> markAllAsRead() async {
+    try {
+      final user = supabase.auth.currentUser;
+      if (user == null) {
+        throw const ServerException('المستخدم غير مسجل الدخول');
+      }
+
+      await supabase
+          .from('notifications')
+          .update({'is_read': true})
+          .eq('user_id', user.id);
     } catch (e) {
       throw ServerException(e.toString());
     }

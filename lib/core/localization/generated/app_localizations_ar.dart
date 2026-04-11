@@ -164,4 +164,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get validationRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get welcomeMessage => 'مرحباً،';
+
+  @override
+  String get exploreBestCraftsmen => 'استكشف أفضل الحرفيين اليوم';
+
+  @override
+  String get searchCraftsmanOrSpecialty => 'ابحث عن حرفي أو تخصص...';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get errorLoadingCrafts => 'خطأ في تحميل الحرف';
+
+  @override
+  String get allCities => 'كل المدن';
+
+  @override
+  String get topCraftsmen => 'أبرز الحرفيين';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get noMatchingCraftsmen => 'لا يوجد حرفيين مطابقين';
+
+  @override
+  String get availableNow => 'متاح الآن';
+
+  @override
+  String get craftsman => 'حرفي';
+
+  @override
+  String get startsFrom => 'يبدأ من';
+
+  @override
+  String get riyal => 'ريال';
+
+  @override
+  String get errorLoadingData => 'خطأ في تحميل البيانات';
+
+  @override
+  String get guest => 'ضيف';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get noNotifications => 'لا توجد إشعارات';
+
+  @override
+  String get noNotificationsSub => 'يبدو أنه لا توجد لديك أي إشعارات حالياً.';
+
+  @override
+  String get markAllAsRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get noMoreOldNotifications => 'لا يوجد المزيد من الإشعارات السابقة';
+
+  @override
+  String get errorLoadingNotifications => 'خطأ في تحميل الإشعارات';
 }

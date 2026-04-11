@@ -5,6 +5,7 @@ import 'package:harafi/features/notifications/data/repositories/notifications_re
 import 'package:harafi/features/notifications/domain/repositories/notifications_repository.dart';
 import 'package:harafi/features/notifications/domain/usecases/get_notifications_usecase.dart';
 import 'package:harafi/features/notifications/domain/usecases/mark_as_read_usecase.dart';
+import 'package:harafi/features/notifications/domain/usecases/mark_all_as_read_usecase.dart';
 
 part 'notifications_dependency_providers.g.dart';
 
@@ -30,4 +31,10 @@ GetNotificationsUseCase getNotificationsUseCase(Ref ref) {
 MarkNotificationAsReadUseCase markNotificationAsReadUseCase(Ref ref) {
   final repository = ref.watch(notificationsRepositoryProvider);
   return MarkNotificationAsReadUseCase(repository);
+}
+
+@Riverpod(keepAlive: true)
+MarkAllNotificationsAsReadUseCase markAllNotificationsAsReadUseCase(Ref ref) {
+  final repository = ref.watch(notificationsRepositoryProvider);
+  return MarkAllNotificationsAsReadUseCase(repository);
 }

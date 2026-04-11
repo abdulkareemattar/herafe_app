@@ -50,4 +50,22 @@ class Notifications extends _$Notifications {
       },
     );
   }
+
+  Future<void> markAllAsRead() async {
+    final useCase = ref.read(markAllNotificationsAsReadUseCaseProvider);
+    final result = await useCase();
+
+    result.fold(
+      (failure) {
+        // Error handling
+      },
+      (_) {
+        if (state.hasValue) {
+          state = AsyncData(
+            state.value!.map((n) => n.copyWith(isRead: true)).toList(),
+          );
+        }
+      },
+    );
+  }
 }

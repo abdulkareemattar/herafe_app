@@ -206,3 +206,55 @@ final class MarkNotificationAsReadUseCaseProvider
 
 String _$markNotificationAsReadUseCaseHash() =>
     r'f99e097b215437b481dbc59432ffd297085ef78f';
+
+@ProviderFor(markAllNotificationsAsReadUseCase)
+final markAllNotificationsAsReadUseCaseProvider =
+    MarkAllNotificationsAsReadUseCaseProvider._();
+
+final class MarkAllNotificationsAsReadUseCaseProvider
+    extends
+        $FunctionalProvider<
+          MarkAllNotificationsAsReadUseCase,
+          MarkAllNotificationsAsReadUseCase,
+          MarkAllNotificationsAsReadUseCase
+        >
+    with $Provider<MarkAllNotificationsAsReadUseCase> {
+  MarkAllNotificationsAsReadUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'markAllNotificationsAsReadUseCaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() =>
+      _$markAllNotificationsAsReadUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<MarkAllNotificationsAsReadUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  MarkAllNotificationsAsReadUseCase create(Ref ref) {
+    return markAllNotificationsAsReadUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MarkAllNotificationsAsReadUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MarkAllNotificationsAsReadUseCase>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$markAllNotificationsAsReadUseCaseHash() =>
+    r'6067f080e6151063d6e4a51b86adb9cd0d709fb5';

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "855413870957",
+    "project_id": "herafe-app",
+    "storage_bucket": "herafe-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:855413870957:android:b7e67f4b222db9bb348a64",
+        "android_client_info": {
+          "package_name": "com.example.herafe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD679Dh9unuzJSXLLxwA_UCFmMMJiVL8_Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

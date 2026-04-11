@@ -13,7 +13,7 @@ abstract class NotificationModel with _$NotificationModel {
     required String id,
     @JsonKey(name: 'user_id') required String userId,
     required String title,
-    required String message,
+    @JsonKey(name: 'body') required String message,
     @JsonKey(unknownEnumValue: NotificationType.orderUpdate)
     required NotificationType type,
     @JsonKey(name: 'related_entity_id') String? relatedId,

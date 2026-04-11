@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$NotificationModel {
 
- String get id;@JsonKey(name: 'user_id') String get userId; String get title; String get message;@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType get type;@JsonKey(name: 'related_entity_id') String? get relatedId;@JsonKey(name: 'is_read') bool get isRead;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'user_id') String get userId; String get title;@JsonKey(name: 'body') String get message;@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType get type;@JsonKey(name: 'related_entity_id') String? get relatedId;@JsonKey(name: 'is_read') bool get isRead;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of NotificationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $NotificationModelCopyWith<$Res>  {
   factory $NotificationModelCopyWith(NotificationModel value, $Res Function(NotificationModel) _then) = _$NotificationModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId, String title, String message,@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType type,@JsonKey(name: 'related_entity_id') String? relatedId,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'user_id') String userId, String title,@JsonKey(name: 'body') String message,@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType type,@JsonKey(name: 'related_entity_id') String? relatedId,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String title,  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String title, @JsonKey(name: 'body')  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
 return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that.relatedId,_that.isRead,_that.createdAt);case _:
@@ -181,7 +181,7 @@ return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String title,  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId,  String title, @JsonKey(name: 'body')  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel():
 return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that.relatedId,_that.isRead,_that.createdAt);case _:
@@ -201,7 +201,7 @@ return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId,  String title,  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId,  String title, @JsonKey(name: 'body')  String message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate)  NotificationType type, @JsonKey(name: 'related_entity_id')  String? relatedId, @JsonKey(name: 'is_read')  bool isRead, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _NotificationModel() when $default != null:
 return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that.relatedId,_that.isRead,_that.createdAt);case _:
@@ -216,13 +216,13 @@ return $default(_that.id,_that.userId,_that.title,_that.message,_that.type,_that
 @JsonSerializable()
 
 class _NotificationModel extends NotificationModel {
-  const _NotificationModel({required this.id, @JsonKey(name: 'user_id') required this.userId, required this.title, required this.message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate) required this.type, @JsonKey(name: 'related_entity_id') this.relatedId, @JsonKey(name: 'is_read') this.isRead = false, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  const _NotificationModel({required this.id, @JsonKey(name: 'user_id') required this.userId, required this.title, @JsonKey(name: 'body') required this.message, @JsonKey(unknownEnumValue: NotificationType.orderUpdate) required this.type, @JsonKey(name: 'related_entity_id') this.relatedId, @JsonKey(name: 'is_read') this.isRead = false, @JsonKey(name: 'created_at') required this.createdAt}): super._();
   factory _NotificationModel.fromJson(Map<String, dynamic> json) => _$NotificationModelFromJson(json);
 
 @override final  String id;
 @override@JsonKey(name: 'user_id') final  String userId;
 @override final  String title;
-@override final  String message;
+@override@JsonKey(name: 'body') final  String message;
 @override@JsonKey(unknownEnumValue: NotificationType.orderUpdate) final  NotificationType type;
 @override@JsonKey(name: 'related_entity_id') final  String? relatedId;
 @override@JsonKey(name: 'is_read') final  bool isRead;
@@ -261,7 +261,7 @@ abstract mixin class _$NotificationModelCopyWith<$Res> implements $NotificationM
   factory _$NotificationModelCopyWith(_NotificationModel value, $Res Function(_NotificationModel) _then) = __$NotificationModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId, String title, String message,@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType type,@JsonKey(name: 'related_entity_id') String? relatedId,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'user_id') String userId, String title,@JsonKey(name: 'body') String message,@JsonKey(unknownEnumValue: NotificationType.orderUpdate) NotificationType type,@JsonKey(name: 'related_entity_id') String? relatedId,@JsonKey(name: 'is_read') bool isRead,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 

@@ -9,6 +9,7 @@ import 'package:harafi/features/auth/domain/usecases/login_usecase.dart';
 import 'package:harafi/features/auth/domain/usecases/register_usecase.dart';
 import 'package:harafi/core/di/auth_dependency_providers.dart';
 import 'package:harafi/core/network/supabase_client.dart';
+import 'package:harafi/shared/utils/push_notification_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 import 'auth_state.dart';
 
@@ -30,6 +31,8 @@ class AuthNotifier extends _$AuthNotifier {
       if (event == AuthChangeEvent.signedIn ||
           event == AuthChangeEvent.initialSession) {
         checkAuthStatus();
+        // تحديث توكن فايربيز للإشعارات بعد تسجيل الدخول بنجاح
+        PushNotificationService.updateTokenInSupabase();
       } else if (event == AuthChangeEvent.signedOut) {
         state = const AuthState.unauthenticated();
       }

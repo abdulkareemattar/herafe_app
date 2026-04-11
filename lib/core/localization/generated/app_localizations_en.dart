@@ -166,4 +166,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationRequired => 'This field is required';
+
+  @override
+  String get welcomeMessage => 'Welcome,';
+
+  @override
+  String get exploreBestCraftsmen => 'Explore the best craftsmen today';
+
+  @override
+  String get searchCraftsmanOrSpecialty =>
+      'Search for a craftsman or specialty...';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get errorLoadingCrafts => 'Error loading crafts';
+
+  @override
+  String get allCities => 'All Cities';
+
+  @override
+  String get topCraftsmen => 'Top Craftsmen';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get noMatchingCraftsmen => 'No matching craftsmen found';
+
+  @override
+  String get availableNow => 'Available Now';
+
+  @override
+  String get craftsman => 'Craftsman';
+
+  @override
+  String get startsFrom => 'Starts from';
+
+  @override
+  String get riyal => 'SAR';
+
+  @override
+  String get errorLoadingData => 'Error loading data';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get noNotifications => 'No Notifications';
+
+  @override
+  String get noNotificationsSub =>
+      'It seems you don\'t have any notifications right now.';
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noMoreOldNotifications => 'No more old notifications';
+
+  @override
+  String get errorLoadingNotifications => 'Error loading notifications';
 }

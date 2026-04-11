@@ -1,13 +1,16 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:harafi/core/localization/generated/app_localizations.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_provider.dart';
 import 'package:harafi/features/auth/presentation/providers/auth_state.dart';
 import 'package:harafi/features/crafts/presentation/providers/active_crafts_provider.dart';
 import 'package:harafi/features/craftsmen/presentation/providers/craftsmen_provider.dart';
 import 'package:harafi/features/craftsmen/presentation/providers/search_filter_provider.dart';
+import 'package:harafi/features/notifications/presentation/providers/notifications_provider.dart';
 import 'package:harafi/shared/providers/cities_provider.dart';
+import 'package:harafi/core/enums/app_routes_enums.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -15,13 +18,13 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final authState = ref.watch(authProvider);
     final user = authState.whenOrNull(
       authenticated: (u, profileCompleted) => u,
     );
 
-    final firstName = user?.fullName?.split(' ').first ?? 'ط¶ظٹظپ';
-
+    final firstName = user?.fullName?.split(' ').first ?? l10n.guest;
     final activeCrafts = ref.watch(activeCraftsProvider);
     final citiesState = ref.watch(citiesProvider);
     final filterState = ref.watch(searchFilterProvider);
@@ -68,7 +71,7 @@ class HomeScreen extends ConsumerWidget {
                                 Row(
                                   children: [
                                     Text(
-                                      'ظ…ط±ط­ط¨ط§ظ‹طŒ ',
+                                      '${l10n.welcomeMessage} ',
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium
@@ -88,7 +91,7 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                     ),
                                     Text(
-                                      ' ًں‘‹',
+                                      ' 👋',
                                       style: Theme.of(
                                         context,
                                       ).textTheme.titleMedium,
@@ -96,7 +99,7 @@ class HomeScreen extends ConsumerWidget {
                                   ],
                                 ),
                                 Text(
-                                  'ط§ط³طھظƒط´ظپ ط£ظپط¶ظ„ ط§ظ„ط­ط±ظپظٹظٹظ† ط§ظ„ظٹظˆظ…',
+                                  l10n.exploreBestCraftsmen,
                                   style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(color: AppTheme.textSecondary),
                                   overflow: TextOverflow.ellipsis,
@@ -115,19 +118,47 @@ class HomeScreen extends ConsumerWidget {
                             color: AppTheme.textPrimary,
                             size: 28.r,
                           ),
-                          onPressed: () {},
+                          onPressed: () =>
+                              context.push(AppRoutes.notifications.path),
                         ),
-                        Positioned(
-                          right: 12,
-                          top: 12,
-                          child: Container(
-                            width: 8.r,
-                            height: 8.r,
-                            decoration: const BoxDecoration(
-                              color: Colors.red,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
+                        Consumer(
+                          builder: (context, ref, child) {
+                            final notifsAsync = ref.watch(
+                              notificationsProvider,
+                            );
+                            final unreadCount = notifsAsync.maybeWhen(
+                              data: (notifications) =>
+                                  notifications.where((n) => !n.isRead).length,
+                              orElse: () => 0,
+                            );
+
+                            if (unreadCount == 0)
+                              return const SizedBox.shrink();
+
+                            return Positioned(
+                              right: 6,
+                              top: 8,
+                              child: Container(
+                                padding: EdgeInsets.all(4.r),
+                                decoration: const BoxDecoration(
+                                  color: AppTheme.error,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Text(
+                                  unreadCount > 9
+                                      ? '+9'
+                                      : unreadCount.toString(),
+                                  style: TextStyle(
+                                    color: AppTheme.surface,
+                                    fontSize: 10.sp,
+                                    fontWeight: FontWeight.bold,
+                                    height: 1,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -155,7 +186,7 @@ class HomeScreen extends ConsumerWidget {
                       Expanded(
                         child: TextField(
                           decoration: InputDecoration(
-                            hintText: 'ط§ط¨ط­ط« ط¹ظ† ط­ط±ظپظٹ ط£ظˆ طھط®طµطµ...',
+                            hintText: l10n.searchCraftsmanOrSpecialty,
                             hintStyle: TextStyle(
                               color: AppTheme.textHint,
                               fontSize: 14.sp,
@@ -165,15 +196,8 @@ class HomeScreen extends ConsumerWidget {
                               vertical: 14.h,
                             ),
                           ),
-                          onTap: () => context.push('/search'),
+                          onTap: () => context.push(AppRoutes.search.path),
                           readOnly: true,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        child: Icon(
-                          Icons.tune_rounded,
-                          color: AppTheme.primary,
                         ),
                       ),
                     ],
@@ -195,7 +219,7 @@ class HomeScreen extends ConsumerWidget {
                               .read(searchFilterProvider.notifier)
                               .setCraftId(null),
                           child: _buildCategoryChip(
-                            'ط§ظ„ظƒظ„',
+                            l10n.all,
                             filterState.craftId == null,
                           ),
                         ),
@@ -213,9 +237,9 @@ class HomeScreen extends ConsumerWidget {
                   },
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (err, stack) => const Text(
-                    'ط®ط·ط£ ظپظٹ طھط­ظ…ظٹظ„ ط§ظ„ط­ط±ظپ',
-                    style: TextStyle(color: Colors.red),
+                  error: (err, stack) => Text(
+                    l10n.errorLoadingCrafts,
+                    style: const TextStyle(color: Colors.red),
                   ),
                 ),
               ),
@@ -230,7 +254,6 @@ class HomeScreen extends ConsumerWidget {
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Row(
                         children: [
-                          // 1. "ظƒظ„ ط§ظ„ظ…ط¯ظ†" Dropdown/Chip
                           Container(
                             margin: EdgeInsets.only(left: 8.w),
                             padding: EdgeInsets.symmetric(
@@ -254,7 +277,7 @@ class HomeScreen extends ConsumerWidget {
                                     ),
                                     SizedBox(width: 4.w),
                                     Text(
-                                      'ظƒظ„ ط§ظ„ظ…ط¯ظ†',
+                                      l10n.allCities,
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.bold,
@@ -272,7 +295,7 @@ class HomeScreen extends ConsumerWidget {
                                   DropdownMenuItem<String?>(
                                     value: null,
                                     child: Text(
-                                      'ط§ظ„ظƒظ„',
+                                      l10n.all,
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         color: AppTheme.textPrimary,
@@ -348,8 +371,11 @@ class HomeScreen extends ConsumerWidget {
                       child: CircularProgressIndicator(),
                     ),
                   ),
-                  error: (err, stack) => const Center(
-                    child: Text('ط®ط·ط£', style: TextStyle(color: Colors.red)),
+                  error: (err, stack) => Center(
+                    child: Text(
+                      l10n.errorLoadingData,
+                      style: const TextStyle(color: Colors.red),
+                    ),
                   ),
                 ),
               ),
@@ -361,7 +387,7 @@ class HomeScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'ط£ط¨ط±ط² ط§ظ„ط­ط±ظپظٹظٹظ†',
+                      l10n.topCraftsmen,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppTheme.textPrimary,
@@ -370,7 +396,7 @@ class HomeScreen extends ConsumerWidget {
                     TextButton(
                       onPressed: () {},
                       child: Text(
-                        'ط¹ط±ط¶ ط§ظ„ظƒظ„',
+                        l10n.viewAll,
                         style: TextStyle(
                           color: AppTheme.primary,
                           fontWeight: FontWeight.bold,
@@ -388,8 +414,8 @@ class HomeScreen extends ConsumerWidget {
                   return SliverToBoxAdapter(
                     child: Center(
                       child: Padding(
-                        padding: EdgeInsets.all(32.0),
-                        child: Text("ظ„ط§ ظٹظˆط¬ط¯ ط­ط±ظپظٹظٹظ† ظ…ط·ط§ط¨ظ‚ظٹظ†"),
+                        padding: const EdgeInsets.all(32.0),
+                        child: Text(l10n.noMatchingCraftsmen),
                       ),
                     ),
                   );
@@ -476,14 +502,14 @@ class HomeScreen extends ConsumerWidget {
                                                 vertical: 4.h,
                                               ),
                                               decoration: BoxDecoration(
-                                                color: Colors.green.withValues(alpha: 
-                                                  0.1,
+                                                color: Colors.green.withValues(
+                                                  alpha: 0.1,
                                                 ),
                                                 borderRadius:
                                                     BorderRadius.circular(4.r),
                                               ),
                                               child: Text(
-                                                'ظ…طھط§ط­ ط§ظ„ط¢ظ†',
+                                                l10n.availableNow,
                                                 style: TextStyle(
                                                   color: Colors.green,
                                                   fontSize: 10.sp,
@@ -502,14 +528,15 @@ class HomeScreen extends ConsumerWidget {
                                               vertical: 4.h,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: Colors.orange.withValues(alpha: 
-                                                0.1,
+                                              color: Colors.orange.withValues(
+                                                alpha: 0.1,
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(12.r),
                                             ),
                                             child: Text(
-                                              craftsman.craftName ?? 'ط­ط±ظپظٹ',
+                                              craftsman.craftName ??
+                                                  l10n.craftsman,
                                               style: TextStyle(
                                                 color: Colors.orange,
                                                 fontSize: 10.sp,
@@ -560,14 +587,14 @@ class HomeScreen extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
                                     Text(
-                                      'ظٹط¨ط¯ط£ ظ…ظ†',
+                                      l10n.startsFrom,
                                       style: TextStyle(
                                         color: AppTheme.textHint,
                                         fontSize: 10.sp,
                                       ),
                                     ),
                                     Text(
-                                      '${craftsman.priceStarts.toInt()} ط±ظٹط§ظ„',
+                                      '${craftsman.priceStarts.toInt()} ${l10n.riyal}',
                                       style: TextStyle(
                                         color: AppTheme.primary,
                                         fontWeight: FontWeight.bold,
@@ -585,13 +612,13 @@ class HomeScreen extends ConsumerWidget {
                   }, childCount: craftsmen.length),
                 );
               },
-              loading: () => SliverToBoxAdapter(
+              loading: () => const SliverToBoxAdapter(
                 child: Center(child: CircularProgressIndicator()),
               ),
               error: (err, stack) {
                 // print("CRAFTSMEN ERROR: $err");
                 return SliverToBoxAdapter(
-                  child: Text('ط®ط·ط£ ظپظٹ طھط­ظ…ظٹظ„ ط§ظ„ط¨ظٹط§ظ†ط§طھ: $err'),
+                  child: Text('${l10n.errorLoadingData} $err'),
                 );
               },
             ),
@@ -606,7 +633,7 @@ class HomeScreen extends ConsumerWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: isSelected ? AppTheme.primary : AppTheme.surface,
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(20.r),
         border: Border.all(
           color: isSelected ? AppTheme.primary : AppTheme.border,
         ),
