@@ -13,7 +13,7 @@ part of 'orders_filter_provider.dart';
 final ordersFilterProvider = OrdersFilterProvider._();
 
 final class OrdersFilterProvider
-    extends $NotifierProvider<OrdersFilter, String> {
+    extends $NotifierProvider<OrdersFilter, OrderFilterType> {
   OrdersFilterProvider._()
     : super(
         from: null,
@@ -33,27 +33,27 @@ final class OrdersFilterProvider
   OrdersFilter create() => OrdersFilter();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(String value) {
+  Override overrideWithValue(OrderFilterType value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<String>(value),
+      providerOverride: $SyncValueProvider<OrderFilterType>(value),
     );
   }
 }
 
-String _$ordersFilterHash() => r'12aebe4282a2e6f83232f56cdc71880095ba09c9';
+String _$ordersFilterHash() => r'dd5a132558c089a5fbe9558bea5c1a7549f86e66';
 
-abstract class _$OrdersFilter extends $Notifier<String> {
-  String build();
+abstract class _$OrdersFilter extends $Notifier<OrderFilterType> {
+  OrderFilterType build();
   @$mustCallSuper
   @override
   void runBuild() {
-    final ref = this.ref as $Ref<String, String>;
+    final ref = this.ref as $Ref<OrderFilterType, OrderFilterType>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<String, String>,
-              String,
+              AnyNotifier<OrderFilterType, OrderFilterType>,
+              OrderFilterType,
               Object?,
               Object?
             >;

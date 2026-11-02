@@ -9,6 +9,11 @@ import 'package:harafi/features/orders/presentation/providers/shared/orders_prov
 import 'package:harafi/features/orders/presentation/providers/shared/orders_filter_provider.dart';
 import 'package:harafi/core/enums/user_role_enums.dart' as role_enums;
 import 'package:harafi/core/enums/status_enums.dart';
+import 'package:harafi/core/utils/extensions.dart';
+import 'package:harafi/shared/widgets/loading_widget.dart';
+import 'package:harafi/features/orders/presentation/widgets/order_card_widget.dart';
+import 'package:harafi/features/orders/presentation/widgets/order_filter_chip_widget.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 
 class OrdersScreen extends ConsumerWidget {
   const OrdersScreen({super.key});
@@ -18,70 +23,67 @@ class OrdersScreen extends ConsumerWidget {
     final filter = ref.watch(ordersFilterProvider);
     final ordersAsync = ref.watch(ordersProvider);
     final user = ref.watch(authProvider).whenOrNull(authenticated: (u, _) => u);
-
     final isCraftsman = user?.role == role_enums.UserRole.craftsman;
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: Text(
-          'طلباتي',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: AppTheme.textPrimary,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: AppTheme.surface,
-        elevation: 0,
-        actions: [
-          IconButton(
-            icon: Icon(
-              Icons.notifications_none_rounded,
-              color: AppTheme.textPrimary,
-            ),
-            onPressed: () {},
-          ),
-        ],
+      appBar: SharedAppBar(
+        title: context.loc.ordersTitle,
       ),
       body: Column(
         children: [
-          // Filter Chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
-            child: Row(
-              children: [
-                _buildFilterChip(context, ref, 'الكل', filter == 'الكل'),
-                SizedBox(width: 8.w),
-                _buildFilterChip(context, ref, 'نشطة', filter == 'نشطة'),
-                SizedBox(width: 8.w),
-                _buildFilterChip(context, ref, 'مكتملة', filter == 'مكتملة'),
-                SizedBox(width: 8.w),
-                _buildFilterChip(context, ref, 'ملغية', filter == 'ملغية'),
-              ],
+          Container(
+            color: Colors.white,
+            padding: EdgeInsets.symmetric(vertical: 16.h),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                children: [
+                  OrderFilterChipWidget(
+                    label: context.loc.all,
+                    currentType: OrderFilterType.all,
+                    selectedType: filter,
+                  ),
+                  SizedBox(width: 8.w),
+                  OrderFilterChipWidget(
+                    label: context.loc.statusInProgress, // "نشطة"
+                    currentType: OrderFilterType.active,
+                    selectedType: filter,
+                  ),
+                  SizedBox(width: 8.w),
+                  OrderFilterChipWidget(
+                    label: context.loc.statusCompleted,
+                    currentType: OrderFilterType.completed,
+                    selectedType: filter,
+                  ),
+                  SizedBox(width: 8.w),
+                  OrderFilterChipWidget(
+                    label: context.loc.statusCancelled,
+                    currentType: OrderFilterType.cancelled,
+                    selectedType: filter,
+                  ),
+                ],
+              ),
             ),
           ),
-
           Expanded(
             child: ordersAsync.when(
               data: (orders) {
-                // Filter logic
                 List<OrderEntity> filteredList = orders;
-                if (filter == 'نشطة') {
+                if (filter == OrderFilterType.active) {
                   filteredList = orders
                       .where(
                         (o) =>
                             o.status == OrderStatus.accepted ||
-                            o.status == OrderStatus.inProgress ||
-                            o.status == OrderStatus.completed,
+                            o.status == OrderStatus.inProgress,
                       )
                       .toList();
-                } else if (filter == 'مكتملة') {
+                } else if (filter == OrderFilterType.completed) {
                   filteredList = orders
                       .where((o) => o.status == OrderStatus.completed)
                       .toList();
-                } else if (filter == 'ملغية') {
+                } else if (filter == OrderFilterType.cancelled) {
                   filteredList = orders
                       .where(
                         (o) =>
@@ -93,9 +95,32 @@ class OrdersScreen extends ConsumerWidget {
 
                 if (filteredList.isEmpty) {
                   return Center(
-                    child: Text(
-                      'لا توجد طلبات هنا',
-                      style: TextStyle(color: AppTheme.textSecondary),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.inventory_2_outlined,
+                          size: 64.r,
+                          color: AppTheme.textHint,
+                        ),
+                        SizedBox(height: 16.h),
+                        Text(
+                          context.loc.noOrders,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            color: AppTheme.textSecondary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 8.h),
+                        Text(
+                          context.loc.noOrdersSub,
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            color: AppTheme.textHint,
+                          ),
+                        ),
+                      ],
                     ),
                   );
                 }
@@ -103,220 +128,25 @@ class OrdersScreen extends ConsumerWidget {
                 return ListView.separated(
                   padding: EdgeInsets.symmetric(
                     horizontal: 20.w,
-                    vertical: 8.h,
+                    vertical: 20.h,
                   ),
                   itemCount: filteredList.length,
                   separatorBuilder: (context, index) => SizedBox(height: 16.h),
                   itemBuilder: (context, index) {
-                    return _buildOrderCard(
-                      context,
-                      filteredList[index],
-                      isCraftsman,
+                    return OrderCard(
+                      order: filteredList[index],
+                      isCraftsman: isCraftsman,
                     );
                   },
                 );
               },
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => LoadingListWidget(itemCount: 5, height: 150.h),
               error: (err, stack) =>
-                  Center(child: Text('حدث خطأ في تحميل الطلبات')),
+                  Center(child: Text(context.loc.errorLoadingData)),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildFilterChip(
-    BuildContext context,
-    WidgetRef ref,
-    String label,
-    bool isSelected,
-  ) {
-    return GestureDetector(
-      onTap: () => ref.read(ordersFilterProvider.notifier).setFilter(label),
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-        decoration: BoxDecoration(
-          color: isSelected ? AppTheme.primary : AppTheme.surface,
-          borderRadius: BorderRadius.circular(24.r),
-          border: Border.all(
-            color: isSelected ? AppTheme.primary : AppTheme.border,
-          ),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: isSelected ? AppTheme.surface : AppTheme.textSecondary,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildOrderCard(
-    BuildContext context,
-    OrderEntity order,
-    bool isCraftsman,
-  ) {
-    final counterpartName = isCraftsman
-        ? (order.customerName ?? 'عميل')
-        : (order.craftsmanName ?? 'حرفي');
-    final counterpartAvatar = isCraftsman
-        ? order.customerAvatarUrl
-        : order.craftsmanAvatarUrl;
-
-    // Status text mapping
-    String statusText = 'قيد التنفيذ';
-    Color statusColor = AppTheme.secondary;
-
-    switch (order.status) {
-      case OrderStatus.pending:
-        statusText = 'بانتظار الموافقة';
-        statusColor = Colors.orange;
-        break;
-      case OrderStatus.accepted:
-        statusText = 'تم القبول';
-        statusColor = AppTheme.primary;
-        break;
-      case OrderStatus.inProgress:
-        statusText = 'قيد التنفيذ';
-        statusColor = AppTheme.secondary;
-        break;
-      case OrderStatus.completed:
-        statusText = 'مكتمل';
-        statusColor = AppTheme.success;
-        break;
-      case OrderStatus.cancelled:
-        statusText = 'ملغى';
-        statusColor = AppTheme.danger;
-        break;
-      case OrderStatus.rejected:
-        statusText = 'مرفوض';
-        statusColor = AppTheme.danger;
-        break;
-    }
-
-    return Container(
-      padding: EdgeInsets.all(16.r),
-      decoration: BoxDecoration(
-        color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  CircleAvatar(
-                    radius: 20.r,
-                    backgroundImage: counterpartAvatar != null
-                        ? NetworkImage(counterpartAvatar)
-                        : null,
-                    child: counterpartAvatar == null
-                        ? Icon(Icons.person)
-                        : null,
-                  ),
-                  SizedBox(width: 12.w),
-                  Text(
-                    counterpartName,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16.sp,
-                    ),
-                  ),
-                ],
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: statusColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Text(
-                  statusText,
-                  style: TextStyle(
-                    color: statusColor,
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          Text(
-            order.title ?? 'طلب خدمة',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: AppTheme.textPrimary,
-              fontSize: 14.sp,
-            ),
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            order.description,
-            style: TextStyle(color: AppTheme.textSecondary, fontSize: 12.sp),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          SizedBox(height: 16.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              TextButton(
-                onPressed: () {},
-                style: TextButton.styleFrom(
-                  padding: EdgeInsets.zero,
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      'تفاصيل الطلب',
-                      style: TextStyle(
-                        color: AppTheme.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 14.r,
-                      color: AppTheme.primary,
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today_rounded,
-                    size: 14.r,
-                    color: AppTheme.textHint,
-                  ),
-                  SizedBox(width: 4.w),
-                  Text(
-                    order.createdAt.toLocal().toString().split(' ')[0],
-                    style: TextStyle(color: AppTheme.textHint, fontSize: 12.sp),
-                  ),
-                ],
-              ),
-            ],
           ),
         ],
       ),
     );
   }
 }
-

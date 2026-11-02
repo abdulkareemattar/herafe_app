@@ -7,9 +7,16 @@ class OrderEntity extends Equatable {
   final String customerId;
   final String? customerName;
   final String? customerAvatarUrl;
+  final String? customerPhone;
+  final String? customerWhatsapp;
   final String craftsmanId;
   final String? craftsmanName;
   final String? craftsmanAvatarUrl;
+  final String? craftsmanPhone;
+  final num? craftsmanAvgRating;
+  final int? craftsmanTotalReviews;
+  final String? craftsmanVerificationStatus;
+  final String? craftsmanCraftName;
   final String? title;
   final String description;
   final String? customerNotes;
@@ -28,9 +35,16 @@ class OrderEntity extends Equatable {
     required this.customerId,
     this.customerName,
     this.customerAvatarUrl,
+    this.customerPhone,
+    this.customerWhatsapp,
     required this.craftsmanId,
     this.craftsmanName,
     this.craftsmanAvatarUrl,
+    this.craftsmanPhone,
+    this.craftsmanAvgRating,
+    this.craftsmanTotalReviews,
+    this.craftsmanVerificationStatus,
+    this.craftsmanCraftName,
     this.title,
     required this.description,
     this.customerNotes,
@@ -51,9 +65,16 @@ class OrderEntity extends Equatable {
     customerId,
     customerName,
     customerAvatarUrl,
+    customerPhone,
+    customerWhatsapp,
     craftsmanId,
     craftsmanName,
     craftsmanAvatarUrl,
+    craftsmanPhone,
+    craftsmanAvgRating,
+    craftsmanTotalReviews,
+    craftsmanVerificationStatus,
+    craftsmanCraftName,
     title,
     description,
     customerNotes,

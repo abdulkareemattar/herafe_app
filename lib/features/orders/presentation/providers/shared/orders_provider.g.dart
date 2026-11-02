@@ -33,7 +33,7 @@ final class OrdersProvider
   Orders create() => Orders();
 }
 
-String _$ordersHash() => r'4d2c7135061f4196be38faf64a3ea62b4d955016';
+String _$ordersHash() => r'457326cc11e8a9ed9dd80ea6d283e6d576ceb322';
 
 abstract class _$Orders extends $AsyncNotifier<List<OrderEntity>> {
   FutureOr<List<OrderEntity>> build();

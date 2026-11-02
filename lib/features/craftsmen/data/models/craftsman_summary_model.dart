@@ -27,9 +27,11 @@ abstract class CraftsmanSummaryModel with _$CraftsmanSummaryModel {
     VerificationStatus verificationStatus,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     // Joined users data (profiles table)
-    @JsonKey(name: 'profiles') Map<String, dynamic>? profileData,
+    @JsonKey(name: 'profiles', includeToJson: false)
+    Map<String, dynamic>? profileData,
     // Joined crafts data (crafts table)
-    @JsonKey(name: 'crafts') Map<String, dynamic>? craftData,
+    @JsonKey(name: 'crafts', includeToJson: false)
+    Map<String, dynamic>? craftData,
   }) = _CraftsmanSummaryModel;
 
   factory CraftsmanSummaryModel.fromJson(Map<String, dynamic> json) =>

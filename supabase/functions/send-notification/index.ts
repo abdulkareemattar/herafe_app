@@ -79,6 +79,6 @@
 
 //   } catch (err) {
 //     console.error("حدث خطأ أثناء محاولة إرسال الإشعار:", err);
-//     return new Response(JSON.stringify({ error: err.message }), { status: 500 });
+//     // return new Response(JSON.stringify({ error: err.message }), { status: 500 });
 //   }
 // });

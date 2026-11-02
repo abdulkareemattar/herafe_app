@@ -1,4 +1,4 @@
-﻿import 'package:equatable/equatable.dart';
+import 'package:equatable/equatable.dart';
 import '../../../../core/enums/status_enums.dart';
 
 class NotificationEntity extends Equatable {

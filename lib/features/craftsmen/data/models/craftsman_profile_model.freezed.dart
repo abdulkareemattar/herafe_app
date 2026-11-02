@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$CraftsmanProfileModel {
 
  String get id;@JsonKey(name: 'user_id') String get userId;@JsonKey(name: 'craft_id') int? get craftId; String? get bio;@JsonKey(name: 'price_starts') num? get priceStarts;@JsonKey(name: 'years_exp') int? get yearsExp;@JsonKey(name: 'is_available') bool get isAvailable;@JsonKey(name: 'avg_rating') num get avgRating;@JsonKey(name: 'total_reviews') int get totalReviews;@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus get verificationStatus;@JsonKey(name: 'created_at') DateTime get createdAt;// Joined profile data
-@JsonKey(name: 'profiles') Map<String, dynamic>? get profileData;
+@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? get profileData;@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? get craftData;
 /// Create a copy of CraftsmanProfileModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -29,16 +29,16 @@ $CraftsmanProfileModelCopyWith<CraftsmanProfileModel> get copyWith => _$Craftsma
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CraftsmanProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.craftId, craftId) || other.craftId == craftId)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.priceStarts, priceStarts) || other.priceStarts == priceStarts)&&(identical(other.yearsExp, yearsExp) || other.yearsExp == yearsExp)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.avgRating, avgRating) || other.avgRating == avgRating)&&(identical(other.totalReviews, totalReviews) || other.totalReviews == totalReviews)&&(identical(other.verificationStatus, verificationStatus) || other.verificationStatus == verificationStatus)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.profileData, profileData));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CraftsmanProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.craftId, craftId) || other.craftId == craftId)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.priceStarts, priceStarts) || other.priceStarts == priceStarts)&&(identical(other.yearsExp, yearsExp) || other.yearsExp == yearsExp)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.avgRating, avgRating) || other.avgRating == avgRating)&&(identical(other.totalReviews, totalReviews) || other.totalReviews == totalReviews)&&(identical(other.verificationStatus, verificationStatus) || other.verificationStatus == verificationStatus)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other.profileData, profileData)&&const DeepCollectionEquality().equals(other.craftData, craftData));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,craftId,bio,priceStarts,yearsExp,isAvailable,avgRating,totalReviews,verificationStatus,createdAt,const DeepCollectionEquality().hash(profileData));
+int get hashCode => Object.hash(runtimeType,id,userId,craftId,bio,priceStarts,yearsExp,isAvailable,avgRating,totalReviews,verificationStatus,createdAt,const DeepCollectionEquality().hash(profileData),const DeepCollectionEquality().hash(craftData));
 
 @override
 String toString() {
-  return 'CraftsmanProfileModel(id: $id, userId: $userId, craftId: $craftId, bio: $bio, priceStarts: $priceStarts, yearsExp: $yearsExp, isAvailable: $isAvailable, avgRating: $avgRating, totalReviews: $totalReviews, verificationStatus: $verificationStatus, createdAt: $createdAt, profileData: $profileData)';
+  return 'CraftsmanProfileModel(id: $id, userId: $userId, craftId: $craftId, bio: $bio, priceStarts: $priceStarts, yearsExp: $yearsExp, isAvailable: $isAvailable, avgRating: $avgRating, totalReviews: $totalReviews, verificationStatus: $verificationStatus, createdAt: $createdAt, profileData: $profileData, craftData: $craftData)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $CraftsmanProfileModelCopyWith<$Res>  {
   factory $CraftsmanProfileModelCopyWith(CraftsmanProfileModel value, $Res Function(CraftsmanProfileModel) _then) = _$CraftsmanProfileModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles') Map<String, dynamic>? profileData
+ String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? profileData,@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? craftData
 });
 
 
@@ -66,7 +66,7 @@ class _$CraftsmanProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of CraftsmanProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? craftId = freezed,Object? bio = freezed,Object? priceStarts = freezed,Object? yearsExp = freezed,Object? isAvailable = null,Object? avgRating = null,Object? totalReviews = null,Object? verificationStatus = null,Object? createdAt = null,Object? profileData = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? craftId = freezed,Object? bio = freezed,Object? priceStarts = freezed,Object? yearsExp = freezed,Object? isAvailable = null,Object? avgRating = null,Object? totalReviews = null,Object? verificationStatus = null,Object? createdAt = null,Object? profileData = freezed,Object? craftData = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -80,6 +80,7 @@ as num,totalReviews: null == totalReviews ? _self.totalReviews : totalReviews //
 as int,verificationStatus: null == verificationStatus ? _self.verificationStatus : verificationStatus // ignore: cast_nullable_to_non_nullable
 as VerificationStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,profileData: freezed == profileData ? _self.profileData : profileData // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,craftData: freezed == craftData ? _self.craftData : craftData // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
 }
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CraftsmanProfileModel() when $default != null:
-return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData);case _:
+return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)  $default,) {final _that = this;
 switch (_that) {
 case _CraftsmanProfileModel():
-return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData);case _:
+return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)?  $default,) {final _that = this;
 switch (_that) {
 case _CraftsmanProfileModel() when $default != null:
-return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData);case _:
+return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 @JsonSerializable()
 
 class _CraftsmanProfileModel extends CraftsmanProfileModel {
-  const _CraftsmanProfileModel({required this.id, @JsonKey(name: 'user_id') required this.userId, @JsonKey(name: 'craft_id') this.craftId, this.bio, @JsonKey(name: 'price_starts') this.priceStarts, @JsonKey(name: 'years_exp') this.yearsExp, @JsonKey(name: 'is_available') this.isAvailable = true, @JsonKey(name: 'avg_rating') this.avgRating = 0.0, @JsonKey(name: 'total_reviews') this.totalReviews = 0, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) this.verificationStatus = VerificationStatus.unverified, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'profiles') final  Map<String, dynamic>? profileData}): _profileData = profileData,super._();
+  const _CraftsmanProfileModel({required this.id, @JsonKey(name: 'user_id') required this.userId, @JsonKey(name: 'craft_id') this.craftId, this.bio, @JsonKey(name: 'price_starts') this.priceStarts, @JsonKey(name: 'years_exp') this.yearsExp, @JsonKey(name: 'is_available') this.isAvailable = true, @JsonKey(name: 'avg_rating') this.avgRating = 0.0, @JsonKey(name: 'total_reviews') this.totalReviews = 0, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) this.verificationStatus = VerificationStatus.unverified, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'profiles', includeToJson: false) final  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false) final  Map<String, dynamic>? craftData}): _profileData = profileData,_craftData = craftData,super._();
   factory _CraftsmanProfileModel.fromJson(Map<String, dynamic> json) => _$CraftsmanProfileModelFromJson(json);
 
 @override final  String id;
@@ -238,10 +239,19 @@ class _CraftsmanProfileModel extends CraftsmanProfileModel {
 // Joined profile data
  final  Map<String, dynamic>? _profileData;
 // Joined profile data
-@override@JsonKey(name: 'profiles') Map<String, dynamic>? get profileData {
+@override@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? get profileData {
   final value = _profileData;
   if (value == null) return null;
   if (_profileData is EqualUnmodifiableMapView) return _profileData;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
+ final  Map<String, dynamic>? _craftData;
+@override@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? get craftData {
+  final value = _craftData;
+  if (value == null) return null;
+  if (_craftData is EqualUnmodifiableMapView) return _craftData;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableMapView(value);
 }
@@ -260,16 +270,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CraftsmanProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.craftId, craftId) || other.craftId == craftId)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.priceStarts, priceStarts) || other.priceStarts == priceStarts)&&(identical(other.yearsExp, yearsExp) || other.yearsExp == yearsExp)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.avgRating, avgRating) || other.avgRating == avgRating)&&(identical(other.totalReviews, totalReviews) || other.totalReviews == totalReviews)&&(identical(other.verificationStatus, verificationStatus) || other.verificationStatus == verificationStatus)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other._profileData, _profileData));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CraftsmanProfileModel&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.craftId, craftId) || other.craftId == craftId)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.priceStarts, priceStarts) || other.priceStarts == priceStarts)&&(identical(other.yearsExp, yearsExp) || other.yearsExp == yearsExp)&&(identical(other.isAvailable, isAvailable) || other.isAvailable == isAvailable)&&(identical(other.avgRating, avgRating) || other.avgRating == avgRating)&&(identical(other.totalReviews, totalReviews) || other.totalReviews == totalReviews)&&(identical(other.verificationStatus, verificationStatus) || other.verificationStatus == verificationStatus)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&const DeepCollectionEquality().equals(other._profileData, _profileData)&&const DeepCollectionEquality().equals(other._craftData, _craftData));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,userId,craftId,bio,priceStarts,yearsExp,isAvailable,avgRating,totalReviews,verificationStatus,createdAt,const DeepCollectionEquality().hash(_profileData));
+int get hashCode => Object.hash(runtimeType,id,userId,craftId,bio,priceStarts,yearsExp,isAvailable,avgRating,totalReviews,verificationStatus,createdAt,const DeepCollectionEquality().hash(_profileData),const DeepCollectionEquality().hash(_craftData));
 
 @override
 String toString() {
-  return 'CraftsmanProfileModel(id: $id, userId: $userId, craftId: $craftId, bio: $bio, priceStarts: $priceStarts, yearsExp: $yearsExp, isAvailable: $isAvailable, avgRating: $avgRating, totalReviews: $totalReviews, verificationStatus: $verificationStatus, createdAt: $createdAt, profileData: $profileData)';
+  return 'CraftsmanProfileModel(id: $id, userId: $userId, craftId: $craftId, bio: $bio, priceStarts: $priceStarts, yearsExp: $yearsExp, isAvailable: $isAvailable, avgRating: $avgRating, totalReviews: $totalReviews, verificationStatus: $verificationStatus, createdAt: $createdAt, profileData: $profileData, craftData: $craftData)';
 }
 
 
@@ -280,7 +290,7 @@ abstract mixin class _$CraftsmanProfileModelCopyWith<$Res> implements $Craftsman
   factory _$CraftsmanProfileModelCopyWith(_CraftsmanProfileModel value, $Res Function(_CraftsmanProfileModel) _then) = __$CraftsmanProfileModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles') Map<String, dynamic>? profileData
+ String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? profileData,@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? craftData
 });
 
 
@@ -297,7 +307,7 @@ class __$CraftsmanProfileModelCopyWithImpl<$Res>
 
 /// Create a copy of CraftsmanProfileModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? craftId = freezed,Object? bio = freezed,Object? priceStarts = freezed,Object? yearsExp = freezed,Object? isAvailable = null,Object? avgRating = null,Object? totalReviews = null,Object? verificationStatus = null,Object? createdAt = null,Object? profileData = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? craftId = freezed,Object? bio = freezed,Object? priceStarts = freezed,Object? yearsExp = freezed,Object? isAvailable = null,Object? avgRating = null,Object? totalReviews = null,Object? verificationStatus = null,Object? createdAt = null,Object? profileData = freezed,Object? craftData = freezed,}) {
   return _then(_CraftsmanProfileModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -311,6 +321,7 @@ as num,totalReviews: null == totalReviews ? _self.totalReviews : totalReviews //
 as int,verificationStatus: null == verificationStatus ? _self.verificationStatus : verificationStatus // ignore: cast_nullable_to_non_nullable
 as VerificationStatus,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,profileData: freezed == profileData ? _self._profileData : profileData // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,craftData: freezed == craftData ? _self._craftData : craftData // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,
   ));
 }

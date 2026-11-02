@@ -30,6 +30,10 @@ enum AppRoutes {
     path: '/order/:id',
     allowedRoles: [UserRole.customer, UserRole.admin],
   ),
+  addReview(
+    path: '/add-review/:id',
+    allowedRoles: [UserRole.customer, UserRole.admin],
+  ),
   notifications(
     path: '/notifications',
     allowedRoles: [UserRole.customer, UserRole.craftsman, UserRole.admin],

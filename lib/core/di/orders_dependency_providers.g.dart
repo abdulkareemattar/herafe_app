@@ -148,3 +148,99 @@ final class GetOrdersUseCaseProvider
 }
 
 String _$getOrdersUseCaseHash() => r'025fed6672465ef7dfa35ce5728661baea977781';
+
+@ProviderFor(createOrderUseCase)
+final createOrderUseCaseProvider = CreateOrderUseCaseProvider._();
+
+final class CreateOrderUseCaseProvider
+    extends
+        $FunctionalProvider<
+          CreateOrderUseCase,
+          CreateOrderUseCase,
+          CreateOrderUseCase
+        >
+    with $Provider<CreateOrderUseCase> {
+  CreateOrderUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'createOrderUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$createOrderUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<CreateOrderUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CreateOrderUseCase create(Ref ref) {
+    return createOrderUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CreateOrderUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CreateOrderUseCase>(value),
+    );
+  }
+}
+
+String _$createOrderUseCaseHash() =>
+    r'b0b50256a3a612ee980f7ec81e7ffa9825b17e74';
+
+@ProviderFor(updateOrderStatusUseCase)
+final updateOrderStatusUseCaseProvider = UpdateOrderStatusUseCaseProvider._();
+
+final class UpdateOrderStatusUseCaseProvider
+    extends
+        $FunctionalProvider<
+          UpdateOrderStatusUseCase,
+          UpdateOrderStatusUseCase,
+          UpdateOrderStatusUseCase
+        >
+    with $Provider<UpdateOrderStatusUseCase> {
+  UpdateOrderStatusUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'updateOrderStatusUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$updateOrderStatusUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<UpdateOrderStatusUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UpdateOrderStatusUseCase create(Ref ref) {
+    return updateOrderStatusUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UpdateOrderStatusUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UpdateOrderStatusUseCase>(value),
+    );
+  }
+}
+
+String _$updateOrderStatusUseCaseHash() =>
+    r'19ce6f34afa0ce3309abc43b9c6a7754e60b9855';

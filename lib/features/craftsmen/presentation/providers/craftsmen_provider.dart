@@ -1,4 +1,4 @@
-﻿import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/craftsman_summary_entity.dart';
 import 'package:harafi/core/di/craftsmen_dependency_providers.dart';
 

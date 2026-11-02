@@ -29,7 +29,9 @@ class _StrongPasswordValidator extends Validator<dynamic> {
 
     final bool hasUppercase = value.contains(RegExp(r'[A-Z]'));
     final bool hasDigits = value.contains(RegExp(r'[0-9]'));
-    final bool hasSpecialCharacters = value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
+    final bool hasSpecialCharacters = value.contains(
+      RegExp(r'[!@#$%^&*(),.?":{}|<>]'),
+    );
 
     final bool isValid = hasUppercase && hasDigits && hasSpecialCharacters;
 

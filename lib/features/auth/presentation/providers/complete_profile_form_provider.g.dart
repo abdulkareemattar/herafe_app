@@ -49,4 +49,4 @@ final class CompleteProfileFormProvider
 }
 
 String _$completeProfileFormHash() =>
-    r'3ca2b9e8c6022104882f3885769c902a50eda35d';
+    r'8e97693a4d6e489a668b62bad7dc0e7442244328';

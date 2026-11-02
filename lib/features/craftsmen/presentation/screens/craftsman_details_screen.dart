@@ -1,30 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:harafi/core/enums/app_routes_enums.dart';
 import 'package:harafi/core/theme/app_theme.dart';
+import 'package:harafi/core/utils/extensions.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 import '../../domain/entities/craftsman_summary_entity.dart';
 import '../providers/craftsmen_provider.dart';
 import '../providers/craftsman_details_providers.dart';
 
 class CraftsmanDetailsScreen extends ConsumerWidget {
   final String id;
+  final dynamic craftsmanData;
 
-  const CraftsmanDetailsScreen({super.key, required this.id});
+  const CraftsmanDetailsScreen({
+    super.key,
+    required this.id,
+    this.craftsmanData,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Fetch basic details
-    final craftsmenAsync = ref.watch(craftsmenProvider());
+    final CraftsmanSummaryEntity? passedCraftsman =
+        craftsmanData as CraftsmanSummaryEntity?;
 
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: const Text('تفاصيل الحرفي'),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: craftsmenAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+    Widget body;
+    if (passedCraftsman != null) {
+      body = _buildContent(context, ref, passedCraftsman);
+    } else {
+      final craftsmenAsync = ref.watch(craftsmenProvider());
+
+      body = craftsmenAsync.when(
+        loading: () =>
+            Center(child: CircularProgressIndicator(color: AppTheme.primary)),
         error: (error, stack) => Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -32,14 +41,14 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
               Icon(Icons.error_outline, size: 48.r, color: AppTheme.danger),
               SizedBox(height: 16.h),
               Text(
-                'حدث خطأ في تحميل البيانات\n$error',
+                '${context.loc.errorLoadingData}\n$error',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               SizedBox(height: 16.h),
               ElevatedButton(
                 onPressed: () => ref.invalidate(craftsmenProvider()),
-                child: const Text('إعادة المحاولة'),
+                child: Text(context.loc.retryBtn),
               ),
             ],
           ),
@@ -47,11 +56,11 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
         data: (craftsmen) {
           final craftsman = craftsmen.firstWhere(
             (c) => c.id == id,
-            orElse: () => const CraftsmanSummaryEntity(
+            orElse: () => CraftsmanSummaryEntity(
               id: '',
               userId: '',
-              fullName: 'غير معروف',
-              city: 'غير محدد',
+              fullName: context.loc.unknownFullName,
+              city: context.loc.unspecifiedCity,
               priceStarts: 0.0,
               avgRating: 0.0,
               totalReviews: 0,
@@ -60,120 +69,265 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
           );
 
           if (craftsman.id.isEmpty) {
-            return const Center(child: Text('لم يتم العثور على الحرفي.'));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.person_off_rounded,
+                    size: 64.r,
+                    color: AppTheme.textHint,
+                  ),
+                  SizedBox(height: 16.h),
+                  Text(
+                    context.loc.craftsmanNotFound,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: AppTheme.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
-          return CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(child: _buildHeader(context, craftsman)),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 16.w,
-                    vertical: 16.h,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'نبذة عني',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8.h),
-                      Text(
-                        craftsman.bio ?? 'لا توجد نبذة عن الحرفي بعد.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                sliver: SliverToBoxAdapter(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            // TODO: Add call feature
-                          },
-                          icon: const Icon(Icons.call),
-                          label: const Text('اتصال'),
-                          style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 16.w),
-                      Expanded(
-                        child: ElevatedButton.icon(
-                          onPressed: () {
-                            // TODO: Navigate to new order screen
-                          },
-                          icon: const Icon(Icons.add_task),
-                          label: const Text('طلب خدمة'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.primary,
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SliverToBoxAdapter(child: SizedBox(height: 24.h)),
-              _buildPortfolioSection(context, ref, id),
-              SliverToBoxAdapter(child: SizedBox(height: 24.h)),
-              _buildReviewsSection(context, ref, id),
-              SliverToBoxAdapter(
-                child: SizedBox(height: 48.h), // Bottom padding
-              ),
-            ],
-          );
+          return _buildContent(context, ref, craftsman);
         },
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: AppTheme.background,
+      appBar: SharedAppBar(
+        title: context.loc.craftsmanDetailsTitle,
       ),
+      body: body,
+    );
+  }
+
+  Widget _buildContent(
+    BuildContext context,
+    WidgetRef ref,
+    CraftsmanSummaryEntity craftsman,
+  ) {
+    return CustomScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      slivers: [
+        SliverToBoxAdapter(child: _buildHeader(context, craftsman)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.loc.aboutMeTitle,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                SizedBox(height: 12.h),
+                Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: AppTheme.border.withValues(alpha: 0.5),
+                    ),
+                  ),
+                  child: Text(
+                    (craftsman.bio != null && craftsman.bio!.isNotEmpty)
+                        ? craftsman.bio!
+                        : context.loc.noBioYet,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color:
+                          (craftsman.bio != null && craftsman.bio!.isNotEmpty)
+                          ? AppTheme.textSecondary
+                          : AppTheme.textHint,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      // Add call feature
+                    },
+                    icon: Icon(Icons.call_rounded, size: 20.r),
+                    label: Text(context.loc.callBtn),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.surface,
+                      foregroundColor: AppTheme.primary,
+                      elevation: 0,
+                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16.r),
+                        side: const BorderSide(color: AppTheme.primary),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 16.w),
+                Expanded(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      context.push(
+                        AppRoutes.newOrder.path,
+                        extra: craftsman.id,
+                      );
+                    },
+                    icon: Icon(Icons.add_task_rounded, size: 20.r),
+                    label: Text(context.loc.requestServiceBtn),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16.r),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(child: SizedBox(height: 32.h)),
+        SliverToBoxAdapter(child: _buildPortfolioSection(context, ref, id)),
+        SliverToBoxAdapter(child: SizedBox(height: 32.h)),
+        SliverToBoxAdapter(child: _buildReviewsSection(context, ref, id)),
+        SliverToBoxAdapter(child: SizedBox(height: 48.h)),
+      ],
     );
   }
 
   Widget _buildHeader(BuildContext context, CraftsmanSummaryEntity craftsman) {
     return Container(
-      color: Colors.white,
-      padding: EdgeInsets.all(16.r),
+      margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+      padding: EdgeInsets.all(24.r),
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        borderRadius: BorderRadius.circular(24.r),
+        border: Border.all(color: AppTheme.border.withValues(alpha: 0.5)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
       child: Column(
         children: [
-          CircleAvatar(
-            radius: 50.r,
-            backgroundImage: craftsman.avatarUrl != null
-                ? NetworkImage(craftsman.avatarUrl!)
-                : null,
-            child: craftsman.avatarUrl == null
-                ? Icon(Icons.person, size: 50.r, color: Colors.grey)
-                : null,
+          Container(
+            padding: EdgeInsets.all(4.r),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: AppTheme.primary.withValues(alpha: 0.2),
+                width: 2,
+              ),
+            ),
+            child: CircleAvatar(
+              radius: 48.r,
+              backgroundColor: AppTheme.background,
+              backgroundImage: craftsman.avatarUrl.isValidSupabaseUrl
+                  ? NetworkImage(craftsman.avatarUrl!)
+                  : null,
+              child: craftsman.avatarUrl.isValidSupabaseUrl
+                  ? null
+                  : Icon(
+                      Icons.person_rounded,
+                      size: 48.r,
+                      color: AppTheme.textHint,
+                    ),
+            ),
           ),
           SizedBox(height: 16.h),
           Text(
-            craftsman.fullName,
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            craftsman.fullName.isNotEmpty
+                ? craftsman.fullName
+                : context.loc.unknownFullName,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textPrimary,
+            ),
+            textAlign: TextAlign.center,
           ),
-          SizedBox(height: 8.h),
+          if (craftsman.craftName != null &&
+              craftsman.craftName!.isNotEmpty) ...[
+            SizedBox(height: 8.h),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              decoration: BoxDecoration(
+                color: AppTheme.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Text(
+                craftsman.craftName!,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: AppTheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+          SizedBox(height: 16.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.star, color: Colors.amber, size: 20.r),
+              Icon(Icons.star_rounded, color: Colors.amber, size: 22.r),
+              SizedBox(width: 6.w),
+              Text(
+                craftsman.avgRating.toStringAsFixed(1),
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimary,
+                ),
+              ),
               SizedBox(width: 4.w),
               Text(
-                '${craftsman.avgRating.toStringAsFixed(1)} (${craftsman.totalReviews} تقييم)',
+                '(${craftsman.totalReviews} ${context.loc.reviewsTitle})',
                 style: Theme.of(
                   context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                ).textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary),
+              ),
+              SizedBox(width: 16.w),
+              Container(
+                width: 4.w,
+                height: 4.w,
+                decoration: const BoxDecoration(
+                  color: AppTheme.border,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              SizedBox(width: 16.w),
+              Icon(
+                Icons.location_on_rounded,
+                color: AppTheme.primary,
+                size: 18.r,
+              ),
+              SizedBox(width: 4.w),
+              Text(
+                craftsman.city.isNotEmpty
+                    ? craftsman.city
+                    : context.loc.unspecifiedCity,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary),
               ),
             ],
           ),
@@ -189,79 +343,97 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
   ) {
     final portfolioAsync = ref.watch(craftsmanPortfolioProvider(craftsmanId));
 
-    return SliverToBoxAdapter(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Text(
-              'معرض الأعمال',
-              style: Theme.of(
-                context,
-              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Text(
+            context.loc.portfolioTitle,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textPrimary,
             ),
           ),
-          SizedBox(height: 16.h),
-          portfolioAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (err, stack) => Center(child: Text('خطأ في تحميل الأعمال')),
-            data: (items) {
-              if (items.isEmpty) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Text(
-                    'لم يقم الحرفي بإضافة أعمال بعد.',
-                    style: TextStyle(color: AppTheme.textSecondary),
+        ),
+        SizedBox(height: 16.h),
+        portfolioAsync.when(
+          loading: () =>
+              Center(child: CircularProgressIndicator(color: AppTheme.primary)),
+          error: (err, stack) => Center(
+            child: Text(
+              context.loc.errorLoadingPortfolio,
+              style: TextStyle(color: AppTheme.danger),
+            ),
+          ),
+          data: (items) {
+            if (items.isEmpty) {
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Container(
+                  padding: EdgeInsets.all(24.r),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: AppTheme.border.withValues(alpha: 0.5),
+                    ),
                   ),
-                );
-              }
-              return SizedBox(
-                height: 150.h,
-                child: ListView.separated(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  scrollDirection: Axis.horizontal,
-                  itemCount: items.length,
-                  separatorBuilder: (context, index) => SizedBox(width: 16.w),
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return Container(
-                      width: 150.w,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.r),
-                        image: DecorationImage(
-                          image: NetworkImage(item.imageUrl),
-                          fit: BoxFit.cover,
-                        ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.photo_library_outlined,
+                        color: AppTheme.textHint,
+                        size: 24.r,
                       ),
-                      alignment: Alignment.bottomRight,
-                      child: Container(
-                        padding: EdgeInsets.all(8.r),
-                        decoration: BoxDecoration(
-                          color: Colors.black54,
-                          borderRadius: BorderRadius.vertical(
-                            bottom: Radius.circular(12.r),
-                          ),
-                        ),
-                        width: double.infinity,
-                        child: Text(
-                          item.description ?? 'بدون عنوان',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12.sp,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                      SizedBox(width: 12.w),
+                      Text(
+                        context.loc.noPortfolioYet,
+                        style: TextStyle(color: AppTheme.textSecondary),
                       ),
-                    );
-                  },
+                    ],
+                  ),
                 ),
               );
-            },
-          ),
-        ],
-      ),
+            }
+            return SizedBox(
+              height: 160.h,
+              child: ListView.separated(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                itemCount: items.length,
+                separatorBuilder: (context, index) => SizedBox(width: 16.w),
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return Container(
+                    width: 160.w,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16.r),
+                      image: item.imageUrl.isValidSupabaseUrl
+                          ? DecorationImage(
+                              image: NetworkImage(item.imageUrl),
+                              fit: BoxFit.cover,
+                            )
+                          : null,
+                      color: AppTheme.background,
+                    ),
+                    alignment: Alignment.center,
+                    child: item.imageUrl.isValidSupabaseUrl
+                        ? null
+                        : Icon(
+                            Icons.image_not_supported_rounded,
+                            color: AppTheme.textHint,
+                            size: 48.r,
+                          ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 
@@ -272,71 +444,116 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
   ) {
     final reviewsAsync = ref.watch(craftsmanReviewsProvider(craftsmanId));
 
-    return reviewsAsync.when(
-      loading: () => const SliverToBoxAdapter(
-        child: Center(child: CircularProgressIndicator()),
-      ),
-      error: (err, stack) => const SliverToBoxAdapter(
-        child: Center(child: Text('خطأ في تحميل التقييمات')),
-      ),
-      data: (reviews) {
-        return SliverToBoxAdapter(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Text(
-                  'التقييمات',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                ),
-              ),
-              if (reviews.isEmpty)
-                Padding(
-                  padding: EdgeInsets.all(16.r),
-                  child: Text(
-                    'لا توجد تقييمات بعد.',
-                    style: TextStyle(color: AppTheme.textSecondary),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Text(
+            context.loc.reviewsTitle,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textPrimary,
+            ),
+          ),
+        ),
+        SizedBox(height: 16.h),
+        reviewsAsync.when(
+          loading: () =>
+              Center(child: CircularProgressIndicator(color: AppTheme.primary)),
+          error: (err, stack) => Center(
+            child: Text(
+              context.loc.errorLoadingReviews,
+              style: TextStyle(color: AppTheme.danger),
+            ),
+          ),
+          data: (reviews) {
+            if (reviews.isEmpty) {
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Container(
+                  padding: EdgeInsets.all(24.r),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: AppTheme.border.withValues(alpha: 0.5),
+                    ),
                   ),
-                )
-              else
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.all(16.r),
-                  itemCount: reviews.length,
-                  separatorBuilder: (context, index) => const Divider(),
-                  itemBuilder: (context, index) {
-                    final review = reviews[index];
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(
-                        radius: 20.r,
-                        backgroundImage: review.customerAvatarUrl != null
-                            ? NetworkImage(review.customerAvatarUrl!)
-                            : null,
-                        child: review.customerAvatarUrl == null
-                            ? const Icon(Icons.person)
-                            : null,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.rate_review_outlined,
+                        color: AppTheme.textHint,
+                        size: 24.r,
                       ),
-                      title: Row(
+                      SizedBox(width: 12.w),
+                      Text(
+                        context.loc.noReviewsYet,
+                        style: TextStyle(color: AppTheme.textSecondary),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+            return ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              itemCount: reviews.length,
+              separatorBuilder: (context, index) => SizedBox(height: 16.h),
+              itemBuilder: (context, index) {
+                final review = reviews[index];
+                return Container(
+                  padding: EdgeInsets.all(16.r),
+                  decoration: BoxDecoration(
+                    color: AppTheme.surface,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(
+                      color: AppTheme.border.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         children: [
+                          CircleAvatar(
+                            radius: 20.r,
+                            backgroundColor: AppTheme.background,
+                            backgroundImage:
+                                review.customerAvatarUrl.isValidSupabaseUrl
+                                ? NetworkImage(review.customerAvatarUrl!)
+                                : null,
+                            child: review.customerAvatarUrl.isValidSupabaseUrl
+                                ? null
+                                : Icon(
+                                    Icons.person_rounded,
+                                    size: 20.r,
+                                    color: AppTheme.textHint,
+                                  ),
+                          ),
+                          SizedBox(width: 12.w),
                           Expanded(
                             child: Text(
-                              review.customerName,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
+                              review.customerName.isNotEmpty
+                                  ? review.customerName
+                                  : context.loc.guest,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.textPrimary,
+                                  ),
                             ),
                           ),
                           Row(
                             children: List.generate(5, (starIndex) {
                               return Icon(
                                 starIndex < review.rating
-                                    ? Icons.star
-                                    : Icons.star_border,
+                                    ? Icons.star_rounded
+                                    : Icons.star_border_rounded,
                                 color: Colors.amber,
                                 size: 16.r,
                               );
@@ -344,16 +561,26 @@ class CraftsmanDetailsScreen extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      subtitle: review.comment != null
-                          ? Text(review.comment!)
-                          : null,
-                    );
-                  },
-                ),
-            ],
-          ),
-        );
-      },
+                      if (review.comment != null &&
+                          review.comment!.isNotEmpty) ...[
+                        SizedBox(height: 12.h),
+                        Text(
+                          review.comment!,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: AppTheme.textSecondary,
+                                height: 1.4,
+                              ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ],
     );
   }
 }

@@ -16,5 +16,11 @@ class PortfolioItemEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, craftsmanId, imageUrl, description, createdAt];
+  List<Object?> get props => [
+    id,
+    craftsmanId,
+    imageUrl,
+    description,
+    createdAt,
+  ];
 }

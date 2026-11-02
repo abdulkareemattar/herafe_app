@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../../../core/enums/status_enums.dart';
+import 'package:harafi/core/enums/user_role_enums.dart';
 import '../../domain/entities/profile_entity.dart';
 
 part 'profile_model.freezed.dart';

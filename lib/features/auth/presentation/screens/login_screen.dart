@@ -14,6 +14,7 @@ import '../../../../core/theme/app_theme.dart';
 
 import '../../../../shared/widgets/app_button.dart';
 import '../../../../shared/widgets/app_text_field.dart';
+import '../../../../shared/widgets/app_snackbar.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -45,9 +46,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       next.whenOrNull(
         error: (message) {
           debugPrint('❌ [UI Error] Login Screen: $message');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message), backgroundColor: AppTheme.danger),
-          );
+          AppSnackBar.showError(context: context, message: message);
         },
         authenticated: (user, profileCompleted) =>
             context.go(AppRoutes.home.path),
@@ -55,11 +54,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg.w,
+              vertical: AppSpacing.xl.h,
+            ),
             child: ReactiveForm(
               formGroup: form,
               child: Column(
@@ -67,31 +69,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // Logo or Illustration Area
-                  Icon(
-                    Icons.handyman_rounded,
-                    size: 80.r,
-                    color: AppTheme.primary,
+                  Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      child: Image.asset(
+                        'assets/images/app_icon.png',
+                        width: 100.r,
+                        height: 100.r,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
-                  SizedBox(height: 32.h),
+                  SizedBox(height: AppSpacing.xl.h),
 
                   // Titles
                   Text(
                     loc.loginTitle,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.textPrimary,
+                    style: Theme.of(context).textTheme.displayMedium?.copyWith(
+                      color: AppColors.textPrimary,
                     ),
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: AppSpacing.sm.h),
                   Text(
                     loc.loginSubtitle,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppTheme.textSecondary,
-                    ),
+                    style: Theme.of(context).textTheme.bodyMedium,
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: 40.h),
+                  SizedBox(height: AppSpacing.xxl.h),
 
                   // Fields
                   AppTextField(
@@ -101,14 +106,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     keyboardType: TextInputType.emailAddress,
                     prefixIcon: const Icon(
                       Icons.email_outlined,
-                      color: AppTheme.textSecondary,
+                      color: AppColors.textSecondary,
                     ),
                     validationMessages: {
                       ValidationMessage.required: (error) => loc.emailHint,
                       ValidationMessage.email: (error) => loc.emailHint,
                     },
                   ),
-                  SizedBox(height: 20.h),
+                  SizedBox(height: AppSpacing.md.h),
                   AppTextField(
                     formControlName: 'password',
                     label: loc.passwordLabel,
@@ -116,14 +121,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     isPassword: _obscurePassword,
                     prefixIcon: const Icon(
                       Icons.lock_outline_rounded,
-                      color: AppTheme.textSecondary,
+                      color: AppColors.textSecondary,
                     ),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: AppTheme.textSecondary,
+                        color: AppColors.textSecondary,
                       ),
                       onPressed: () {
                         setState(() {
@@ -136,7 +141,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ValidationMessage.minLength: (error) => loc.passwordHint,
                     },
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: AppSpacing.xs.h),
 
                   // Forgot Password
                   Align(
@@ -146,21 +151,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         context.pushNamed(AppRoutes.forgotPassword.name);
                       },
                       style: TextButton.styleFrom(
-                        foregroundColor: AppTheme.primary,
                         padding: EdgeInsets.zero,
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: Text(
-                        loc.forgotPassword,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      child: Text(loc.forgotPassword),
                     ),
                   ),
-                  SizedBox(height: 32.h),
+                  SizedBox(height: AppSpacing.xl.h),
 
                   // Login Button
                   AppButton(
@@ -171,26 +169,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                     onPressed: () => _onLogin(form),
                   ),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: AppSpacing.lg.h),
 
                   // Or Divider
                   Row(
                     children: [
-                      const Expanded(child: Divider(color: AppTheme.border)),
+                      const Expanded(child: Divider()),
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md.w,
+                        ),
                         child: Text(
                           loc.orContinueWith,
                           style: TextStyle(
                             fontSize: 14.sp,
-                            color: AppTheme.textSecondary,
+                            color: AppColors.textHint,
+                            fontFamily: 'Cairo',
                           ),
                         ),
                       ),
-                      const Expanded(child: Divider(color: AppTheme.border)),
+                      const Expanded(child: Divider()),
                     ],
                   ),
-                  SizedBox(height: 24.h),
+                  SizedBox(height: AppSpacing.lg.h),
 
                   // Social Logins
                   Row(
@@ -204,7 +205,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 32.h),
+                  SizedBox(height: AppSpacing.xl.h),
 
                   // Footer (Register link)
                   Row(
@@ -214,19 +215,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         loc.noAccountQuestion,
                         style: TextStyle(
                           fontSize: 14.sp,
-                          color: AppTheme.textSecondary,
+                          color: AppColors.textSecondary,
+                          fontFamily: 'Cairo',
                         ),
                       ),
                       TextButton(
                         onPressed: () => context.go(AppRoutes.register.path),
-                        child: Text(
-                          loc.registerNow,
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.primary,
-                          ),
-                        ),
+                        child: Text(loc.registerNow),
                       ),
                     ],
                   ),

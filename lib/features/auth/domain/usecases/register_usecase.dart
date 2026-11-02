@@ -10,6 +10,7 @@ class RegisterParams {
   final String fullName;
   final String phone;
   final UserRole role;
+  final String city;
 
   const RegisterParams({
     required this.email,
@@ -17,6 +18,7 @@ class RegisterParams {
     required this.fullName,
     required this.phone,
     required this.role,
+    required this.city,
   });
 }
 
@@ -32,6 +34,7 @@ class RegisterUsecase {
       fullName: params.fullName,
       phone: params.phone,
       role: params.role,
+      city: params.city,
     );
   }
 }

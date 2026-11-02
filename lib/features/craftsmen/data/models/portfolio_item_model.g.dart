@@ -10,7 +10,7 @@ _PortfolioItemModel _$PortfolioItemModelFromJson(Map<String, dynamic> json) =>
     _PortfolioItemModel(
       id: json['id'] as String,
       craftsmanId: json['craftsman_id'] as String,
-      title: json['title'] as String,
+      title: json['title'] as String?,
       imageUrl: json['image_url'] as String,
       description: json['description'] as String?,
       createdAt: DateTime.parse(json['created_at'] as String),

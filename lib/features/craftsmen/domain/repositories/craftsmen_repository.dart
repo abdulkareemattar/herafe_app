@@ -1,4 +1,4 @@
-﻿import 'package:dartz/dartz.dart';
+import 'package:dartz/dartz.dart';
 import '../../../../core/errors/failures.dart';
 import '../entities/craftsman_summary_entity.dart';
 import '../entities/portfolio_item_entity.dart';

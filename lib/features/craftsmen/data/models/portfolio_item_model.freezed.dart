@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PortfolioItemModel {
 
- String get id;@JsonKey(name: 'craftsman_id') String get craftsmanId; String get title;@JsonKey(name: 'image_url') String get imageUrl; String? get description;@JsonKey(name: 'created_at') DateTime get createdAt;
+ String get id;@JsonKey(name: 'craftsman_id') String get craftsmanId; String? get title;@JsonKey(name: 'image_url') String get imageUrl; String? get description;@JsonKey(name: 'created_at') DateTime get createdAt;
 /// Create a copy of PortfolioItemModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +48,7 @@ abstract mixin class $PortfolioItemModelCopyWith<$Res>  {
   factory $PortfolioItemModelCopyWith(PortfolioItemModel value, $Res Function(PortfolioItemModel) _then) = _$PortfolioItemModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'craftsman_id') String craftsmanId, String title,@JsonKey(name: 'image_url') String imageUrl, String? description,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title,@JsonKey(name: 'image_url') String imageUrl, String? description,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -65,12 +65,12 @@ class _$PortfolioItemModelCopyWithImpl<$Res>
 
 /// Create a copy of PortfolioItemModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? craftsmanId = null,Object? title = null,Object? imageUrl = null,Object? description = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? craftsmanId = null,Object? title = freezed,Object? imageUrl = null,Object? description = freezed,Object? createdAt = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,craftsmanId: null == craftsmanId ? _self.craftsmanId : craftsmanId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
@@ -158,7 +158,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PortfolioItemModel() when $default != null:
 return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.description,_that.createdAt);case _:
@@ -179,7 +179,7 @@ return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.desc
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _PortfolioItemModel():
 return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.description,_that.createdAt);case _:
@@ -199,7 +199,7 @@ return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.desc
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title, @JsonKey(name: 'image_url')  String imageUrl,  String? description, @JsonKey(name: 'created_at')  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _PortfolioItemModel() when $default != null:
 return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.description,_that.createdAt);case _:
@@ -214,12 +214,12 @@ return $default(_that.id,_that.craftsmanId,_that.title,_that.imageUrl,_that.desc
 @JsonSerializable()
 
 class _PortfolioItemModel extends PortfolioItemModel {
-  const _PortfolioItemModel({required this.id, @JsonKey(name: 'craftsman_id') required this.craftsmanId, required this.title, @JsonKey(name: 'image_url') required this.imageUrl, this.description, @JsonKey(name: 'created_at') required this.createdAt}): super._();
+  const _PortfolioItemModel({required this.id, @JsonKey(name: 'craftsman_id') required this.craftsmanId, this.title, @JsonKey(name: 'image_url') required this.imageUrl, this.description, @JsonKey(name: 'created_at') required this.createdAt}): super._();
   factory _PortfolioItemModel.fromJson(Map<String, dynamic> json) => _$PortfolioItemModelFromJson(json);
 
 @override final  String id;
 @override@JsonKey(name: 'craftsman_id') final  String craftsmanId;
-@override final  String title;
+@override final  String? title;
 @override@JsonKey(name: 'image_url') final  String imageUrl;
 @override final  String? description;
 @override@JsonKey(name: 'created_at') final  DateTime createdAt;
@@ -257,7 +257,7 @@ abstract mixin class _$PortfolioItemModelCopyWith<$Res> implements $PortfolioIte
   factory _$PortfolioItemModelCopyWith(_PortfolioItemModel value, $Res Function(_PortfolioItemModel) _then) = __$PortfolioItemModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'craftsman_id') String craftsmanId, String title,@JsonKey(name: 'image_url') String imageUrl, String? description,@JsonKey(name: 'created_at') DateTime createdAt
+ String id,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title,@JsonKey(name: 'image_url') String imageUrl, String? description,@JsonKey(name: 'created_at') DateTime createdAt
 });
 
 
@@ -274,12 +274,12 @@ class __$PortfolioItemModelCopyWithImpl<$Res>
 
 /// Create a copy of PortfolioItemModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? craftsmanId = null,Object? title = null,Object? imageUrl = null,Object? description = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? craftsmanId = null,Object? title = freezed,Object? imageUrl = null,Object? description = freezed,Object? createdAt = null,}) {
   return _then(_PortfolioItemModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,craftsmanId: null == craftsmanId ? _self.craftsmanId : craftsmanId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: null == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,

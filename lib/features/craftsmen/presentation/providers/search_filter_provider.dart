@@ -1,4 +1,4 @@
-﻿import 'package:equatable/equatable.dart';
+import 'package:equatable/equatable.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'search_filter_provider.g.dart';
@@ -56,7 +56,9 @@ class SearchFilter extends _$SearchFilter {
     return const SearchFilterState();
   }
 
-  void setSearchQuery(String? query) => state = state.copyWith(searchQuery: () => query?.isEmpty == true ? null : query);
+  void setSearchQuery(String? query) => state = state.copyWith(
+    searchQuery: () => query?.isEmpty == true ? null : query,
+  );
   void setCraftId(int? id) => state = state.copyWith(craftId: () => id);
   void setCity(String? city) => state = state.copyWith(city: () => city);
   void setMinRating(double? rating) =>

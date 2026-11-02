@@ -7,6 +7,8 @@ import 'package:intl/intl.dart';
 import 'package:harafi/core/theme/app_theme.dart';
 import 'package:harafi/features/notifications/presentation/providers/notifications_provider.dart';
 import 'package:harafi/core/enums/status_enums.dart';
+import 'package:harafi/shared/widgets/loading_widget.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
@@ -18,40 +20,11 @@ class NotificationsScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: Text(
-          l10n.notificationsTitle,
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontWeight: FontWeight.bold,
-            fontSize: 18.sp,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: AppTheme.background,
-        elevation: 0,
-        scrolledUnderElevation: 2,
-        shadowColor: Colors.black.withValues(alpha: 0.1),
-        leading: Padding(
-          padding: EdgeInsets.all(8.r),
-          child: InkWell(
-            onTap: () => context.pop(),
-            borderRadius: BorderRadius.circular(12.r),
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppTheme.surface,
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppTheme.border),
-              ),
-              child: Icon(
-                Icons.arrow_back_ios_new_rounded,
-                size: 18.r,
-                color: AppTheme.textPrimary,
-              ),
-            ),
-          ),
-        ),
-        actions: [
+      appBar: SharedAppBar(
+        title: l10n.notificationsTitle,
+        showBackButton: true,
+        onBackPressed: () => context.pop(),
+        additionalActions: [
           notifsAsync.maybeWhen(
             data: (notifications) {
               final hasUnread = notifications.any((n) => !n.isRead);
@@ -61,7 +34,7 @@ class NotificationsScreen extends ConsumerWidget {
                   ref.read(notificationsProvider.notifier).markAllAsRead();
                 },
                 style: TextButton.styleFrom(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
                 ),
                 child: Text(
                   l10n.markAllAsRead,
@@ -138,7 +111,9 @@ class NotificationsScreen extends ConsumerWidget {
                 return GestureDetector(
                   onTap: () {
                     if (!notif.isRead) {
-                      ref.read(notificationsProvider.notifier).markAsRead(notif.id);
+                      ref
+                          .read(notificationsProvider.notifier)
+                          .markAsRead(notif.id);
                     }
                     // Handle navigation to specific entity if needed
                   },
@@ -205,7 +180,9 @@ class NotificationsScreen extends ConsumerWidget {
                                   ),
                                   SizedBox(width: 8.w),
                                   Text(
-                                    DateFormat('MMM dd, HH:mm').format(notif.createdAt),
+                                    DateFormat(
+                                      'MMM dd, HH:mm',
+                                    ).format(notif.createdAt),
                                     style: TextStyle(
                                       color: notif.isRead
                                           ? AppTheme.textHint
@@ -250,7 +227,7 @@ class NotificationsScreen extends ConsumerWidget {
             ),
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => LoadingListWidget(itemCount: 6, height: 80.h),
         error: (err, stack) =>
             Center(child: Text(l10n.errorLoadingNotifications)),
       ),
@@ -259,7 +236,9 @@ class NotificationsScreen extends ConsumerWidget {
 
   IconData _getIcon(NotificationType type) {
     if (type == NotificationType.orderUpdate) return Icons.receipt_long_rounded;
-    if (type == NotificationType.newRequest) return Icons.notifications_active_rounded;
+    if (type == NotificationType.newRequest) {
+      return Icons.notifications_active_rounded;
+    }
     if (type == NotificationType.newReview) return Icons.star_rounded;
     return Icons.info_outline_rounded;
   }

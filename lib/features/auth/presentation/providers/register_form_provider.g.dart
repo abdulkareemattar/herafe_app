@@ -48,4 +48,4 @@ final class RegisterFormProvider
   }
 }
 
-String _$registerFormHash() => r'14303ccb8c2c794c13c5104701ad2b33979b97ad';
+String _$registerFormHash() => r'ae09e220a2e0f8ba7827d2eb6b526a451df94e9f';

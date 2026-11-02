@@ -1,4 +1,4 @@
-﻿import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../models/craftsman_summary_model.dart';
 import '../models/portfolio_item_model.dart';
@@ -35,7 +35,7 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
     try {
       var query = supabaseClient
           .from('craftsman_profiles')
-          .select('*, profiles!inner(*), crafts:craft_id(*)');
+          .select('*, profiles(*), crafts:craft_id(*)');
 
       if (searchQuery != null && searchQuery.isNotEmpty) {
         query = query.ilike('profiles.full_name', '%$searchQuery%');
@@ -56,7 +56,10 @@ class CraftsmenRemoteDataSourceImpl implements CraftsmenRemoteDataSource {
         query = query.inFilter('verification_status', ['verified']);
       }
 
-      final response = await query.order('avg_rating', ascending: false).order('total_reviews', ascending: false).limit(50);
+      final response = await query
+          .order('avg_rating', ascending: false)
+          .order('total_reviews', ascending: false)
+          .limit(50);
 
       return (response as List)
           .map((e) => CraftsmanSummaryModel.fromJson(e))

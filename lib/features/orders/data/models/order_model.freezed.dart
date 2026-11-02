@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$OrderModel {
 
  String get id;@JsonKey(name: 'customer_id') String get customerId;@JsonKey(name: 'craftsman_id') String get craftsmanId; String? get title; String get description;@JsonKey(name: 'customer_notes') String? get customerNotes;@JsonKey(name: 'craftsman_notes') String? get craftsmanNotes;@JsonKey(name: 'scheduled_date') DateTime? get scheduledDate;@JsonKey(name: 'quoted_price') double? get quotedPrice;@JsonKey(name: 'final_price') double? get finalPrice;@JsonKey(name: 'completion_date') DateTime? get completionDate;@JsonKey(unknownEnumValue: OrderStatus.pending) OrderStatus get status;@JsonKey(name: 'service_type') ServiceType? get serviceType;@JsonKey(name: 'created_at') DateTime get createdAt;@JsonKey(name: 'updated_at') DateTime get updatedAt;// Add relation fields
-@JsonKey(name: 'customer') Map<String, dynamic>? get customer;@JsonKey(name: 'craftsman') Map<String, dynamic>? get craftsman;
+@JsonKey(name: 'customer', includeToJson: false) Map<String, dynamic>? get customer;@JsonKey(name: 'craftsman', includeToJson: false) Map<String, dynamic>? get craftsman;
 /// Create a copy of OrderModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -49,7 +49,7 @@ abstract mixin class $OrderModelCopyWith<$Res>  {
   factory $OrderModelCopyWith(OrderModel value, $Res Function(OrderModel) _then) = _$OrderModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title, String description,@JsonKey(name: 'customer_notes') String? customerNotes,@JsonKey(name: 'craftsman_notes') String? craftsmanNotes,@JsonKey(name: 'scheduled_date') DateTime? scheduledDate,@JsonKey(name: 'quoted_price') double? quotedPrice,@JsonKey(name: 'final_price') double? finalPrice,@JsonKey(name: 'completion_date') DateTime? completionDate,@JsonKey(unknownEnumValue: OrderStatus.pending) OrderStatus status,@JsonKey(name: 'service_type') ServiceType? serviceType,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt,@JsonKey(name: 'customer') Map<String, dynamic>? customer,@JsonKey(name: 'craftsman') Map<String, dynamic>? craftsman
+ String id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title, String description,@JsonKey(name: 'customer_notes') String? customerNotes,@JsonKey(name: 'craftsman_notes') String? craftsmanNotes,@JsonKey(name: 'scheduled_date') DateTime? scheduledDate,@JsonKey(name: 'quoted_price') double? quotedPrice,@JsonKey(name: 'final_price') double? finalPrice,@JsonKey(name: 'completion_date') DateTime? completionDate,@JsonKey(unknownEnumValue: OrderStatus.pending) OrderStatus status,@JsonKey(name: 'service_type') ServiceType? serviceType,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt,@JsonKey(name: 'customer', includeToJson: false) Map<String, dynamic>? customer,@JsonKey(name: 'craftsman', includeToJson: false) Map<String, dynamic>? craftsman
 });
 
 
@@ -170,7 +170,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer')  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman')  Map<String, dynamic>? craftsman)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer', includeToJson: false)  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman', includeToJson: false)  Map<String, dynamic>? craftsman)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.description,_that.customerNotes,_that.craftsmanNotes,_that.scheduledDate,_that.quotedPrice,_that.finalPrice,_that.completionDate,_that.status,_that.serviceType,_that.createdAt,_that.updatedAt,_that.customer,_that.craftsman);case _:
@@ -191,7 +191,7 @@ return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.de
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer')  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman')  Map<String, dynamic>? craftsman)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer', includeToJson: false)  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman', includeToJson: false)  Map<String, dynamic>? craftsman)  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel():
 return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.description,_that.customerNotes,_that.craftsmanNotes,_that.scheduledDate,_that.quotedPrice,_that.finalPrice,_that.completionDate,_that.status,_that.serviceType,_that.createdAt,_that.updatedAt,_that.customer,_that.craftsman);case _:
@@ -211,7 +211,7 @@ return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.de
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer')  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman')  Map<String, dynamic>? craftsman)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'customer_id')  String customerId, @JsonKey(name: 'craftsman_id')  String craftsmanId,  String? title,  String description, @JsonKey(name: 'customer_notes')  String? customerNotes, @JsonKey(name: 'craftsman_notes')  String? craftsmanNotes, @JsonKey(name: 'scheduled_date')  DateTime? scheduledDate, @JsonKey(name: 'quoted_price')  double? quotedPrice, @JsonKey(name: 'final_price')  double? finalPrice, @JsonKey(name: 'completion_date')  DateTime? completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending)  OrderStatus status, @JsonKey(name: 'service_type')  ServiceType? serviceType, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'updated_at')  DateTime updatedAt, @JsonKey(name: 'customer', includeToJson: false)  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman', includeToJson: false)  Map<String, dynamic>? craftsman)?  $default,) {final _that = this;
 switch (_that) {
 case _OrderModel() when $default != null:
 return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.description,_that.customerNotes,_that.craftsmanNotes,_that.scheduledDate,_that.quotedPrice,_that.finalPrice,_that.completionDate,_that.status,_that.serviceType,_that.createdAt,_that.updatedAt,_that.customer,_that.craftsman);case _:
@@ -226,7 +226,7 @@ return $default(_that.id,_that.customerId,_that.craftsmanId,_that.title,_that.de
 @JsonSerializable()
 
 class _OrderModel extends OrderModel {
-  const _OrderModel({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'craftsman_id') required this.craftsmanId, this.title, required this.description, @JsonKey(name: 'customer_notes') this.customerNotes, @JsonKey(name: 'craftsman_notes') this.craftsmanNotes, @JsonKey(name: 'scheduled_date') this.scheduledDate, @JsonKey(name: 'quoted_price') this.quotedPrice, @JsonKey(name: 'final_price') this.finalPrice, @JsonKey(name: 'completion_date') this.completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending) required this.status, @JsonKey(name: 'service_type') this.serviceType, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'updated_at') required this.updatedAt, @JsonKey(name: 'customer') final  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman') final  Map<String, dynamic>? craftsman}): _customer = customer,_craftsman = craftsman,super._();
+  const _OrderModel({required this.id, @JsonKey(name: 'customer_id') required this.customerId, @JsonKey(name: 'craftsman_id') required this.craftsmanId, this.title, required this.description, @JsonKey(name: 'customer_notes') this.customerNotes, @JsonKey(name: 'craftsman_notes') this.craftsmanNotes, @JsonKey(name: 'scheduled_date') this.scheduledDate, @JsonKey(name: 'quoted_price') this.quotedPrice, @JsonKey(name: 'final_price') this.finalPrice, @JsonKey(name: 'completion_date') this.completionDate, @JsonKey(unknownEnumValue: OrderStatus.pending) required this.status, @JsonKey(name: 'service_type') this.serviceType, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'updated_at') required this.updatedAt, @JsonKey(name: 'customer', includeToJson: false) final  Map<String, dynamic>? customer, @JsonKey(name: 'craftsman', includeToJson: false) final  Map<String, dynamic>? craftsman}): _customer = customer,_craftsman = craftsman,super._();
   factory _OrderModel.fromJson(Map<String, dynamic> json) => _$OrderModelFromJson(json);
 
 @override final  String id;
@@ -247,7 +247,7 @@ class _OrderModel extends OrderModel {
 // Add relation fields
  final  Map<String, dynamic>? _customer;
 // Add relation fields
-@override@JsonKey(name: 'customer') Map<String, dynamic>? get customer {
+@override@JsonKey(name: 'customer', includeToJson: false) Map<String, dynamic>? get customer {
   final value = _customer;
   if (value == null) return null;
   if (_customer is EqualUnmodifiableMapView) return _customer;
@@ -256,7 +256,7 @@ class _OrderModel extends OrderModel {
 }
 
  final  Map<String, dynamic>? _craftsman;
-@override@JsonKey(name: 'craftsman') Map<String, dynamic>? get craftsman {
+@override@JsonKey(name: 'craftsman', includeToJson: false) Map<String, dynamic>? get craftsman {
   final value = _craftsman;
   if (value == null) return null;
   if (_craftsman is EqualUnmodifiableMapView) return _craftsman;
@@ -298,7 +298,7 @@ abstract mixin class _$OrderModelCopyWith<$Res> implements $OrderModelCopyWith<$
   factory _$OrderModelCopyWith(_OrderModel value, $Res Function(_OrderModel) _then) = __$OrderModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title, String description,@JsonKey(name: 'customer_notes') String? customerNotes,@JsonKey(name: 'craftsman_notes') String? craftsmanNotes,@JsonKey(name: 'scheduled_date') DateTime? scheduledDate,@JsonKey(name: 'quoted_price') double? quotedPrice,@JsonKey(name: 'final_price') double? finalPrice,@JsonKey(name: 'completion_date') DateTime? completionDate,@JsonKey(unknownEnumValue: OrderStatus.pending) OrderStatus status,@JsonKey(name: 'service_type') ServiceType? serviceType,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt,@JsonKey(name: 'customer') Map<String, dynamic>? customer,@JsonKey(name: 'craftsman') Map<String, dynamic>? craftsman
+ String id,@JsonKey(name: 'customer_id') String customerId,@JsonKey(name: 'craftsman_id') String craftsmanId, String? title, String description,@JsonKey(name: 'customer_notes') String? customerNotes,@JsonKey(name: 'craftsman_notes') String? craftsmanNotes,@JsonKey(name: 'scheduled_date') DateTime? scheduledDate,@JsonKey(name: 'quoted_price') double? quotedPrice,@JsonKey(name: 'final_price') double? finalPrice,@JsonKey(name: 'completion_date') DateTime? completionDate,@JsonKey(unknownEnumValue: OrderStatus.pending) OrderStatus status,@JsonKey(name: 'service_type') ServiceType? serviceType,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'updated_at') DateTime updatedAt,@JsonKey(name: 'customer', includeToJson: false) Map<String, dynamic>? customer,@JsonKey(name: 'craftsman', includeToJson: false) Map<String, dynamic>? craftsman
 });
 
 

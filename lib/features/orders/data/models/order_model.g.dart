@@ -51,8 +51,6 @@ Map<String, dynamic> _$OrderModelToJson(_OrderModel instance) =>
       'service_type': _$ServiceTypeEnumMap[instance.serviceType],
       'created_at': instance.createdAt.toIso8601String(),
       'updated_at': instance.updatedAt.toIso8601String(),
-      'customer': instance.customer,
-      'craftsman': instance.craftsman,
     };
 
 const _$OrderStatusEnumMap = {

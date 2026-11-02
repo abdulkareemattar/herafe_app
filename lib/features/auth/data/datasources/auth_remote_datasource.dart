@@ -12,6 +12,7 @@ abstract class AuthRemoteDataSource {
     required String fullName,
     required String phone,
     required UserRole role,
+    required String city,
   });
 
   Future<UserModel> loginWithEmailAndPassword({
@@ -110,15 +111,21 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String fullName,
     required String phone,
     required UserRole role,
+    required String city,
   }) async {
     debugPrint(
-      '➡️ [Auth API] Request: signUp | email: $email, role: ${role.name}, phone: $phone',
+      '➡️ [Auth API] Request: signUp | email: $email, role: ${role.name}, phone: $phone, city: $city',
     );
 
     final response = await _supabaseClient.auth.signUp(
       email: email,
       password: password,
-      data: {'full_name': fullName, 'phone': phone, 'role': role.name},
+      data: {
+        'full_name': fullName,
+        'phone': phone,
+        'role': role.name,
+        'city': city,
+      },
     );
 
     if (response.user == null) {

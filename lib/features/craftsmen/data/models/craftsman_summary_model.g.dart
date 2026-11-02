@@ -45,8 +45,6 @@ Map<String, dynamic> _$CraftsmanSummaryModelToJson(
   'verification_status':
       _$VerificationStatusEnumMap[instance.verificationStatus]!,
   'created_at': instance.createdAt.toIso8601String(),
-  'profiles': instance.profileData,
-  'crafts': instance.craftData,
 };
 
 const _$VerificationStatusEnumMap = {

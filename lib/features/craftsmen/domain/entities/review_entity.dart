@@ -22,5 +22,14 @@ class ReviewEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [id, craftsmanId, customerId, customerName, customerAvatarUrl, rating, comment, createdAt];
+  List<Object?> get props => [
+    id,
+    craftsmanId,
+    customerId,
+    customerName,
+    customerAvatarUrl,
+    rating,
+    comment,
+    createdAt,
+  ];
 }

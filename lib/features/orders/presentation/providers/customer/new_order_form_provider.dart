@@ -26,4 +26,3 @@ FormGroup newOrderForm(Ref ref) {
 
   return form;
 }
-

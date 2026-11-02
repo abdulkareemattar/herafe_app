@@ -1,4 +1,4 @@
-﻿import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../domain/entities/review_entity.dart';
 
 part 'review_model.freezed.dart';

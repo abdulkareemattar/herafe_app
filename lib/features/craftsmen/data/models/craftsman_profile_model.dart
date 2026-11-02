@@ -27,7 +27,10 @@ abstract class CraftsmanProfileModel with _$CraftsmanProfileModel {
     VerificationStatus verificationStatus,
     @JsonKey(name: 'created_at') required DateTime createdAt,
     // Joined profile data
-    @JsonKey(name: 'profiles') Map<String, dynamic>? profileData,
+    @JsonKey(name: 'profiles', includeToJson: false)
+    Map<String, dynamic>? profileData,
+    @JsonKey(name: 'crafts', includeToJson: false)
+    Map<String, dynamic>? craftData,
   }) = _CraftsmanProfileModel;
 
   factory CraftsmanProfileModel.fromJson(Map<String, dynamic> json) =>
@@ -38,6 +41,7 @@ abstract class CraftsmanProfileModel with _$CraftsmanProfileModel {
       id: id,
       userId: userId,
       craftId: craftId,
+      craftName: craftData?['name'] as String?,
       bio: bio,
       city: profileData?['city'] as String? ?? 'غير محدد',
       priceStarts: priceStarts?.toDouble() ?? 0.0,

@@ -1,3 +1,5 @@
+﻿import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -14,8 +16,26 @@ import 'package:harafi/core/router/app_router.dart';
 import 'package:harafi/core/services/shared_prefs_service.dart';
 import 'package:harafi/shared/utils/push_notification_service.dart';
 
+import 'package:harafi/core/network/supabase_logger.dart';
+
+import 'shared/utils/push_notification_service.dart'; // Make sure SupabaseLoggerClient is imported
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    debugPrint('[GLOBAL_FLUTTER_ERROR] ${details.exceptionAsString()}');
+    if (details.stack != null) {
+      debugPrintStack(stackTrace: details.stack);
+    }
+  };
+
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('[GLOBAL_PLATFORM_ERROR] $error');
+    debugPrintStack(stackTrace: stack);
+    return true;
+  };
 
   // Automatically initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -27,6 +47,7 @@ void main() async {
   await Supabase.initialize(
     url: AppConstants.supabaseUrl,
     anonKey: AppConstants.supabaseAnonKey,
+     httpClient: SupabaseLoggerClient(), // Add the network interceptor
   );
 
   // Initialize Push Notifications
@@ -42,7 +63,7 @@ void main() async {
 
 class MyApp extends ConsumerStatefulWidget {
   const MyApp({super.key});
-
+  
   @override
   ConsumerState<MyApp> createState() => _MyAppState();
 }

@@ -6,9 +6,8 @@ import 'package:harafi/core/theme/app_theme.dart';
 class LoadingWidget extends StatelessWidget {
   final double? width;
   final double? height;
-  final BorderRadiusGeometry? borderRadius;
 
-  const LoadingWidget({super.key, this.width, this.height, this.borderRadius});
+  const LoadingWidget({super.key, this.width, this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +19,7 @@ class LoadingWidget extends StatelessWidget {
         height: height ?? double.infinity,
         decoration: BoxDecoration(
           color: AppTheme.surface,
-          borderRadius: borderRadius ?? BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(12.r),
         ),
       ),
     );
@@ -36,6 +35,7 @@ class LoadingListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
+      padding: EdgeInsets.all(16.r),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: itemCount,

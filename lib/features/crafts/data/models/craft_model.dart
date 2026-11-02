@@ -1,4 +1,4 @@
-﻿import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../domain/entities/craft_entity.dart';
 
 part 'craft_model.freezed.dart';
@@ -9,7 +9,7 @@ abstract class CraftModel with _$CraftModel {
   const CraftModel._();
 
   const factory CraftModel({
-    required int id, 
+    required int id,
     required String name,
     String? description,
     @JsonKey(name: 'icon_url') String? iconUrl,
@@ -21,7 +21,7 @@ abstract class CraftModel with _$CraftModel {
 
   CraftEntity toEntity() {
     return CraftEntity(
-      id: id, 
+      id: id,
       name: name,
       description: description,
       iconUrl: iconUrl,

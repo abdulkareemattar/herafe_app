@@ -58,7 +58,7 @@ class ProfileRemoteDataSourceImpl implements ProfileRemoteDataSource {
     try {
       final response = await supabaseClient
           .from('craftsman_profiles')
-          .select()
+          .select('*, profiles(city), crafts(name)')
           .eq('user_id', userId)
           .single();
       return CraftsmanProfileModel.fromJson(response);

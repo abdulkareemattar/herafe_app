@@ -38,26 +38,29 @@ class AppTextField<T> extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppTheme.textPrimary,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+            fontFamily: 'Cairo',
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: AppSpacing.sm.h),
         ReactiveTextField<T>(
           formControlName: formControlName,
           obscureText: isPassword,
           keyboardType: keyboardType,
           maxLines: maxLines,
           validationMessages: validationMessages,
-          style: TextStyle(fontSize: 16.sp, color: AppTheme.textPrimary),
+          style: TextStyle(
+            fontSize: 16.sp,
+            color: AppColors.textPrimary,
+            fontFamily: 'Cairo',
+            fontWeight: FontWeight.w500,
+          ),
           decoration: InputDecoration(
             hintText: hint,
             prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 16.h,
-            ),
+            // Uses global InputDecorationTheme defined in app_theme.dart
           ),
         ),
       ],

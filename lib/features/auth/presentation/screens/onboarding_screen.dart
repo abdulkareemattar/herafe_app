@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:harafi/core/theme/app_theme.dart';
-import 'package:harafi/core/localization/generated/app_localizations.dart';
+import 'package:harafi/core/utils/extensions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:harafi/core/enums/app_routes_enums.dart';
 import 'package:harafi/shared/widgets/app_button.dart';
+import 'package:harafi/shared/widgets/app_circle_icon.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:harafi/core/services/shared_prefs_service.dart';
 
@@ -46,26 +47,26 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final loc = context.loc;
 
     final List<OnboardingData> pages = [
       OnboardingData(
         title: loc.onboardingTitle1,
         description: loc.onboardingDesc1,
         icon: CupertinoIcons.search,
-        backgroundColor: const Color(0xFFE1E8FD),
+        backgroundColor: AppColors.primaryLight,
       ),
       OnboardingData(
         title: loc.onboardingTitle2,
         description: loc.onboardingDesc2,
         icon: CupertinoIcons.star_circle_fill,
-        backgroundColor: const Color(0xFFF1F3FF),
+        backgroundColor: AppColors.primaryLight,
       ),
       OnboardingData(
         title: loc.onboardingTitle3,
         description: loc.onboardingDesc3,
         icon: CupertinoIcons.car_detailed,
-        backgroundColor: const Color(0xFFE8F0FE),
+        backgroundColor: AppColors.primaryLight,
       ),
     ];
 
@@ -107,37 +108,28 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 250.r,
-                          height: 250.r,
-                          decoration: BoxDecoration(
-                            color: page.backgroundColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(
-                            page.icon,
-                            size: 100.r,
-                            color: AppTheme.primary,
-                          ),
+                        AppCircleIcon(
+                          icon: page.icon,
+                          iconSize: 100,
+                          circleSize: 250,
+                          backgroundColor: page.backgroundColor,
                         ),
                         SizedBox(height: 48.h),
                         Text(
                           page.title,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textPrimary,
-                              ),
+                          style: context.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.textPrimary,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                         SizedBox(height: 16.h),
                         Text(
                           page.description,
-                          style: Theme.of(context).textTheme.bodyLarge
-                              ?.copyWith(
-                                color: AppTheme.textSecondary,
-                                height: 1.5,
-                              ),
+                          style: context.textTheme.bodyLarge?.copyWith(
+                            color: AppTheme.textSecondary,
+                            height: 1.5,
+                          ),
                           textAlign: TextAlign.center,
                         ),
                       ],

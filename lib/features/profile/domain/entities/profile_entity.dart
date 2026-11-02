@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../../../../core/enums/status_enums.dart';
+import 'package:harafi/core/enums/user_role_enums.dart';
 
 class ProfileEntity extends Equatable {
   final String id;

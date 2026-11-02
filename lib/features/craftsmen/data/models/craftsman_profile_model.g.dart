@@ -27,6 +27,7 @@ _CraftsmanProfileModel _$CraftsmanProfileModelFromJson(
       VerificationStatus.unverified,
   createdAt: DateTime.parse(json['created_at'] as String),
   profileData: json['profiles'] as Map<String, dynamic>?,
+  craftData: json['crafts'] as Map<String, dynamic>?,
 );
 
 Map<String, dynamic> _$CraftsmanProfileModelToJson(
@@ -44,7 +45,6 @@ Map<String, dynamic> _$CraftsmanProfileModelToJson(
   'verification_status':
       _$VerificationStatusEnumMap[instance.verificationStatus]!,
   'created_at': instance.createdAt.toIso8601String(),
-  'profiles': instance.profileData,
 };
 
 const _$VerificationStatusEnumMap = {

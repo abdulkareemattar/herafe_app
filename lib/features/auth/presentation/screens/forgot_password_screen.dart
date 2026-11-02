@@ -7,6 +7,8 @@ import 'package:reactive_forms/reactive_forms.dart';
 import '../../../../core/theme/app_theme.dart';
 import 'package:harafi/shared/widgets/app_button.dart';
 import 'package:harafi/shared/widgets/app_text_field.dart';
+import 'package:harafi/shared/widgets/app_snackbar.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 import '../providers/auth_provider.dart';
 import '../providers/auth_state.dart';
 import '../providers/forgot_password_form_provider.dart';
@@ -24,25 +26,17 @@ class ForgotPasswordScreen extends ConsumerWidget {
       next.maybeMap(
         error: (e) {
           debugPrint('❌ [UI Error] Forgot Password Screen: ${e.message}');
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(e.message),
-              backgroundColor: AppTheme.danger,
-            ),
-          );
+          AppSnackBar.showError(context: context, message: e.message);
         },
         unauthenticated: (_) {
           // If we successfully reset and are unauthenticated (which is the default onSuccess)
           // Also verify it transitioned from loading so we don't show snackbar on load
           if (previous?.maybeMap(loading: (_) => true, orElse: () => false) ==
               true) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
+            AppSnackBar.showSuccess(
+              context: context,
+              message:
                   'تم إرسال رابط إعادة تعيين كلمة المرور بنجاح! تحقق من بريدك.',
-                ),
-                backgroundColor: AppTheme.success,
-              ),
             );
             context.pop(); // Go back to login screen
           }
@@ -58,11 +52,9 @@ class ForgotPasswordScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: const Text('استعادة كلمة المرور'),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
+      appBar: const SharedAppBar(
+        title: 'استعادة كلمة المرور',
+        showBackButton: true,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

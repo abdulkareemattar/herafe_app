@@ -12,20 +12,15 @@ FormGroup registerForm(Ref ref) {
       validators: [Validators.required, Validators.minLength(3)],
     ),
     'phone': FormControl<String>(
-      validators: [
-        Validators.required,
-        AppValidators.syrianPhone,
-      ],
+      validators: [Validators.required, AppValidators.syrianPhone],
     ),
     'email': FormControl<String>(
       validators: [Validators.required, Validators.email],
     ),
     'password': FormControl<String>(
-      validators: [
-        Validators.required, 
-        AppValidators.strongPassword,
-      ],
+      validators: [Validators.required, AppValidators.strongPassword],
     ),
+    'city': FormControl<String>(validators: [Validators.required]),
   });
 
   ref.onDispose(() => form.dispose());

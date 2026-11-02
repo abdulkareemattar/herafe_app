@@ -1,6 +1,11 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 enum UserRole {
-  craftsman,
+  @JsonValue('customer')
   customer,
+  @JsonValue('craftsman')
+  craftsman,
+  @JsonValue('admin')
   admin;
 
   static UserRole fromString(String? value) => UserRole.values.firstWhere(

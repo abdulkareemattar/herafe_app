@@ -34,7 +34,7 @@ final class CompleteProfileNotifierProvider
 }
 
 String _$completeProfileNotifierHash() =>
-    r'84f49138a3a6e3706a15b5899a91a5aee05e0b51';
+    r'ac72ba62d255af59e13c79bda619174c10044c9f';
 
 abstract class _$CompleteProfileNotifier extends $AsyncNotifier<void> {
   FutureOr<void> build();

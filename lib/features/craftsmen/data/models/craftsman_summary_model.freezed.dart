@@ -16,8 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$CraftsmanSummaryModel {
 
  String get id;@JsonKey(name: 'user_id') String get userId;@JsonKey(name: 'craft_id') int? get craftId; String? get bio;@JsonKey(name: 'price_starts') num? get priceStarts;@JsonKey(name: 'years_exp') int? get yearsExp;@JsonKey(name: 'is_available') bool get isAvailable;@JsonKey(name: 'avg_rating') num get avgRating;@JsonKey(name: 'total_reviews') int get totalReviews;@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus get verificationStatus;@JsonKey(name: 'created_at') DateTime get createdAt;// Joined users data (profiles table)
-@JsonKey(name: 'profiles') Map<String, dynamic>? get profileData;// Joined crafts data (crafts table)
-@JsonKey(name: 'crafts') Map<String, dynamic>? get craftData;
+@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? get profileData;// Joined crafts data (crafts table)
+@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? get craftData;
 /// Create a copy of CraftsmanSummaryModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -50,7 +50,7 @@ abstract mixin class $CraftsmanSummaryModelCopyWith<$Res>  {
   factory $CraftsmanSummaryModelCopyWith(CraftsmanSummaryModel value, $Res Function(CraftsmanSummaryModel) _then) = _$CraftsmanSummaryModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles') Map<String, dynamic>? profileData,@JsonKey(name: 'crafts') Map<String, dynamic>? craftData
+ String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? profileData,@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? craftData
 });
 
 
@@ -167,7 +167,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts')  Map<String, dynamic>? craftData)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CraftsmanSummaryModel() when $default != null:
 return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
@@ -188,7 +188,7 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts')  Map<String, dynamic>? craftData)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)  $default,) {final _that = this;
 switch (_that) {
 case _CraftsmanSummaryModel():
 return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
@@ -208,7 +208,7 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles')  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts')  Map<String, dynamic>? craftData)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'user_id')  String userId, @JsonKey(name: 'craft_id')  int? craftId,  String? bio, @JsonKey(name: 'price_starts')  num? priceStarts, @JsonKey(name: 'years_exp')  int? yearsExp, @JsonKey(name: 'is_available')  bool isAvailable, @JsonKey(name: 'avg_rating')  num avgRating, @JsonKey(name: 'total_reviews')  int totalReviews, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified)  VerificationStatus verificationStatus, @JsonKey(name: 'created_at')  DateTime createdAt, @JsonKey(name: 'profiles', includeToJson: false)  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false)  Map<String, dynamic>? craftData)?  $default,) {final _that = this;
 switch (_that) {
 case _CraftsmanSummaryModel() when $default != null:
 return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,_that.yearsExp,_that.isAvailable,_that.avgRating,_that.totalReviews,_that.verificationStatus,_that.createdAt,_that.profileData,_that.craftData);case _:
@@ -223,7 +223,7 @@ return $default(_that.id,_that.userId,_that.craftId,_that.bio,_that.priceStarts,
 @JsonSerializable()
 
 class _CraftsmanSummaryModel extends CraftsmanSummaryModel {
-  const _CraftsmanSummaryModel({required this.id, @JsonKey(name: 'user_id') required this.userId, @JsonKey(name: 'craft_id') this.craftId, this.bio, @JsonKey(name: 'price_starts') this.priceStarts, @JsonKey(name: 'years_exp') this.yearsExp, @JsonKey(name: 'is_available') this.isAvailable = true, @JsonKey(name: 'avg_rating') this.avgRating = 0.0, @JsonKey(name: 'total_reviews') this.totalReviews = 0, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) this.verificationStatus = VerificationStatus.unverified, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'profiles') final  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts') final  Map<String, dynamic>? craftData}): _profileData = profileData,_craftData = craftData,super._();
+  const _CraftsmanSummaryModel({required this.id, @JsonKey(name: 'user_id') required this.userId, @JsonKey(name: 'craft_id') this.craftId, this.bio, @JsonKey(name: 'price_starts') this.priceStarts, @JsonKey(name: 'years_exp') this.yearsExp, @JsonKey(name: 'is_available') this.isAvailable = true, @JsonKey(name: 'avg_rating') this.avgRating = 0.0, @JsonKey(name: 'total_reviews') this.totalReviews = 0, @JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) this.verificationStatus = VerificationStatus.unverified, @JsonKey(name: 'created_at') required this.createdAt, @JsonKey(name: 'profiles', includeToJson: false) final  Map<String, dynamic>? profileData, @JsonKey(name: 'crafts', includeToJson: false) final  Map<String, dynamic>? craftData}): _profileData = profileData,_craftData = craftData,super._();
   factory _CraftsmanSummaryModel.fromJson(Map<String, dynamic> json) => _$CraftsmanSummaryModelFromJson(json);
 
 @override final  String id;
@@ -240,7 +240,7 @@ class _CraftsmanSummaryModel extends CraftsmanSummaryModel {
 // Joined users data (profiles table)
  final  Map<String, dynamic>? _profileData;
 // Joined users data (profiles table)
-@override@JsonKey(name: 'profiles') Map<String, dynamic>? get profileData {
+@override@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? get profileData {
   final value = _profileData;
   if (value == null) return null;
   if (_profileData is EqualUnmodifiableMapView) return _profileData;
@@ -251,7 +251,7 @@ class _CraftsmanSummaryModel extends CraftsmanSummaryModel {
 // Joined crafts data (crafts table)
  final  Map<String, dynamic>? _craftData;
 // Joined crafts data (crafts table)
-@override@JsonKey(name: 'crafts') Map<String, dynamic>? get craftData {
+@override@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? get craftData {
   final value = _craftData;
   if (value == null) return null;
   if (_craftData is EqualUnmodifiableMapView) return _craftData;
@@ -293,7 +293,7 @@ abstract mixin class _$CraftsmanSummaryModelCopyWith<$Res> implements $Craftsman
   factory _$CraftsmanSummaryModelCopyWith(_CraftsmanSummaryModel value, $Res Function(_CraftsmanSummaryModel) _then) = __$CraftsmanSummaryModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles') Map<String, dynamic>? profileData,@JsonKey(name: 'crafts') Map<String, dynamic>? craftData
+ String id,@JsonKey(name: 'user_id') String userId,@JsonKey(name: 'craft_id') int? craftId, String? bio,@JsonKey(name: 'price_starts') num? priceStarts,@JsonKey(name: 'years_exp') int? yearsExp,@JsonKey(name: 'is_available') bool isAvailable,@JsonKey(name: 'avg_rating') num avgRating,@JsonKey(name: 'total_reviews') int totalReviews,@JsonKey(name: 'verification_status', unknownEnumValue: VerificationStatus.unverified) VerificationStatus verificationStatus,@JsonKey(name: 'created_at') DateTime createdAt,@JsonKey(name: 'profiles', includeToJson: false) Map<String, dynamic>? profileData,@JsonKey(name: 'crafts', includeToJson: false) Map<String, dynamic>? craftData
 });
 
 

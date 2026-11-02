@@ -69,6 +69,20 @@ class AuthNotifier extends _$AuthNotifier {
   Future<void> checkAuthStatus() =>
       _execute(() => ref.read(getCurrentUserUsecaseProvider)());
 
+  /// Refreshes current user data without emitting loading state.
+  /// Useful for in-app profile edits to avoid routing back to splash.
+  Future<void> refreshAuthStateSilently() async {
+    final previousState = state;
+    final result = await ref.read(getCurrentUserUsecaseProvider)();
+
+    state = result.fold(
+      (_) => previousState,
+      (user) => user != null
+          ? AuthState.authenticated(user: user)
+          : const AuthState.unauthenticated(),
+    );
+  }
+
   Future<void> login(String email, String password) => _execute(
     () => ref.read(loginUsecaseProvider)(
       LoginParams(email: email, password: password),
@@ -87,6 +101,7 @@ class AuthNotifier extends _$AuthNotifier {
     required String fullName,
     required String phone,
     required UserRole role,
+    required String city,
   }) => _execute(
     () => ref.read(registerUsecaseProvider)(
       RegisterParams(
@@ -95,6 +110,7 @@ class AuthNotifier extends _$AuthNotifier {
         fullName: fullName,
         phone: phone,
         role: role,
+        city: city,
       ),
     ),
   );

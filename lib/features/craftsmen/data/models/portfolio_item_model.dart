@@ -11,7 +11,7 @@ abstract class PortfolioItemModel with _$PortfolioItemModel {
   const factory PortfolioItemModel({
     required String id,
     @JsonKey(name: 'craftsman_id') required String craftsmanId,
-    required String title,
+    String? title,
     @JsonKey(name: 'image_url') required String imageUrl,
     String? description,
     @JsonKey(name: 'created_at') required DateTime createdAt,

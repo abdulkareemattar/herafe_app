@@ -49,6 +49,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String fullName,
     required String phone,
     required UserRole role,
+    required String city,
   }) {
     return _handleExceptions(() async {
       final userModel = await remoteDataSource.registerWithEmailAndPassword(
@@ -57,6 +58,7 @@ class AuthRepositoryImpl implements AuthRepository {
         fullName: fullName,
         phone: phone,
         role: role,
+        city: city,
       );
       return userModel.toEntity();
     }, 'حدث خطأ غير متوقع أثناء إنشاء الحساب.');

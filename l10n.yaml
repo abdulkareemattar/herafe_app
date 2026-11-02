@@ -6,4 +6,3 @@ output-class: AppLocalizations
 preferred-supported-locales:
   - ar
   - en
-synthetic-package: false

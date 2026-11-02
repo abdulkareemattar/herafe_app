@@ -2,35 +2,60 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:harafi/core/theme/app_theme.dart';
+import 'package:harafi/core/utils/extensions.dart';
+import 'package:harafi/features/reviews/presentation/providers/reviews_provider.dart';
 import 'package:harafi/shared/widgets/app_button.dart';
+import 'package:harafi/shared/widgets/app_snackbar.dart';
 import 'package:harafi/shared/widgets/app_text_field.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import '../providers/add_review_form_provider.dart';
 
 class AddReviewScreen extends ConsumerWidget {
-  const AddReviewScreen({super.key});
+  final String craftsmanId;
+  final String craftsmanName;
+  final String craftName;
+  final String? avatarUrl;
+
+  const AddReviewScreen({
+    super.key,
+    required this.craftsmanId,
+    required this.craftsmanName,
+    required this.craftName,
+    this.avatarUrl,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final form = ref.watch(addReviewFormProvider);
+    final submitState = ref.watch(submitReviewProvider);
+
+    ref.listen(submitReviewProvider, (previous, next) {
+      if (next.hasError) {
+        final message = next.error?.toString() ?? context.loc.errorLoadingData;
+        AppSnackBar.showError(context: context, message: message);
+        return;
+      }
+
+      final wasLoading = previous?.isLoading ?? false;
+      final completedNow = wasLoading && next.hasValue && !next.isLoading;
+
+      if (completedNow) {
+        AppSnackBar.showSuccess(
+          context: context,
+          message: 'تم إرسال التقييم بنجاح',
+        );
+        Navigator.pop(context, true);
+      }
+    });
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: Text(
-          'تقييم الحرفي',
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: AppTheme.surface,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.close, color: AppTheme.textPrimary),
-          onPressed: () => Navigator.pop(context),
-        ),
+      appBar: SharedAppBar(
+        title: context.loc.rateCraftsmanTitle,
+        showBackButton: true,
+        backIcon: Icons.close_rounded,
+        onBackPressed: () => Navigator.pop(context),
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(20.r),
@@ -55,20 +80,23 @@ class AddReviewScreen extends ConsumerWidget {
                   children: [
                     CircleAvatar(
                       radius: 30.r,
-                      backgroundImage: const NetworkImage(
-                        'https://i.pravatar.cc/150?u=a042581f4e29026704d',
-                      ),
+                      backgroundImage: avatarUrl.isValidSupabaseUrl
+                          ? NetworkImage(avatarUrl!)
+                          : null,
+                      child: avatarUrl.isValidSupabaseUrl
+                          ? null
+                          : const Icon(Icons.person),
                     ),
                     SizedBox(height: 12.h),
                     Text(
-                      'أحمد الخبير',
+                      craftsmanName,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 18.sp,
                       ),
                     ),
                     Text(
-                      'نجارة وأثاث',
+                      craftName,
                       style: TextStyle(
                         color: AppTheme.textSecondary,
                         fontSize: 14.sp,
@@ -76,7 +104,7 @@ class AddReviewScreen extends ConsumerWidget {
                     ),
                     SizedBox(height: 24.h),
                     Text(
-                      'كيف كانت تجربتك؟',
+                      context.loc.howWasExperience,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16.sp,
@@ -84,7 +112,7 @@ class AddReviewScreen extends ConsumerWidget {
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'تقييمك يساعد الآخرين في اختيار الحرفي الأفضل',
+                      context.loc.ratingHelpsOthers,
                       style: TextStyle(
                         color: AppTheme.textSecondary,
                         fontSize: 12.sp,
@@ -121,7 +149,7 @@ class AddReviewScreen extends ConsumerWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  'تعليقك',
+                  context.loc.yourCommentTitle,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16.sp,
@@ -131,24 +159,42 @@ class AddReviewScreen extends ConsumerWidget {
               SizedBox(height: 8.h),
               AppTextField<String>(
                 formControlName: 'comment',
-                label: 'التعليق',
-                hint: 'أخبرنا المزيد عن جودة العمل، المواعيد، والتعامل...',
+                label: context.loc.commentInputLabel,
+                hint: context.loc.commentInputHint,
                 maxLines: 4,
                 validationMessages: {
-                  ValidationMessage.required: (error) => 'يرجى كتابة تعليق',
-                  ValidationMessage.minLength: (error) => 'قصير جداً',
-                  ValidationMessage.maxLength: (error) => 'طويل جداً',
+                  ValidationMessage.required: (error) =>
+                      context.loc.validationWriteComment,
+                  ValidationMessage.minLength: (error) =>
+                      context.loc.validationTooShort,
+                  ValidationMessage.maxLength: (error) =>
+                      context.loc.validationTooLong,
                 },
               ),
               SizedBox(height: 24.h),
               ReactiveFormConsumer(
                 builder: (context, formGroup, child) {
                   return AppButton(
-                    text: 'إرسال التقييم',
+                    text: context.loc.submitReviewBtn,
+                    isLoading: submitState.isLoading,
                     onPressed: () {
+                      if (submitState.isLoading) return;
+
                       if (formGroup.valid) {
-                        // TODO: Submit review to Supabase
-                        Navigator.pop(context);
+                        final rating =
+                            (formGroup.control('rating').value as double?) ??
+                            5.0;
+                        final comment =
+                            (formGroup.control('comment').value as String?) ??
+                            '';
+
+                        ref
+                            .read(submitReviewProvider.notifier)
+                            .submitReview(
+                              craftsmanId: craftsmanId,
+                              rating: rating,
+                              comment: comment,
+                            );
                       } else {
                         formGroup.markAllAsTouched();
                       }

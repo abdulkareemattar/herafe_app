@@ -15,6 +15,7 @@ abstract class AuthRepository {
     required String fullName,
     required String phone,
     required UserRole role,
+    required String city,
   });
 
   Future<Either<Failure, void>> logout();

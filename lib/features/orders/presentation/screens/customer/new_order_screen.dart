@@ -2,54 +2,80 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:harafi/core/theme/app_theme.dart';
+import 'package:harafi/core/utils/extensions.dart';
 import 'package:harafi/shared/widgets/app_button.dart';
 import 'package:harafi/shared/widgets/app_text_field.dart';
+import 'package:harafi/shared/widgets/app_snackbar.dart';
+import 'package:harafi/shared/widgets/app_dropdown_field.dart';
+import 'package:harafi/shared/widgets/shared_app_bar.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:harafi/features/craftsmen/presentation/providers/craftsmen_provider.dart';
 import '../../providers/customer/new_order_form_provider.dart';
+import '../../providers/customer/create_order_provider.dart';
 import 'package:harafi/core/enums/service_type_enum.dart';
+import 'package:go_router/go_router.dart';
 
+//toDo: اذا بدنا نضيف انو المستخدم يقدر يرفع صور ب طلبو ف شو لازم نعدل
 class NewOrderScreen extends ConsumerWidget {
   final String craftsmanId;
   const NewOrderScreen({super.key, required this.craftsmanId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen<AsyncValue<void>>(createOrderProvider, (previous, next) {
+      if (!next.isLoading && next.hasError) {
+        AppSnackBar.showError(context: context, message: next.error.toString());
+      } else if (!next.isLoading &&
+          next.hasValue &&
+          previous?.isLoading == true) {
+        AppSnackBar.showSuccess(
+          context: context,
+          message: 'تم رفع الطلب بنجاح',
+        );
+        context.pop();
+      }
+    });
+
     final craftsmenState = ref.watch(craftsmenProvider(craftId: null));
     final form = ref.watch(newOrderFormProvider);
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        title: Text(
-          'طلب خدمة جديد',
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: AppTheme.surface,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: AppTheme.textPrimary),
+      appBar: SharedAppBar(
+        title: context.loc.newOrderTitle,
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(24.r),
-          child: ReactiveFormConsumer(
-            builder: (context, formGroup, child) {
-              return AppButton(
-                text: 'إرسال الطلب',
+          child: ReactiveForm(
+            formGroup: form,
+            child: ReactiveFormConsumer(
+              builder: (context, formGroup, child) {
+                final isLoading = ref.watch(createOrderProvider).isLoading;
 
-                onPressed: () {
-                  if (formGroup.valid) {
-                    // TODO: Dispatch order data to provider
-                  } else {
-                    formGroup.markAllAsTouched();
-                  }
-                },
-              );
-            },
+                return AppButton(
+                  text: context.loc.submitOrderBtn,
+                  isLoading: isLoading,
+                  onPressed: () {
+                    if (isLoading) return;
+                    if (formGroup.valid) {
+                      final values = formGroup.value;
+                      ref
+                          .read(createOrderProvider.notifier)
+                          .submitOrder(
+                            craftsmanId: craftsmanId,
+                            title: values['title'] as String,
+                            description: values['description'] as String,
+                            serviceType: values['service_type'] as ServiceType?,
+                            notes: values['notes'] as String?,
+                          );
+                    } else {
+                      formGroup.markAllAsTouched();
+                    }
+                  },
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -68,7 +94,7 @@ class NewOrderScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'الحرفي المختار',
+                    context.loc.selectedCraftsman,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
@@ -88,12 +114,13 @@ class NewOrderScreen extends ConsumerWidget {
                       children: [
                         CircleAvatar(
                           radius: 28.r,
-                          backgroundImage: craftsman.avatarUrl != null
+                          backgroundImage:
+                              craftsman.avatarUrl.isValidSupabaseUrl
                               ? NetworkImage(craftsman.avatarUrl!)
                               : null,
-                          child: craftsman.avatarUrl == null
-                              ? const Icon(Icons.person)
-                              : null,
+                          child: craftsman.avatarUrl.isValidSupabaseUrl
+                              ? null
+                              : const Icon(Icons.person),
                         ),
                         SizedBox(width: 12.w),
                         Expanded(
@@ -153,7 +180,8 @@ class NewOrderScreen extends ConsumerWidget {
                                   ),
                                   SizedBox(width: 4.w),
                                   Text(
-                                    craftsman.craftName ?? 'حرفي',
+                                    craftsman.craftName ??
+                                        context.loc.defaultCraftsmanName,
                                     style: TextStyle(
                                       color: AppTheme.textSecondary,
                                       fontSize: 12.sp,
@@ -171,7 +199,7 @@ class NewOrderScreen extends ConsumerWidget {
 
                   // Order Content
                   Text(
-                    'عنوان الطلب',
+                    context.loc.orderTitleLabel,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
@@ -180,17 +208,19 @@ class NewOrderScreen extends ConsumerWidget {
                   SizedBox(height: 8.h),
                   AppTextField<String>(
                     formControlName: 'title',
-                    label: 'العنوان',
-                    hint: 'مثال: إصلاح كذا وكذا',
+                    label: context.loc.titleInputLabel,
+                    hint: context.loc.titleInputHint,
                     validationMessages: {
-                      ValidationMessage.required: (error) => 'مطلوب',
-                      ValidationMessage.minLength: (error) => 'قصير جداً',
+                      ValidationMessage.required: (error) =>
+                          context.loc.validationRequired,
+                      ValidationMessage.minLength: (error) =>
+                          context.loc.validationTooShort,
                     },
                   ),
 
                   SizedBox(height: 16.h),
                   Text(
-                    'وصف المشكلة',
+                    context.loc.issueDescriptionTitle,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
@@ -199,78 +229,48 @@ class NewOrderScreen extends ConsumerWidget {
                   SizedBox(height: 8.h),
                   AppTextField<String>(
                     formControlName: 'description',
-                    label: 'الوصف',
-                    hint: 'يرجى شرح التفاصيل لمساعدة الحرفي...',
+                    label: context.loc.descInputLabel,
+                    hint: context.loc.descInputHint,
                     maxLines: 4,
                     validationMessages: {
                       ValidationMessage.required: (error) =>
-                          'يرجى كتابة التفاصيل',
-                      ValidationMessage.minLength: (error) => 'قصير جداً',
+                          context.loc.validationWriteDetails,
+                      ValidationMessage.minLength: (error) =>
+                          context.loc.validationTooShort,
                     },
                   ),
 
                   SizedBox(height: 16.h),
                   Text(
-                    'نوع الخدمة المطلوبة',
+                    context.loc.serviceTypeTitle,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 14.sp,
                     ),
                   ),
                   SizedBox(height: 8.h),
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.surface,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(color: AppTheme.border),
-                    ),
-                    child: ReactiveDropdownField<ServiceType>(
-                      formControlName: 'service_type',
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero,
-                      ),
-                      isExpanded: true,
-                      icon: Icon(
-                        Icons.keyboard_arrow_down,
-                        color: AppTheme.textHint,
-                      ),
-                      hint: Text(
-                        'اختر نوع الخدمة',
-                        style: TextStyle(
-                          color: AppTheme.textHint,
-                          fontSize: 14.sp,
-                        ),
-                      ),
-                      items: ServiceType.values.map((type) {
-                        return DropdownMenuItem(
-                          value: type,
-                          child: Text(type.label),
-                        );
-                      }).toList(),
-                    ),
+                  AppDropdownField<ServiceType>(
+                    formControlName: 'service_type',
+                    label: context.loc.selectServiceType,
+                    hint: context.loc.selectServiceType,
+                    items: ServiceType.values.map((type) {
+                      return DropdownMenuItem(
+                        value: type,
+                        child: Text(type.label),
+                      );
+                    }).toList(),
                   ),
 
                   SizedBox(height: 16.h),
-                  Text(
-                    'ملاحظات إضافية',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
+
                   AppTextField<String>(
                     formControlName: 'notes',
-                    label: 'ملاحظات',
-                    hint: 'أي تفاصيل أخرى تود إضافتها (اختياري)...',
+                    label: context.loc.notesInputLabel,
+                    hint: context.loc.notesInputHint,
                     maxLines: 2,
                     validationMessages: {
-                      ValidationMessage.maxLength: (error) => 'طويل جداً',
+                      ValidationMessage.maxLength: (error) =>
+                          context.loc.validationTooLong,
                     },
                   ),
 
@@ -293,7 +293,7 @@ class NewOrderScreen extends ConsumerWidget {
                         SizedBox(width: 8.w),
                         Expanded(
                           child: Text(
-                            'سيتم إرسال هذا الطلب إلى الحرفي مباشرة، سيقوم الحرفي بمراجعة الطلب والتواصل معك لتأكيد الموعد أو طلب تفاصيل إضافية.',
+                            context.loc.orderDisclaimer,
                             style: TextStyle(
                               color: Colors.amber.shade900,
                               fontSize: 12.sp,
@@ -311,9 +311,8 @@ class NewOrderScreen extends ConsumerWidget {
         },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) =>
-            const Center(child: Text('خطأ في تحميل البيانات')),
+            Center(child: Text(context.loc.errorLoadingData)),
       ),
     );
   }
 }
-

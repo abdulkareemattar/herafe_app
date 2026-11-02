@@ -34,12 +34,3 @@ enum NotificationType {
   @JsonValue('order_update')
   orderUpdate,
 }
-
-enum UserRole {
-  @JsonValue('customer')
-  customer,
-  @JsonValue('craftsman')
-  craftsman,
-  @JsonValue('admin')
-  admin,
-}
